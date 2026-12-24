@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <public type="color" name="tlo" id="0x7f010000" />
+    <public type="drawable" name="ikona_mono" id="0x7f020000" />
+    <public type="drawable" name="znak" id="0x7f020001" />
+    <public type="mipmap" name="ikona" id="0x7f030000" />
+    <public type="mipmap" name="ikona_przod" id="0x7f030001" />
+    <public type="mipmap" name="ikona_tlo" id="0x7f030002" />
+    <public type="string" name="s_mow" id="0x7f040000" />
+    <public type="string" name="s_rozkazy" id="0x7f040001" />
+    <public type="string" name="s_skroty" id="0x7f040002" />
+    <public type="string" name="s_sos" id="0x7f040003" />
+    <public type="style" name="Motyw" id="0x7f050000" />
+    <public type="xml" name="kopie" id="0x7f060000" />
+    <public type="xml" name="skroty" id="0x7f060001" />
+</resources>

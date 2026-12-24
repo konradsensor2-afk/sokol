@@ -1,0 +1,21 @@
+#lmap{position:absolute;inset:0}.map{isolation:isolate;z-index:0}#scr{height:100%}body{user-select:none;-webkit-user-select:none}input,textarea{user-select:text;-webkit-user-select:text}
+.tabs{grid-template-columns:repeat(5,1fr)}.tabs button{font-size:13px}.hud{left:7px;max-width:calc(100% - 70px)}.leaflet-bottom{bottom:var(--dol,72px)!important}
+#brama{height:100%;overflow:auto;padding:22px 14px;display:none}#brama.on{display:block}#brama .logo{justify-content:center;margin:10px 0 18px}#brama .logo svg{width:84px;height:66px}#brama .logo b{font-size:38px}#brama .logo i{font-size:17px}
+.tiles.ed button{outline:2px dashed var(--am);outline-offset:-5px}.tiles button{min-height:88px;overflow-wrap:anywhere;font-size:17px;text-transform:none;line-height:1.1}.tiles .pusty{opacity:.6}
+#p-czat{display:flex;flex-direction:column;gap:7px;overflow:hidden}#p-czat[hidden]{display:none!important}#p-czat .ms{flex:1;overflow:auto;min-height:60px}.seg{margin:0 0 7px;overflow-x:auto}
+.lista button{width:100%;text-align:left;margin-bottom:6px}.pasek{border-left:4px solid var(--am);padding-left:9px}.pilny{border-color:var(--rd)}
+.dol{position:sticky;bottom:-9px;background:var(--bg);padding:8px 0}
+@media(max-height:700px){.tiles button{min-height:72px}}
+.scen{position:absolute;inset:0;z-index:38;overflow:auto;padding:14px 11px 20px;background:var(--bg);font-size:17px}.scen p{user-select:text;-webkit-user-select:text}
+/* tablety i duże ekrany */
+@media(min-width:700px){.tiles{grid-template-columns:repeat(4,1fr)}.pane>.box,.pane>article,.pane>button,.scen>*{max-width:900px;margin-left:auto;margin-right:auto}.pane>button{display:block}.modal>div{width:min(560px,100%)}#brama>*{max-width:520px;margin-left:auto;margin-right:auto}}
+#toast{bottom:auto;top:112px;z-index:90}
+#p-czat .seg{grid-auto-columns:minmax(76px,1fr);gap:4px}#p-czat .seg button{padding:0 2px;font-size:15px}
+
+.dow{display:flex;gap:12px;align-items:center;margin-bottom:10px;padding-bottom:10px;border-bottom:1px solid var(--ln)}.dow img{width:84px;height:84px;object-fit:cover;border:2px solid var(--amt);border-radius:4px}.dow b{display:block;font-size:19px}.dm{width:40px;height:40px;object-fit:cover;border-radius:3px;margin-right:9px;border:1px solid var(--ln)}
+
+/* duża mapa: jeden pasek z szukaniem ulicy, a po dotknięciu mapy sam teren */
+.mapa .str{display:none}.szu{flex:1;display:flex;gap:9px;align-items:center;text-align:left;font-weight:600;border-image-source:var(--in);color:#d5d9c3;overflow:hidden}.szu span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.szu .ic{color:#ffcb5c}
+.mapa .bb{height:58px}.mapa .bb .sos{font-size:22px!important}.mapa .card{bottom:58px}
+.pelna header,.pelna .tabs,.pelna .card,.pelna .slf{display:none!important}.pelna .bb{left:auto;right:7px;bottom:10px;width:128px;grid-template-columns:1fr;background:none;padding:0}.pelna .bb>div{display:none}.pelna .hud{opacity:.92}
+.pelna #scr{grid-template-rows:minmax(0,1fr)}

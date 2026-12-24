@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="s_mow">Naciśnij i mów</string>
+    <string name="s_rozkazy">Rozkazy</string>
+    <string name="s_skroty">Skróty</string>
+    <string name="s_sos">SOS do sztabu</string>
+</resources>

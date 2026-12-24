@@ -1,0 +1,15 @@
+# klucze, hasła i certyfikaty nigdy nie trafiają do repozytorium
+*.keystore
+*.jks
+*.klucz
+*.pfx
+*.p12
+*.pem
+haslo*
+klucz-*.txt
+# wyniki budowania i dane testowe
+bin/
+obj/
+wynik/
+node_modules/
+*.idsig

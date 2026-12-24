@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <public type="color" name="ekran" id="0x7f010000" />
+    <public type="color" name="tlo" id="0x7f010001" />
+    <public type="drawable" name="falcon" id="0x7f020000" />
+    <public type="drawable" name="stat" id="0x7f020001" />
+    <public type="mipmap" name="icon" id="0x7f030000" />
+    <public type="style" name="Sokol" id="0x7f040000" />
+    <public type="xml" name="kopia" id="0x7f050000" />
+</resources>
