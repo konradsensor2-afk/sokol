@@ -432,7 +432,7 @@ public static class Raport
 						}
 						lista.Add(o);
 					}
-			return Results.Json(lista, Store.Json);
+			return Odp.Json(lista);
 		});
 		admin.MapGet("/raport", (string? a) => { var (s, zle) = Wez(a); return zle ?? Results.Content(Html(s, false), "text/html; charset=utf-8"); });
 		admin.MapGet("/raport.zip", (HttpContext c, string? a) =>

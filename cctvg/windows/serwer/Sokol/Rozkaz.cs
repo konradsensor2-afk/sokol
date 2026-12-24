@@ -79,7 +79,7 @@ public static class Rozkazy
 				store.Rozkazy[r.Id] = r;
 				store.Write("order", r);
 				store.Note("DOWÓDCA", "Rozkaz dla " + store.Komu(to) + ": " + text);
-				return Results.Ok(new { r.Id });
+				return Odp.Json(new { r.Id });
 			}
 		});
 		admin.MapPost("/rozkaz/{id}/odwolaj", (string id) =>
@@ -94,7 +94,7 @@ public static class Rozkazy
 					store.Write("order", r);
 					store.Note("DOWÓDCA", "Odwołano rozkaz: " + r.Text);
 				}
-				return Results.Ok(new { ok = true });
+				return Odp.Json(new { ok = true });
 			}
 		});
 		app.MapPost("/api/odpowiedz", (HttpContext c, JsonElement b) =>
@@ -107,11 +107,11 @@ public static class Rozkazy
 				if (bad != null) return bad;
 				if (!store.Rozkazy.TryGetValue(id, out var r) || !store.Dla(r, p)) return Err(400, "Tego rozkazu już nie ma.");
 				var o = new Odpowiedz { Id = Store.Same(r.Id, p.Id), Order = r.Id, Pid = p.Id, State = state, Note = b.Str("note", 200), T = Math.Min(Store.Now, (long)(b.Num("t") ?? Store.Now) + store.Zegar(p, b)) };
-				if (store.Odpowiedzi.TryGetValue(o.Id, out var old) && old.State == state && old.Note == o.Note) return Results.Ok(new { ok = true });
+				if (store.Odpowiedzi.TryGetValue(o.Id, out var old) && old.State == state && old.Note == o.Note) return Odp.Json(new { ok = true });
 				store.Odpowiedzi[o.Id] = o;
 				store.Write("answer", o);
 				store.Note(p.Call, "Rozkaz „" + r.Text + "”: " + Slownie(state) + (o.Note.Length > 0 ? " (" + o.Note + ")" : ""));
-				return Results.Ok(new { ok = true });
+				return Odp.Json(new { ok = true });
 			}
 		});
 	}

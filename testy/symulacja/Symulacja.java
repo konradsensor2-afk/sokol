@@ -185,6 +185,28 @@ public class Symulacja {
         List<Telefon> s = List.of(t.get(3), t.get(40), t.get(77)); for (Telefon x : s) x.jako(() -> x.e.sos()); long max = 0; for (Telefon x : s) max = Math.max(max, sosDotarl(x, 15)); sprawdz(max >= 0 && lista("sos").size() == 3, "3 alarmy SOS w tłoku dotarły, najdłużej " + max + " ms"); zgodne(t, 40);
         long q = java.lang.System.nanoTime(); admin("GET", "/state?since=0", null); long ms = (java.lang.System.nanoTime() - q) / 1000000; sprawdz(ms < 1500, "pełny obraz akcji w sztabie w " + ms + " ms");
     }
+    /** Panel pobiera stan bez przerwy, a w tym czasie ludzie dołączają, meldują i wciskają SOS. Każda odpowiedź ma być cała. */
+    static void wyscig() throws Exception {
+        akcja("STADION – wszyscy naraz"); AtomicInteger dobre = new AtomicInteger(), zle = new AtomicInteger(); String[] co = { "" }; boolean[] stop = { false }; List<Thread> w = new ArrayList<>();
+        for (int i = 0; i < 4; i++) { Thread q = new Thread(() -> { while (!stop[0]) try { Json.obj(Json.parse(admin("GET", "/state?since=0", null))); dobre.incrementAndGet(); } catch (Exception e) { zle.incrementAndGet(); String t = e.toString(); co[0] = t.substring(0, Math.min(60, t.length())) + "…" + t.substring(Math.max(0, t.length() - 60)); } }); q.start(); w.add(q); }
+        for (int i = 0; i < 3; i++) { int k = i; Thread q = new Thread(() -> { for (int j = 0; j < 400 && !stop[0]; j++) try { admin("POST", "/invite", Json.map("label", "Z" + k + "-" + j, "role", "uczestnik", "formation", "psp", "maxUses", 1)); } catch (Exception e) { } }); q.start(); w.add(q); }
+        String[] f = new String[24]; for (int i = 0; i < 24; i++) f[i] = String.format("T%02d:%s", i, i % 2 == 0 ? "psp" : "policja"); List<Telefon> t = null; String b = "";
+        try { t = zespol(f); chodz(t, 3); for (Telefon x : t) { x.melduj("inne", "melduję", 0); x.jako(() -> x.e.sos()); } czekaj(20, () -> { try { return lista("sos").size() == 24; } catch (Exception e) { return false; } }); } catch (Exception e) { b = e.toString(); }
+        stop[0] = true; for (Thread q : w) q.join();
+        sprawdz(zle.get() == 0, "stan akcji w panelu: " + dobre.get() + " odpowiedzi całych, " + zle.get() + " urwanych " + co[0]); sprawdz(b.isEmpty(), "24 telefony dołączają w tłoku " + b.substring(0, Math.min(90, b.length())));
+        if (t != null) { sprawdz(lista("sos").size() == 24, "24 SOS naraz: " + lista("sos").size()); zgodne(t, 40); }
+    }
+    /** Ktoś w tej samej sieci podstawia własny serwer. Telefon ma mu nic nie oddać i dalej czekać na prawdziwy sztab. */
+    static void podszyty() throws Exception {
+        akcja("LAS – podstawiony serwer"); Telefon x = zespol("Medyk1:medyk").get(0); chodz(List.of(x), 3); Path d2 = kat.resolve("obcy"); Files.createDirectories(d2); int h2 = http + 1, t2 = tls + 1; Process z = odpal(d2, h2, t2);
+        try {
+            x.siec.brakZasiegu(true); x.siec.cel = t2; x.siec.brakZasiegu(false); x.melduj("osoba", "TAJNE miejsce", 20000); x.jako(() -> x.e.sos()); chodz(List.of(x), 6); String o = admin(d2, h2, "GET", "/state?since=0", null);
+            sprawdz(Json.arr(Json.obj(Json.parse(o)).get("sos")).isEmpty() && !o.contains("TAJNE") && x.zaległe() > 2, "obcy serwer nic nie dostał, w telefonie czeka " + x.zaległe()); sprawdz("oczekuje".equals(x.stanSos()) || x.stanSos().contains("ocz") || !x.stanSos().contains("dotar"), "telefon nie twierdzi, że SOS dotarł: " + x.stanSos());
+            Map<String, Object> zap = Json.obj(Json.parse(admin("POST", "/invite", Json.map("label", "Nowy", "role", "uczestnik", "formation", "psp", "maxUses", 1)))); String b = new Engine(kat.resolve("tel-nowy").toFile(), q -> Base64.getEncoder().encodeToString(q)).openLink(Json.str(zap.get("appLink")).replace("%3A" + tls, "%3A" + t2));
+            sprawdz(b != null, "nowy telefon nie dołączy do obcego serwera: " + b);
+            x.siec.brakZasiegu(true); x.siec.cel = tls; x.siec.brakZasiegu(false); czekaj(15, () -> lista("sos").size() == 1); sprawdz(lista("sos").size() == 1, "po powrocie prawdziwego sztabu SOS dotarł"); zgodne(List.of(x), 30);
+        } finally { z.destroyForcibly(); }
+    }
     static void zapas() throws Exception {
         akcja("WICHURA – pada główny komputer"); List<Telefon> t = zespol("Policja1:policja", "Straz1:psp"); chodz(t, 3);
         Path d2 = kat.resolve("dane2"); Files.createDirectories(d2); String kod = Json.str(Json.obj(Json.parse(admin("GET", "/zapas-kod", null))).get("code")); Path kp = kat.resolve("kod.txt"); Files.writeString(kp, kod);

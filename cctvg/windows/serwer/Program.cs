@@ -224,7 +224,7 @@ public class Program
 		}));
 		app.MapGet("/sokol.apk", (Func<IResult>)(() => (!File.Exists(apk)) ? Results.NotFound() : Results.File(apk, "application/vnd.android.package-archive", "sokol.apk")));
 		app.MapGet("/j", (Func<IResult>)(() => Results.Content(Pages.Wrap("Dołącz do akcji", $"<h2>Bez instalowania</h2><p>Dla służb i każdego, kto nie chce aplikacji. Działa też na iPhonie i laptopie.</p><p><a class=b id=w href=\"#\">Otwórz w przeglądarce</a></p>\n<p class=\"s n\">Pojawi się ostrzeżenie o połączeniu, bo to prywatny serwer akcji. Sprawdź, czy adres zgadza się z tym od dowódcy, i wybierz „Zaawansowane”, a potem „Przejdź” (iPhone: „Pokaż szczegóły”, „odwiedź witrynę”). Pozycja jest wysyłana tylko przy włączonym ekranie.</p>\n<div id=a><h2>Aplikacja na Androida</h2>\n<p>1. Zainstaluj aplikację SOKÓŁ, jeśli jeszcze jej nie masz.</p><p><a class=b href=/pobierz>Pobierz aplikację</a></p>\n<p>2. Otwórz zaproszenie w aplikacji.</p><p><a class=b id=o href=\"#\">Otwórz w SOKÓŁ</a></p>\n<p class=s>Jeśli przycisk nie działa, skopiuj ten kod i wklej w aplikacji:</p><textarea id=k readonly rows=4></textarea></div>\n<script>var h=location.hash.slice(1);var l='sokol://join?'+h;document.getElementById('o').href=l;document.getElementById('k').value=l;\nvar t=new URLSearchParams(h).get('t')||'';document.getElementById('w').href='https://'+location.hostname+':{tlsPort}/w/#t='+encodeURIComponent(t);if(!/Android/i.test(navigator.userAgent))document.getElementById('a').hidden=true</script>"), "text/html; charset=utf-8")));
-		app.MapGet("/centrum", (Func<HttpContext, IResult>)((HttpContext c) => (!remoteAdmin && c.Request.IsHttps && SameNetwork(c)) ? Results.Json(new
+		app.MapGet("/centrum", (Func<HttpContext, IResult>)((HttpContext c) => (!remoteAdmin && c.Request.IsHttps && SameNetwork(c)) ? Odp.Json(new
 		{
 			sokol = Wersja.Nr,
 			name = Environment.MachineName,
@@ -232,7 +232,7 @@ public class Program
 		}, Store.Json) : Results.NotFound()));
 		app.MapGet("/g", (Func<IResult>)(() => Results.Content(Pages.Wrap("Konto członka", "<p>1. Zainstaluj aplikację SOKÓŁ, jeśli jeszcze jej nie masz.</p><p><a class=b href=/pobierz>Pobierz aplikację</a></p>\n<p>2. Otwórz kod w aplikacji, załóż konto członka Sokoła albo zaloguj się. Konto zatwierdza dowódca.</p><p><a class=b id=o href=\"#\">Otwórz w SOKÓŁ</a></p>\n<p class=s>Jeśli przycisk nie działa, skopiuj ten kod i wklej w aplikacji:</p><textarea id=k readonly rows=4></textarea>\n<script>var h=location.hash.slice(1);var l='sokol://grupa?'+h;document.getElementById('o').href=l;document.getElementById('k').value=l</script>"), "text/html; charset=utf-8")));
 		RouteGroupBuilder endpoints = app.MapGroup("/api/admin");
-		endpoints.MapGet("/zapas-kod", (Func<IResult>)(() => (backup == null) ? Results.Ok(new
+		endpoints.MapGet("/zapas-kod", (Func<IResult>)(() => (backup == null) ? Odp.Json(new
 		{
 			code = $"sokol://zapas?u={Uri.EscapeDataString(Urls().FirstOrDefault() ?? "")}&f={fingerprint}&k={backupKey}"
 		}) : Err(409, "To jest serwer zapasowy. Kod pokaż na głównym.")));
@@ -258,7 +258,7 @@ public class Program
 				missing = store.MissingPhotos();
 			}
 			peer = new Peer(a.Name, a.Urls.Where((string u) => u.StartsWith("https://")).Take(4).ToArray(), Store.Now);
-			return Results.Json(new SyncReply(Environment.MachineName, store.Ledger.Origin, null, members.LanOpen, store2, members2, missing), Store.Json);
+			return Odp.Json(new SyncReply(Environment.MachineName, store.Ledger.Origin, null, members.LanOpen, store2, members2, missing), Store.Json);
 		})).WithMetadata(new RequestSizeLimitAttribute(60000000L));
 		app.MapGet("/api/replika/foto/{name}", (Func<string, IResult>)((string name) =>
 		{
@@ -311,7 +311,7 @@ public class Program
 			{
 				boardSessions[text4] = (member.Id, Store.Now + 14400000);
 			}
-			return Results.Ok(new
+			return Odp.Json(new
 			{
 				token = text4,
 				name = member.First + " " + member.Last
@@ -323,7 +323,7 @@ public class Program
 			{
 				boardSessions.Remove(c.Request.Headers["X-Sokol-Zarzad"].ToString());
 			}
-			return Results.Ok(new
+			return Odp.Json(new
 			{
 				ok = true
 			});
@@ -364,7 +364,7 @@ public class Program
 			{
 				int num = Math.Clamp(since.GetValueOrDefault(), 0, store.Positions.Count);
 				List<Pos> list = store.Positions.Skip(num).Take(20000).ToList();
-				return Results.Json(new
+				return Odp.Json(new
 				{
 					server = new
 					{
@@ -463,7 +463,7 @@ public class Program
 				{
 					Ready(item2);
 				}
-				return Results.Ok(new { store.Op.Id });
+				return Odp.Json(new { store.Op.Id });
 			}
 		}));
 		long archiwumPytano = 0L;
@@ -530,7 +530,7 @@ public class Program
 					}
 					store.Note("DOWÓDCA", "Unieważniono zaproszenia i dostęp uczestników");
 				}
-				return Results.Ok(new
+				return Odp.Json(new
 				{
 					ok = true
 				});
@@ -547,7 +547,7 @@ public class Program
 				store.Op.Plan = b.Clone();
 				store.PlanVer++;
 				store.Write("op", store.Op);
-				return Results.Ok(new
+				return Odp.Json(new
 				{
 					ok = true
 				});
@@ -580,7 +580,7 @@ public class Program
 				store.Note("DOWÓDCA", "Zaproszenie: " + invite.Label);
 				string value = Addresses()[0];
 				string text5 = $"u={Uri.EscapeDataString($"https://{value}:{tlsPort}")}&f={fingerprint}&t={text4}";
-				return Results.Ok(new
+				return Odp.Json(new
 				{
 					Id = invite.Id,
 					Expires = invite.Expires,
@@ -600,7 +600,7 @@ public class Program
 				value.Revoked = true;
 				store.Write("invite", value);
 				store.Note("DOWÓDCA", "Odwołano zaproszenie: " + value.Label);
-				return Results.Ok(new
+				return Odp.Json(new
 				{
 					ok = true
 				});
@@ -653,7 +653,7 @@ public class Program
 				}
 				store.Write("part", value);
 				store.Note("DOWÓDCA", $"{value.Call} {value.First} {value.Last}: {value.Status}");
-				return Results.Ok(new
+				return Odp.Json(new
 				{
 					ok = true
 				});
@@ -691,7 +691,7 @@ public class Program
 				store.Formations = list2;
 				store.KeepTeam();
 				store.Write("formations", store.Formations);
-				return Results.Ok(new
+				return Odp.Json(new
 				{
 					ok = true
 				});
@@ -728,7 +728,7 @@ public class Program
 					Text = text4,
 					Prio = b.Flag("prio")
 				});
-				return Results.Ok(new { msg.Id, msg.N });
+				return Odp.Json(new { msg.Id, msg.N });
 			}
 		}));
 		endpoints.MapPost("/op/chat", (Func<JsonElement, IResult>)((JsonElement b) =>
@@ -742,7 +742,7 @@ public class Program
 				store.Op.ChatAll = b.Flag("all");
 				store.Write("op", store.Op);
 				store.Note("DOWÓDCA", store.Op.ChatAll ? "Uczestnicy mogą pisać do wszystkich" : "Pisanie do wszystkich tylko dla dowódcy");
-				return Results.Ok(new
+				return Odp.Json(new
 				{
 					ok = true
 				});
@@ -877,7 +877,7 @@ public class Program
 					});
 				}
 			}
-			return Results.Ok(new
+			return Odp.Json(new
 			{
 				ok = true
 			});
@@ -900,7 +900,7 @@ public class Program
 				value.ResetUntil = Store.Now + 86400000;
 				members.Save(value);
 			}
-			return Results.Ok(new
+			return Odp.Json(new
 			{
 				code = text4
 			});
@@ -924,7 +924,7 @@ public class Program
 				members.Codes[groupCode.Id] = groupCode;
 				members.Save(groupCode);
 			}
-			return Results.Ok(GroupLinks(groupCode));
+			return Odp.Json(GroupLinks(groupCode));
 		}));
 		endpoints.MapPost("/konta-wifi", (Func<JsonElement, IResult>)((JsonElement b) =>
 		{
@@ -932,7 +932,7 @@ public class Program
 			{
 				members.LanOpen = b.Flag("on");
 			}
-			return Results.Ok(new
+			return Odp.Json(new
 			{
 				ok = true
 			});
@@ -947,7 +947,7 @@ public class Program
 					members.Save(item6);
 				}
 			}
-			return Results.Ok(new
+			return Odp.Json(new
 			{
 				ok = true
 			});
@@ -964,7 +964,7 @@ public class Program
 				value.AckT = Store.Now;
 				store.Write("sos", value);
 				store.Note("DOWÓDCA", "Potwierdzono SOS");
-				return Results.Ok(new
+				return Odp.Json(new
 				{
 					ok = true
 				});
@@ -1006,7 +1006,7 @@ public class Program
 				store.Reports[report.Id] = report;
 				store.Write("report", report);
 				store.Note("DOWÓDCA", "Zgłoszenie: " + text4);
-				return Results.Ok(new { report.Id });
+				return Odp.Json(new { report.Id });
 			}
 		}));
 		endpoints.MapPost("/report/{id}/status", (Func<string, JsonElement, IResult>)((string id, JsonElement b) =>
@@ -1037,7 +1037,7 @@ public class Program
 				}
 				value.Status = text4;
 				store.Write("report", value);
-				return Results.Ok(new
+				return Odp.Json(new
 				{
 					ok = true
 				});
@@ -1069,7 +1069,7 @@ public class Program
 			lock (store.Gate)
 			{
 				var (invite, result2) = store.Find(b.Str("token", 100));
-				return result2 ?? Results.Json(new
+				return result2 ?? Odp.Json(new
 				{
 					code = store.Op.Code,
 					First = invite.First,
@@ -1102,7 +1102,7 @@ public class Program
 				Participant participant = store.Parts.Values.FirstOrDefault((Participant p) => p.SecretHash == hash && p.DeviceId == device);
 				if (participant != null && !store.Closed)
 				{
-					return Results.Ok(new
+					return Odp.Json(new
 					{
 						participantId = participant.Id,
 						Status = participant.Status
@@ -1146,7 +1146,7 @@ public class Program
 				store.Parts[participant2.Id] = participant2;
 				store.Write("part", participant2);
 				store.Note(participant2.Call, "Zgłoszenie: " + text5 + " " + text6);
-				return Results.Ok(new
+				return Odp.Json(new
 				{
 					participantId = participant2.Id,
 					Status = participant2.Status
@@ -1168,7 +1168,7 @@ public class Program
 					return Err(403, "Kod grupy jest nieważny. Poproś dowódcę o aktualny.");
 				}
 			}
-			return Results.Json(new
+			return Odp.Json(new
 			{
 				ok = true,
 				formations = store.Formations,
@@ -1231,7 +1231,7 @@ public class Program
 				member = ((reg.Length < 16) ? null : members.All.Values.FirstOrDefault((Member x) => x.RegId == reg && x.PassHash == h));
 				if (member != null)
 				{
-					return (member.Status == "zablokowany") ? Err(403, "Konto zablokowane. Skontaktuj się z dowódcą.") : Results.Json(new
+					return (member.Status == "zablokowany") ? Err(403, "Konto zablokowane. Skontaktuj się z dowódcą.") : Odp.Json(new
 					{
 						token = members.AddDevice(member, text7),
 						profile = Profile(member)
@@ -1273,7 +1273,7 @@ public class Program
 				members.All[member.Id] = member;
 				token = members.AddDevice(member, text7);
 			}
-			return Results.Json(new
+			return Odp.Json(new
 			{
 				token = token,
 				profile = Profile(member)
@@ -1326,7 +1326,7 @@ public class Program
 			{
 				token = members.AddDevice(member, text4);
 			}
-			return Results.Json(new
+			return Odp.Json(new
 			{
 				token = token,
 				profile = Profile(member)
@@ -1388,7 +1388,7 @@ public class Program
 				member2.ResetUntil = 0L;
 				member2.Devices.Clear();
 				string token = members.AddDevice(member2, text4);
-				return Results.Json(new
+				return Odp.Json(new
 				{
 					token = token,
 					profile = Profile(member2)
@@ -1416,7 +1416,7 @@ public class Program
 					joined = store.Parts.Values.FirstOrDefault((Participant p) => p.MemberId == m.Id)?.Status;
 				}
 			}
-			return Results.Json(new
+			return Odp.Json(new
 			{
 				serwery = Servers(),
 				profile = Profile(m),
@@ -1523,7 +1523,7 @@ public class Program
 				}
 				store.Write("part", participant);
 				store.Note(participant.Call, $"Członek w akcji: {m.Rank} {m.First} {m.Last}");
-				return Results.Ok(new
+				return Odp.Json(new
 				{
 					participantId = participant.Id,
 					Status = participant.Status
@@ -1587,7 +1587,7 @@ public class Program
 					text4 = $"http://{value}:{httpPort}/j#u={Uri.EscapeDataString($"https://{value}:{tlsPort}")}&f={fingerprint}&t={text5}";
 				}
 			}
-			return Results.Json(new
+			return Odp.Json(new
 			{
 				app = $"http://{value}:{httpPort}/pobierz",
 				join = text4,
@@ -1621,7 +1621,7 @@ public class Program
 					members.Save(member);
 				}
 			}
-			return Results.Ok(new
+			return Odp.Json(new
 			{
 				ok = true
 			});
@@ -1648,7 +1648,7 @@ public class Program
 				long lastSeq = p.LastSeq;
 				string memberId = p.MemberId;
 				var (orders, ordTag) = flag ? store.DlaTelefonu(p, rozkazy ?? "") : (null, null);
-				return Results.Json(new
+				return Odp.Json(new
 				{
 					orders = orders,
 					ordTag = ordTag,
@@ -1754,7 +1754,7 @@ public class Program
 						num++;
 					}
 				}
-				return Results.Ok(new
+				return Odp.Json(new
 				{
 					accepted = num,
 					skipped = num2,
@@ -1785,7 +1785,7 @@ public class Program
 				Report report = store.Reports.Values.FirstOrDefault((Report r) => r.Pid == p.Id && r.ClientId == cid);
 				if (report != null)
 				{
-					return Results.Ok(new { report.Id });
+					return Odp.Json(new { report.Id });
 				}
 				long num = (long)b.Num("film").GetValueOrDefault();
 				if (num < 0 || num > 40000000)
@@ -1823,7 +1823,7 @@ public class Program
 				store.Reports[report2.Id] = report2;
 				store.Write("report", report2);
 				store.Note(p.Call, "Zgłoszenie: " + text4);
-				return Results.Ok(new { report2.Id });
+				return Odp.Json(new { report2.Id });
 			}
 		}));
 		app.MapPost("/api/film/{cid}", (Func<string, long, HttpContext, Task<IResult>>)(async (string cid, long at, HttpContext c) =>
@@ -1869,7 +1869,7 @@ public class Program
 					return Err(404, "Nie ma zgłoszenia do tego filmu.");
 				}
 				var (num, done) = store.Append(report, at, m.ToArray());
-				return (num < 0) ? Err(400, "To nie jest poprawny film.") : Results.Ok(new
+				return (num < 0) ? Err(400, "To nie jest poprawny film.") : Odp.Json(new
 				{
 					at = num,
 					done = done
@@ -1914,7 +1914,7 @@ public class Program
 					store.Write("sos", sos);
 					store.Note(p.Call, "ALARM SOS" + (sos.Lat.HasValue ? ((sos.FixAge > 300) ? $" (pozycja sprzed {sos.FixAge / 60} min)" : "") : " (telefon nie zna pozycji)") + ((sos.Recv - sos.T > 60000) ? $", dotarł po {(sos.Recv - sos.T) / 60000} min" : "") + (store.Closed ? ", PO ZAKOŃCZENIU AKCJI" : ""));
 				}
-				return Results.Ok(new
+				return Odp.Json(new
 				{
 					ok = true
 				});
@@ -1959,7 +1959,7 @@ public class Program
 				string id = participant.Id + "-" + text5;
 				if (store.Msgs.Any((Msg m) => m.Id == id))
 				{
-					return Results.Ok(new
+					return Odp.Json(new
 					{
 						ok = true
 					});
@@ -1977,7 +1977,7 @@ public class Program
 					To = ((text6 == "all") ? "all" : ((text6 == "f") ? ("f:" + participant.Formation) : "dowodca")),
 					Text = text4
 				});
-				return Results.Ok(new
+				return Odp.Json(new
 				{
 					ok = true
 				});
@@ -2005,7 +2005,7 @@ public class Program
 				participant.LeaseUntil = 0L;
 				store.Write("part", participant);
 				store.Note(participant.Call, "Opuścił akcję");
-				return Results.Ok(new
+				return Odp.Json(new
 				{
 					ok = true
 				});

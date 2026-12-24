@@ -1,5 +1,6 @@
 #!/bin/bash
-# Buduje instalator sztabu CCTVG dla Windows. Działa na Linuksie. Użycie: ./buduj-windows.sh
+# Buduje pliki sztabu CCTVG dla Windows. Działa na Linuksie. Użycie: ./buduj-windows.sh              – same pliki programu
+#                                                                    ./buduj-windows.sh instalator   – także instalator (tylko gdy Konrad da znak)
 # APK w instalatorze: env APK=plik.apk (musi mieć ORYGINALNY podpis), inaczej ostatni wydany z cctvg/wydane.
 set -e; cd "$(dirname "$0")"; W=cctvg/windows; P=wynik/windows/pliki
 WERSJA=$(sed -n 's/.*Nr = "\([0-9.]*\)".*/\1/p' $W/serwer/Sokol/Wersja.cs)
@@ -10,6 +11,7 @@ dotnet build $W/okno -c Release -o wynik/windows/okno 2>&1 | grep -E ' error |rr
 mkdir -p $P/server; cp wynik/windows/serwer/Sokol.Server.{dll,deps.json,runtimeconfig.json} $P/server/; cp "$APK" $P/server/sokol.apk
 SDK=${ANDROID_HOME:-/opt/android-sdk}; "$(ls -d $SDK/build-tools/* | tail -1)/aapt2" dump badging "$APK" | sed -n "s/.*versionName='\([^']*\)'.*/\1/p" | head -1 > $P/server/sokol-wersja.txt
 cp wynik/windows/okno/Sokol.exe wynik/windows/okno/Sokol.exe.config $W/lib/* $P/; mkdir -p $P/web; cp -r $W/web/. $P/web/
+[ "$1" = instalator ] || { echo "Pliki programu: $P. Instalatora nie robię – uruchom: ./buduj-windows.sh instalator"; exit 0; }
 (cd $W/instalator && makensis -V2 -DWERSJA=$WERSJA -DPLIKI="$OLDPWD/$P" -DWYNIK="$OLDPWD/wynik/windows/SOKOL-CCTVG-Instalator-$WERSJA.exe" sokol.nsi)
 # kontrola: w instalatorze ma być dokładnie to, co ma trafić na dysk, i komplet plików z ostatniej wydanej wersji
 E="wynik/windows/SOKOL-CCTVG-Instalator-$WERSJA.exe"; T=$(mktemp -d); 7z x -y -o"$T" "$E" > /dev/null

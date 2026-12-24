@@ -64,7 +64,7 @@ public static class Teren
 			{
 				if (store.Closed) return Err(409, "Brak otwartej akcji.");
 				store.Note(kto, text);
-				return Results.Ok(new { ok = true });
+				return Odp.Json(new { ok = true });
 			}
 		}
 	}
