@@ -60,39 +60,46 @@ internal static class Program
 		}
 	}
 
-	private static volatile bool pilnuj;
+	/// <summary>Numer bieżącego uruchomienia serwera. StopServer go zmienia, więc stary strażnik nigdy nie odpali drugiego serwera.</summary>
+	private static int zmiana;
 
 	/// <summary>Gdy serwer padnie w trakcie akcji, wstaje sam po sekundzie i czyta dziennik z dysku.</summary>
 	private static void Pilnuj(Process p)
 	{
-		pilnuj = true;
+		int moja;
+		lock (startGate)
+		{
+			moja = zmiana;
+		}
 		new Thread(() =>
 		{
-			while (pilnuj)
+			int przerwa = 1000;
+			while (true)
 			{
-				Thread.Sleep(1000);
+				Thread.Sleep(przerwa);
 				try
 				{
-					if (!pilnuj || !p.HasExited)
-					{
-						continue;
-					}
-					Process n = new Process { StartInfo = p.StartInfo };
-					n.OutputDataReceived += zapis;
-					n.ErrorDataReceived += zapis;
 					lock (startGate)
 					{
-						if (!pilnuj)
+						if (moja != zmiana)
 						{
 							return;
 						}
+						if (!p.HasExited)
+						{
+							przerwa = 1000;
+							continue;
+						}
+						// gdy serwer pada raz za razem, próbujemy coraz rzadziej, najwyżej co 15 s
+						przerwa = Math.Min(15000, przerwa * 2);
+						Process n = new Process { StartInfo = p.StartInfo };
+						n.OutputDataReceived += zapis;
+						n.ErrorDataReceived += zapis;
 						n.Start();
-						server = n;
+						server = p = n;
+						n.BeginOutputReadLine();
+						n.BeginErrorReadLine();
 					}
-					n.BeginOutputReadLine();
-					n.BeginErrorReadLine();
-					p = n;
-					Thread.Sleep(2000);
 				}
 				catch (Exception)
 				{
@@ -356,7 +363,7 @@ internal static class Program
 		NieUsypiaj(false);
 		lock (startGate)
 		{
-			pilnuj = false;
+			zmiana++;
 			try
 			{
 				if (ServerRunning)

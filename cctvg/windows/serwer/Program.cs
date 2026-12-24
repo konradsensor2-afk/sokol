@@ -2061,6 +2061,8 @@ public class Program
 			}
 			catch (ArgumentException)
 			{
+				// okno padło, zanim serwer wstał: bez niego serwer zostałby na zawsze i blokował port następnemu uruchomieniu
+				return 0;
 			}
 		}
 		if (backup != null)
