@@ -4,11 +4,15 @@
 set -e; cd "$(dirname "$0")"; W=cctvg/windows; P=wynik/windows/pliki
 WERSJA=$(sed -n 's/.*Nr = "\([0-9.]*\)".*/\1/p' $W/serwer/Sokol/Wersja.cs)
 APK=${APK:-$(ls cctvg/wydane/sokol-*.apk | sort -V | tail -1)}
-mkdir -p $P; find $P -type f -delete
+mkdir -p $P; find $P -type f -delete; find $P -mindepth 1 -type d -empty -delete
 dotnet build $W/serwer -c Release -p:UseAppHost=false -p:DebugType=none -o wynik/windows/serwer 2>&1 | grep -E ' error |rror\(s\)' | sort -u
 dotnet build $W/okno -c Release -o wynik/windows/okno 2>&1 | grep -E ' error |rror\(s\)' | sort -u
 mkdir -p $P/server; cp wynik/windows/serwer/Sokol.Server.{dll,deps.json,runtimeconfig.json} $P/server/; cp "$APK" $P/server/sokol.apk
 SDK=${ANDROID_HOME:-/opt/android-sdk}; "$(ls -d $SDK/build-tools/* | tail -1)/aapt2" dump badging "$APK" | sed -n "s/.*versionName='\([^']*\)'.*/\1/p" | head -1 > $P/server/sokol-wersja.txt
-cp wynik/windows/okno/Sokol.exe wynik/windows/okno/Sokol.exe.config $W/lib/* $P/; cp -r $W/web $P/web
+cp wynik/windows/okno/Sokol.exe wynik/windows/okno/Sokol.exe.config $W/lib/* $P/; mkdir -p $P/web; cp -r $W/web/. $P/web/
 (cd $W/instalator && makensis -V2 -DWERSJA=$WERSJA -DPLIKI="$OLDPWD/$P" -DWYNIK="$OLDPWD/wynik/windows/SOKOL-CCTVG-Instalator-$WERSJA.exe" sokol.nsi)
+# kontrola: w instalatorze ma być dokładnie to, co ma trafić na dysk, i komplet plików z ostatniej wydanej wersji
+E="wynik/windows/SOKOL-CCTVG-Instalator-$WERSJA.exe"; T=$(mktemp -d); 7z x -y -o"$T" "$E" > /dev/null
+R=$(diff -r "$T" $P | grep -v 'PLUGINSDIR\|Odinstaluj.exe' || true); [ -z "$R" ] || { echo "BŁĄD: instalator różni się od plików programu:"; echo "$R"; exit 1; }
+for f in Sokol.exe web/index.html web/assets web/tel/index.html server/Sokol.Server.dll server/sokol.apk; do [ -e "$T/$f" ] || { echo "BŁĄD: w instalatorze brakuje $f"; exit 1; }; done
 ls -la wynik/windows/*.exe; echo "APK w środku: $(cat $P/server/sokol-wersja.txt)"
