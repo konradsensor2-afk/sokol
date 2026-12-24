@@ -106,12 +106,12 @@ final class Baza extends SQLiteOpenHelper implements Rdzen.Magazyn {
     public List<String> pozycje(int i) {
         ArrayList arrayList = new ArrayList();
         Cursor rawQuery = d().rawQuery("SELECT j FROM po ORDER BY k LIMIT " + i, null);
-        while (rawQuery.moveToNext()) {
-            try {
+        try {
+            while (rawQuery.moveToNext()) {
                 arrayList.add(rawQuery.getString(0));
-            } finally {
-                rawQuery.close();
             }
+        } finally {
+            rawQuery.close();
         }
         return arrayList;
     }
@@ -153,12 +153,12 @@ final class Baza extends SQLiteOpenHelper implements Rdzen.Magazyn {
     public List<String[]> zKolejki(int i) {
         ArrayList arrayList = new ArrayList();
         Cursor rawQuery = d().rawQuery("SELECT id,j,plik,wys FROM ko WHERE err='' ORDER BY k LIMIT " + i, null);
-        while (rawQuery.moveToNext()) {
-            try {
+        try {
+            while (rawQuery.moveToNext()) {
                 arrayList.add(new String[]{rawQuery.getString(0), rawQuery.getString(1), rawQuery.getString(2), rawQuery.getString(3)});
-            } finally {
-                rawQuery.close();
             }
+        } finally {
+            rawQuery.close();
         }
         return arrayList;
     }

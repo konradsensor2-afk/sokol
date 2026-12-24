@@ -19,3 +19,5 @@
 .mapa .bb{height:58px}.mapa .bb .sos{font-size:22px!important}.mapa .card{bottom:58px}
 .pelna header,.pelna .tabs,.pelna .card,.pelna .slf{display:none!important}.pelna .bb{left:auto;right:7px;bottom:10px;width:128px;grid-template-columns:1fr;background:none;padding:0}.pelna .bb>div{display:none}.pelna .hud{opacity:.92}
 .pelna #scr{grid-template-rows:minmax(0,1fr)}
+#sospas{grid-column:1/-1}.pelna.sosm header{display:block!important}.pelna.sosm header>:not(#sospas){display:none!important}.pelna.sosm #scr{grid-template-rows:auto minmax(0,1fr)}.sospas{padding:8px 12px;border-left:8px solid #ff8a80;background:#7d1f1a;color:#fff}.sospas b{display:block;font-size:18px}.sospas span{font-size:15px}.sospas.jest{background:#6b4a08;border-color:#ffb834}.sospas.ok{background:#2c5220;border-color:#9be07a}
+.sosm #toast{top:auto;bottom:calc(150px + env(safe-area-inset-bottom))}

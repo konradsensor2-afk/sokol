@@ -344,7 +344,8 @@ public final class Usluga extends Service implements Rdzen.Sluchacz, LocationLis
     }
 
     int bateria() {
-        return ((BatteryManager) getSystemService("batterymanager")).getIntProperty(4);
+        int procent = ((BatteryManager) getSystemService("batterymanager")).getIntProperty(4);
+        return procent < 0 || procent > 100 ? -1 : procent; // część telefonów nie podaje stanu
     }
 
     void cisza() {
@@ -681,6 +682,16 @@ public final class Usluga extends Service implements Rdzen.Sluchacz, LocationLis
             if (z) {
                 powiedz("Alarm. " + optString3 + ". " + optString6);
                 return;
+            }
+            return;
+        }
+        if (optString.equals("alarm.ack")) {
+            if (jSONObject.optString("by").startsWith("HQ") && jSONObject2.optString("ref").length() > 0 && jSONObject2.optString("ref").equals(this.ust.getString("sos", ""))) {
+                this.ust.edit().remove("sos").apply();
+                powiadom("sos", "rozkazy", "Sztab potwierdził Twój SOS", "Pomoc wie o alarmie. Zostań na miejscu, jeśli możesz.", "mapa", null, null, false);
+                if (z) {
+                    powiedz("Sztab potwierdził Twój sygnał SOS.");
+                }
             }
             return;
         }

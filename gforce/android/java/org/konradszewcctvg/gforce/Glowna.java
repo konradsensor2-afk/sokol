@@ -448,7 +448,11 @@ public final class Glowna extends Activity implements Usluga.Ekran, NfcAdapter.R
         @JavascriptInterface
         public String wyslij(String str, String str2, String str3) {
             try {
-                return r().wyslij(str, str2, new JSONObject(str3));
+                String id = r().wyslij(str, str2, new JSONObject(str3));
+                if (str.equals("alarm")) {
+                    Glowna.this.ust.edit().putString("sos", id).apply();
+                }
+                return id;
             } catch (JSONException e) {
                 return "";
             }

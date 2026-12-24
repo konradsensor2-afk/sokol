@@ -1,0 +1,20 @@
+// ZASTĘPCZY sztab G-Force do testów telefonu (prawdziwego sztabu dla Windows nie było w materiałach).
+const https = require('https'), crypto = require('crypto'), fs = require('fs'), os = require('os'), path = require('path'), { execFileSync } = require('child_process');
+exports.sztab = async function (port) {
+  const k = fs.mkdtempSync(path.join(os.tmpdir(), 'sztab-gf-')); execFileSync('openssl', ['req', '-x509', '-newkey', 'rsa:2048', '-nodes', '-days', '30', '-subj', '/CN=sztab', '-keyout', k + '/k.pem', '-out', k + '/c.pem'], { stdio: 'ignore' });
+  const cert = fs.readFileSync(k + '/c.pem'), odcisk = crypto.createHash('sha256').update(new crypto.X509Certificate(cert).publicKey.export({ type: 'spki', format: 'der' })).digest('base64url');
+  const H = { ev: [], pos: [], pliki: {}, st: 'czeka', n: 0, rv: 1, akcja: { id: 'a1', name: 'WICHURA 9' }, osoba: null, czeka: new Set(), opoznij: 0 }, budz = () => { for (const f of H.czeka) f(); H.czeka.clear(); };
+  H.kod = p => 'SGF1.' + Buffer.from(JSON.stringify({ a: [{ u: 'https://127.0.0.1:' + p, c: false }], p: odcisk, k: 'kod-testowy' })).toString('base64url'); H.zmien = st => { H.st = st; H.rv++; budz(); };
+  H.wyslij = (type, to, p, by = 'HQ:1', nm = 'Dowódca') => { const e = { n: ++H.n, id: crypto.randomBytes(6).toString('hex'), type, to, by, nm, t: Date.now(), at: Date.now(), p }; H.ev.push(e); budz(); return e.id; };
+  const s = https.createServer({ key: fs.readFileSync(k + '/k.pem'), cert }, (q, o) => { const b = []; q.on('error', () => 0); q.on('data', d => b.push(d)); q.on('end', async () => {
+    const u = new URL(q.url, 'https://x'), c = Buffer.concat(b), odp = (kod, j) => { const t = JSON.stringify(j); o.writeHead(kod, { 'Content-Type': 'application/json', 'Content-Length': Buffer.byteLength(t) }); o.end(t); };
+    if (u.pathname === '/t/ping') return odp(200, { ok: 1 });
+    if (u.pathname === '/t/join' || u.pathname === '/t/login') { const j = JSON.parse(c); if (j.code !== 'kod-testowy') return odp(403, { err: 'Zły kod zaproszenia.' }); if (u.pathname === '/t/login' && (!H.osoba || j.login !== H.osoba.login || j.haslo !== H.osoba.haslo)) return odp(403, { err: 'Zły login lub hasło.' }); if (u.pathname === '/t/join') H.osoba = j; return odp(200, { id: 'd1', key: 'klucz1' }); }
+    if (u.pathname === '/t/sync') { const n = +u.searchParams.get('n'), rv = +u.searchParams.get('rv'), inna = u.searchParams.get('act') !== H.akcja.id; if (H.st !== 'ok') { const st = H.st; return setTimeout(() => odp(200, { st, now: Date.now() }), 600); }
+      if (!inna && n >= H.n && rv >= H.rv) await new Promise(r => { H.czeka.add(r); setTimeout(r, 4000); });
+      return odp(200, { st: 'ok', reset: inna, act: H.akcja, n: H.n, rv: H.rv, pv: 1, now: Date.now(), cam: false, me: { call: H.osoba.call, name: H.osoba.name, func: H.osoba.func, rank: H.osoba.rank, team: 't1' }, teams: [{ id: 't1', name: 'PTG Sokół', color: '#7aa2ff' }, { id: 't2', name: 'OSP', color: '#ff7a48' }], mates: [{ id: 'd1', call: H.osoba.call, func: H.osoba.func, team: 't1' }, { id: 'd2', call: 'OSP-11', func: 'ratownik', team: 't2' }], pos: [{ d: 'd2', la: 50.573, lo: 22.056, t: Date.now() }], ev: H.ev.filter(e => inna || e.n > n) }); }
+    if (u.pathname.startsWith('/t/file/')) { const i = u.pathname.slice(8); if (q.method === 'POST') { H.pliki[i] = c; return odp(200, { ok: 1 }); } if (!H.pliki[i]) return odp(404, { err: 'brak' }); o.writeHead(200, { 'Content-Length': H.pliki[i].length }); return o.end(H.pliki[i]); }
+    if (u.pathname === '/t/ev') { const j = JSON.parse(c), res = {}; for (const e of j.ev) { if (e.p?.file && !H.pliki[e.p.file]) { res[e.id] = 'plik'; continue; } if (!H.ev.some(x => x.id === e.id)) H.ev.push({ ...e, n: ++H.n, by: 'D:d1', nm: H.osoba.call, at: Date.now() }); res[e.id] = ''; } H.pos.push(...j.pos); odp(200, { res }); return budz(); }
+    odp(404, { err: '?' }); }); }); s.on('tlsClientError', () => 0);
+  await new Promise(r => s.listen(port, '127.0.0.1', r)); H.stop = () => { s.closeAllConnections(); s.close(); }; H.odTel = t => H.ev.filter(e => e.type === t && e.by === 'D:d1'); return H;
+};

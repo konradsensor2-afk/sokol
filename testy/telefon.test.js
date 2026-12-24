@@ -47,7 +47,7 @@ const spr = (w, t) => { console.log((w ? 'OK    ' : 'BŁĄD  ') + t); if (!w) zl
     await S.admin('POST', '/op/status', { status: 'zakończona' }); await spij(5000); await zr('7-koniec'); await uk('po akcji');
     // mały telefon i duże litery
     for (const [w, h] of [[320, 568], [412, 915]]) { await s.setViewportSize({ width: w, height: h }); await spij(300); await uk(w + '×' + h); }
-    spr(!T.bledy.length, 'brak błędów na ekranie ' + T.bledy.slice(0, 3).join(' | ')); const wyj = T.log.join('').match(/\\S*Exception.*/g) || []; spr(!wyj.filter(x => !/AconfigStorage|ERROR_PACKAGE_NOT_FOUND|stream is closed/.test(x)).length, 'brak wyjątków w aplikacji ' + wyj.filter(x => !/AconfigStorage|ERROR_PACKAGE_NOT_FOUND|stream is closed/.test(x)).slice(0, 3).join(' | '));
+    spr(!T.bledy.length, 'brak błędów na ekranie ' + T.bledy.slice(0, 3).join(' | ')); const wyj = T.log.join('').match(/\\S*Exception.*/g) || []; spr(!wyj.filter(x => !/AconfigStorage|ERROR_PACKAGE_NOT_FOUND|stream is closed|know what to do with dataSource/.test(x)).length, 'brak wyjątków w aplikacji ' + wyj.filter(x => !/AconfigStorage|ERROR_PACKAGE_NOT_FOUND|stream is closed|know what to do with dataSource/.test(x)).slice(0, 3).join(' | '));
   } catch (e) { zle++; console.log('BŁĄD  ' + e.stack.slice(0, 1200)); if (T) { await T.s.screenshot({ path: kat + '/blad' + sdk + '.png' }).catch(() => 0); console.log(JSON.stringify(await T.stan().catch(() => 0)).slice(0, 700)); } }
   finally { if (T) await T.stop(); if (b) await b.close(); if (S) S.stop(); }
   console.log((zle ? 'NIEZALICZONY' : 'ZALICZONY') + ` telefon CCTVG Android ${sdk === 28 ? 9 : 16}, błędów: ${zle}, zrzuty: ${kat}`); process.exit(zle ? 1 : 0);

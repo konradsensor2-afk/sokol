@@ -9,6 +9,14 @@ public class Porownaj {
             for (MethodNode m : c.methods) w.put(c.name + "." + m.name + m.desc, metoda(c, m)); } }
         return w;
     }
+    static List<Integer> dalej(InsnList l, int i) {
+        AbstractInsnNode a = l.get(i); int op = a.getOpcode(); List<Integer> r = new ArrayList<>();
+        if (a instanceof JumpInsnNode x) { r.add(l.indexOf(x.label)); if (op != Opcodes.GOTO) r.add(i + 1); }
+        else if (a instanceof LookupSwitchInsnNode x) { r.add(l.indexOf(x.dflt)); for (LabelNode y : x.labels) r.add(l.indexOf(y)); }
+        else if (a instanceof TableSwitchInsnNode x) { r.add(l.indexOf(x.dflt)); for (LabelNode y : x.labels) r.add(l.indexOf(y)); }
+        else if (op != Opcodes.ATHROW && !(op >= Opcodes.IRETURN && op <= Opcodes.RETURN)) r.add(i + 1);
+        return r;
+    }
     static Map<String, Integer> metoda(ClassNode c, MethodNode m) {
         Map<String, Integer> r = new TreeMap<>(); InsnList l = m.instructions; int n = l.size(); if (n == 0) return r;
         int[] g = new int[n]; Arrays.fill(g, -1); ArrayDeque<Integer> q = new ArrayDeque<>(); g[0] = (m.access & Opcodes.ACC_SYNCHRONIZED) != 0 ? 1 : 0; q.add(0);
@@ -21,10 +29,12 @@ public class Porownaj {
             for (TryCatchBlockNode t : m.tryCatchBlocks) if (op >= 0 && l.indexOf(t.start) <= i && i < l.indexOf(t.end)) { int h = l.indexOf(t.handler); if (g[h] < 0) { g[h] = d; q.add(h); } }
             for (int k : nast) if (k < n && g[k] < 0) { g[k] = dd; q.add(k); } }
         for (int i = 0; i < n; i++) if (g[i] >= 0) { if (l.get(i) instanceof LdcInsnNode x && x.cst instanceof String y && y.length() > 2) r.merge("\"" + y + "\"", 1, Integer::sum); if (l.get(i) instanceof FieldInsnNode x && !x.name.contains("$") && (x.getOpcode() == Opcodes.PUTFIELD || x.getOpcode() == Opcodes.PUTSTATIC)) r.merge("zapis " + x.name, 1, Integer::sum); }
+        // co dzieje się w pętli: dekompilator potrafi wciągnąć close() z „finally” do środka pętli
+        boolean[] petla = new boolean[n]; for (int i = 0; i < n; i++) if (g[i] >= 0 && l.get(i) instanceof MethodInsnNode) { BitSet b = new BitSet(n); q.clear(); q.addAll(dalej(l, i)); while (!q.isEmpty() && !petla[i]) { int k = q.poll(); if (k >= n || b.get(k)) continue; b.set(k); if (k == i) petla[i] = true; q.addAll(dalej(l, k)); } }
         for (int i = 0; i < n; i++) if (g[i] >= 0 && l.get(i) instanceof MethodInsnNode x) {
             if (x.owner.matches("java/lang/(StringBuilder|String|Integer|Long|Boolean|Double|Float|Math|Object|Throwable|AssertionError)|java/util/.*") || x.name.startsWith("access$") || x.name.contains("$$Nest") || x.name.equals("<init>") && x.owner.matches("(pl/cctvg|org/konradszewcctvg)/.*")) continue;
             TreeSet<String> ct = new TreeSet<>(); for (TryCatchBlockNode t : m.tryCatchBlocks) if (l.indexOf(t.start) <= i && i < l.indexOf(t.end) && t.type != null && !t.type.endsWith("Throwable")) ct.add(t.type.replaceAll(".*/", ""));
-            r.merge(x.owner.replaceAll(".*/", "") + "." + x.name + (g[i] > 0 ? " [blokada]" : "") + (ct.isEmpty() ? "" : " catch " + ct), 1, Integer::sum); }
+            r.merge(x.owner.replaceAll(".*/", "") + "." + x.name + (g[i] > 0 ? " [blokada]" : "") + (petla[i] ? " [pętla]" : "") + (ct.isEmpty() ? "" : " catch " + ct), 1, Integer::sum); }
         // pętle i liczniki: dekompilator potrafi zgubić „i++” i zrobić pętlę bez końca
         int licz = 0; for (int i = 0; i < n; i++) if (g[i] >= 0) { if (l.get(i) instanceof IincInsnNode) licz++; if ((l.get(i).getOpcode() == Opcodes.IADD || l.get(i).getOpcode() == Opcodes.ISUB) && i > 0 && l.get(i - 1).getOpcode() >= Opcodes.ICONST_M1 && l.get(i - 1).getOpcode() <= Opcodes.SIPUSH) licz++; }
         r.put("#liczniki=" + licz, 1);
