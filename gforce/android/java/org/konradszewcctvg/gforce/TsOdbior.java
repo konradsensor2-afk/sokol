@@ -29,32 +29,8 @@ final class TsOdbior {
         this.pes.reset();
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:53:0x00dd, code lost:
-    
-        r10.wid = (r11[r0 + 2] & 255) | ((r11[r0 + 1] & 31) << 8);
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:54:0x00f0, code lost:
-    
-        if (r4 != 36) goto L48;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:55:0x00f2, code lost:
-    
-        r10.hevc = r1;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:56:?, code lost:
-    
-        return;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:57:0x00f6, code lost:
-    
-        r1 = false;
-     */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
     private void pakiet(byte[] bArr) {
         int i;
-        boolean z = true;
         if ((bArr[1] & 128) != 0) {
             return;
         }
@@ -128,7 +104,9 @@ final class TsOdbior {
             }
             int i12 = bArr[i11] & 255;
             if (i12 == 27 || i12 == 36) {
-                break;
+                this.wid = (bArr[i11 + 2] & 255) | ((bArr[i11 + 1] & 31) << 8);
+                this.hevc = i12 == 36;
+                return;
             } else {
                 i10 = (((bArr[i11 + 3] & 15) << 8) | (bArr[i11 + 4] & 255)) + 5;
             }

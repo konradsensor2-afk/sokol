@@ -36,6 +36,8 @@ public class Engine {
     private long denied;
     private final File dir;
     private boolean echo;
+    private String late;
+    private long lastPointSave;
     private int epoch;
     private final File file;
     private int filmSec;
@@ -243,6 +245,7 @@ public class Engine {
                         linkedHashMap.put("note", linkedHashMap.get("note") + " (zdjęcie utracone)");
                     }
                 }
+                linkedHashMap.put("now", Long.valueOf(System.currentTimeMillis()));
                 Net.Reply call = Net.call(str + "/api/" + obj.get("kind"), str2, str3, Json.write(linkedHashMap));
                 synchronized (this) {
                     if (i != this.epoch) {
@@ -255,12 +258,24 @@ public class Engine {
                         wipe(call.error());
                         return false;
                     }
-                    boolean z = call.code == 400 || call.code == 413 || (call.code == 403 && "message".equals(obj.get("kind")));
+                    boolean z = call.code == 400 || call.code == 413 || (call.code == 403 && "message".equals(obj.get("kind")))
+                            || (call.code == 404 && "odpowiedz".equals(obj.get("kind")));
+                    if (call.code >= 500 && !"sos".equals(obj.get("kind"))) {
+                        // jedno trudne zgłoszenie nie może zatrzymać całej kolejki
+                        int tries = (int) Json.num(obj.get("tries")) + 1;
+                        obj.put("tries", Integer.valueOf(tries));
+                        if (tries % 3 == 0 && list("outbox").remove(obj)) {
+                            list("outbox").add(obj);
+                        }
+                        save();
+                    }
                     if (call.code != 200 && !z) {
                         this.st.put("error", call.error());
                         return false;
                     }
-                    list("outbox").remove(0);
+                    if (!list("outbox").remove(obj)) {
+                        continue;
+                    }
                     String str5 = Json.str(obj.get("photo"));
                     if (str5.length() > 0) {
                         new File(this.dir, str5).delete();
@@ -518,61 +533,123 @@ public class Engine {
         return bArr3;
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:37:0x00f7, code lost:
-    
-        r0 = r0 + 1;
-     */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    private void points(String str, String str2, String str3, int i) throws IOException {
-        int i2 = 0;
-        while (i2 < 20) {
+    /** Wysyła zaległe pozycje paczkami po 200, najwyżej 20 paczek na raz. */
+    private void points(String url, String fp, String secret, int myEpoch) throws IOException {
+        for (int round = 0; round < 20; round++) {
+            List<Object> batch;
             synchronized (this) {
-                if (i == this.epoch) {
-                    List<Object> list = list("points");
-                    if (!list.isEmpty()) {
-                        Net.Reply call = Net.call(str + "/api/positions", str2, str3, Json.write(Json.map("points", new ArrayList(list.subList(0, Math.min(BATCH, list.size()))))));
-                        synchronized (this) {
-                            if (i == this.epoch) {
-                                if (call.code != 401) {
-                                    if (call.code == 410) {
-                                        wipe(call.error());
-                                    } else if (call.code != 200) {
-                                        this.st.put("error", call.error());
-                                    } else {
-                                        long num = (long) Json.num(Json.obj(call.body).get("ack"));
-                                        List<Object> list2 = list("points");
-                                        int size = list2.size();
-                                        Iterator<Object> it = list2.iterator();
-                                        while (it.hasNext()) {
-                                            if (((long) Json.num(Json.obj(it.next()).get("seq"))) <= num) {
-                                                it.remove();
-                                            }
-                                        }
-                                        this.st.put("sentPoints", Long.valueOf((n("sentPoints") + size) - list2.size()));
-                                        save();
-                                        if (size == list2.size()) {
-                                        }
-                                    }
-                                }
-                            }
-                        }
+                List<Object> all = list("points");
+                if (myEpoch != this.epoch || all.isEmpty() || sosWaiting()) {
+                    return;
+                }
+                batch = new ArrayList<>(all.subList(0, Math.min(BATCH, all.size())));
+            }
+            Net.Reply call = Net.call(url + "/api/positions", fp, secret, Json.write(Json.map("points", batch, "now", Long.valueOf(System.currentTimeMillis()))));
+            synchronized (this) {
+                if (myEpoch != this.epoch || call.code == 401) {
+                    return;
+                }
+                if (call.code == 410) {
+                    wipe(call.error());
+                    return;
+                }
+                if (call.code != 200) {
+                    this.st.put("error", call.error());
+                    return;
+                }
+                long ack = (long) Json.num(Json.obj(call.body).get("ack"));
+                List<Object> all = list("points");
+                int before = all.size();
+                Iterator<Object> it = all.iterator();
+                while (it.hasNext()) {
+                    if ((long) Json.num(Json.obj(it.next()).get("seq")) <= ack) {
+                        it.remove();
                     }
                 }
+                this.st.put("sentPoints", Long.valueOf(n("sentPoints") + before - all.size()));
+                save();
+                if (before == all.size()) {
+                    return;
+                }
             }
-            return;
         }
     }
 
-    private Map<String, Object> position(Map<String, Object> map) {
+    private Map<String, Object> position(Map<String, Object> map, boolean any) {
         Map<String, Object> obj = Json.obj(this.st.get("fix"));
-        if (obj.size() > 0 && System.currentTimeMillis() - ((long) Json.num(obj.get("t"))) < 300000) {
+        long age = System.currentTimeMillis() - (long) Json.num(obj.get("t"));
+        if (obj.size() > 0 && (age < 300000 || any)) {
             map.put("lat", obj.get("lat"));
             map.put("lon", obj.get("lon"));
             map.put("acc", obj.get("acc"));
+            map.put("fixAge", Long.valueOf(Math.max(0, age / 1000)));
         }
         return map;
+    }
+
+    private boolean sosWaiting() {
+        for (Object o : list("outbox")) {
+            if ("sos".equals(Json.obj(o).get("kind"))) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /** SOS omija kolejkę: idzie od razu, równolegle do zdjęć i filmów, na każdy znany adres centrum. */
+    public void sosNow() {
+        List<Map<String, Object>> waiting = new ArrayList<>();
+        List<String> urls = new ArrayList<>();
+        String fp;
+        String secret;
+        int myEpoch;
+        synchronized (this) {
+            for (Object o : list("outbox")) {
+                if ("sos".equals(Json.obj(o).get("kind"))) {
+                    waiting.add(Json.obj(o));
+                }
+            }
+            if (waiting.isEmpty()) {
+                return;
+            }
+            urls.add(s("url"));
+            urls.add(s("home"));
+            for (Object o : Json.arr(this.st.get("alts"))) {
+                urls.add(Json.str(o));
+            }
+            fp = s("fp").length() == 0 ? null : s("fp");
+            secret = s("secret");
+            myEpoch = this.epoch;
+        }
+        HashSet<String> tried = new HashSet<>();
+        for (Map<String, Object> sos : waiting) {
+            tried.clear();
+            for (String url : urls) {
+                if (url.length() == 0 || !tried.add(url)) {
+                    continue;
+                }
+                try {
+                    LinkedHashMap<String, Object> body = new LinkedHashMap<>(Json.obj(sos.get("body")));
+                    body.put("now", Long.valueOf(System.currentTimeMillis()));
+                    Net.Reply r = Net.call(url + "/api/sos", fp, secret, Json.write(body));
+                    if (r.code != 200) {
+                        continue;
+                    }
+                    synchronized (this) {
+                        if (myEpoch != this.epoch) {
+                            return;
+                        }
+                        if (list("outbox").remove(sos)) {
+                            mark(Json.str(sos.get("clientId")), "dotarło, czeka na potwierdzenie");
+                            save();
+                        }
+                    }
+                    break;
+                } catch (IOException e) {
+                    // następny adres, a potem kolejna próba za sekundę
+                }
+            }
+        }
     }
 
     private void queue(String str, Map<String, Object> map, String str2, String str3, boolean z) {
@@ -600,6 +677,10 @@ public class Engine {
             sb.append(String.format("%02x", Integer.valueOf(b & 255)));
         }
         return sb.toString();
+    }
+
+    private boolean pending() {
+        return !list("outbox").isEmpty() || !list("points").isEmpty() || !list("films").isEmpty();
     }
 
     private String s(String str) {
@@ -647,10 +728,19 @@ public class Engine {
                 save();
                 return false;
             }
+            if (call.code == 410 && Json.flag(Json.obj(call.body).get("late")) && pending()) {
+                this.late = call.error();
+                this.st.put("opStatus", "zakończona");
+                this.st.put("sharing", false);
+                this.st.put("error", "Akcja zakończona. Wysyłam zaległe dane, nie wyłączaj telefonu.");
+                save();
+                return true;
+            }
             if (call.code == 401 || call.code == 403 || call.code == 410) {
                 wipe(call.error());
                 return false;
             }
+            this.late = null;
             this.denied = 0L;
             if (call.code != 200) {
                 this.st.put("error", call.error());
@@ -721,6 +811,14 @@ public class Engine {
                 if ("aktywny".equals(status()) && flush(s, s2, s3, i)) {
                     points(s, s2, s3, i);
                     films(s, s2, s3, i);
+                }
+                synchronized (this) {
+                    if (this.late != null && i == this.epoch) {
+                        if (!pending()) {
+                            wipe(this.late + " Wszystkie zaległe dane dotarły.");
+                        }
+                        return;
+                    }
                 }
                 synchronized (this) {
                     z = this.echo && i == this.epoch;
@@ -853,7 +951,7 @@ public class Engine {
             this.st.put("seq", Long.valueOf(n));
             List<Object> list = list("points");
             list.add(Json.map("seq", Long.valueOf(n), "t", Long.valueOf(j), "lat", Double.valueOf(d), "lon", Double.valueOf(d2), "acc", Double.valueOf(d3), "spd", Double.valueOf(d4), "hdg", d5));
-            while (list.size() > 20000) {
+            while (list.size() > MAX_POINTS) {
                 list.remove(0);
             }
             List<Object> list2 = list("track");
@@ -861,71 +959,37 @@ public class Engine {
             while (list2.size() > 800) {
                 list2.remove(0);
             }
-            save();
+            long now = System.currentTimeMillis();
+            if (list.size() < 500 || now - this.lastPointSave > 15000 || now < this.lastPointSave) {
+                this.lastPointSave = now;
+                save();
+            }
         }
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:22:0x0069, code lost:
-    
-        if (r9.equals(r3.get("state")) == false) goto L31;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:24:0x0071, code lost:
-    
-        if ("odmowa".equals(r9) != false) goto L31;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:25:0x0073, code lost:
-    
-        r0 = null;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:26:0x0075, code lost:
-    
-        r3.put("state", r9);
-        r2 = pl.cctvg.sokol.core.Json.map("clientId", random(12), "order", r8, "state", r9, "note", r10.trim());
-        r4 = new java.lang.StringBuilder().append(r0);
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:27:0x00bf, code lost:
-    
-        if (r10.trim().length() <= 0) goto L35;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:28:0x00c1, code lost:
-    
-        r0 = " (" + r10.trim() + ")";
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:29:0x00de, code lost:
-    
-        queue("odpowiedz", r2, r4.append(r0).append(": ").append(pl.cctvg.sokol.core.Json.str(r3.get("text"))).toString(), null, false);
-        r0 = null;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:31:0x0103, code lost:
-    
-        r0 = "";
-     */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public synchronized String answer(String str, String str2, String str3) {
-        String str4;
-        if ("aktywny".equals(s("status"))) {
-            String str5 = "przyjety".equals(str2) ? "Przyjąłem" : "wykonany".equals(str2) ? "Wykonane" : "odmowa".equals(str2) ? "Nie mogę" : null;
-            if (str5 != null) {
-                Iterator<Object> it = list("orders").iterator();
-                while (true) {
-                    if (!it.hasNext()) {
-                        str4 = "Tego rozkazu już nie ma.";
-                        break;
-                    }
-                    Map<String, Object> obj = Json.obj(it.next());
-                    if (str.equals(obj.get("id"))) {
-                        break;
-                    }
-                }
-            } else {
-                str4 = "Nieznana odpowiedź.";
-            }
-        } else {
-            str4 = "Odpowiadać można po przyjęciu przez dowódcę.";
+    public synchronized String answer(String id, String state, String note) {
+        if (!"aktywny".equals(s("status"))) {
+            return "Odpowiadać można po przyjęciu przez dowódcę.";
         }
-        return str4;
+        String label = "przyjety".equals(state) ? "Przyjąłem" : "wykonany".equals(state) ? "Wykonane" : "odmowa".equals(state) ? "Nie mogę" : null;
+        if (label == null) {
+            return "Nieznana odpowiedź.";
+        }
+        for (Object o : list("orders")) {
+            Map<String, Object> order = Json.obj(o);
+            if (!id.equals(order.get("id"))) {
+                continue;
+            }
+            if (state.equals(order.get("state")) && !"odmowa".equals(state)) {
+                return null;
+            }
+            order.put("state", state);
+            String why = note.trim();
+            queue("odpowiedz", Json.map("clientId", random(12), "order", id, "state", state, "note", why),
+                    label + (why.length() > 0 ? " (" + why + ")" : "") + ": " + Json.str(order.get("text")), null, false);
+            return null;
+        }
+        return "Tego rozkazu już nie ma.";
     }
 
     public synchronized void dismiss() {
@@ -1394,7 +1458,7 @@ public class Engine {
             } else {
                 str4 = null;
             }
-            queue("report", position(map), str2, str4, false);
+            queue("report", position(map, false), str2, str4, false);
             str5 = null;
         } else {
             str5 = "Zgłaszać można po przyjęciu przez dowódcę.";
@@ -1452,7 +1516,7 @@ public class Engine {
     public synchronized String sos() {
         String str;
         if ("aktywny".equals(s("status"))) {
-            queue("sos", position(Json.map("clientId", random(12))), "ALARM SOS", null, true);
+            queue("sos", position(Json.map("clientId", random(12), "t", Long.valueOf(System.currentTimeMillis())), true), "ALARM SOS", null, true);
             str = null;
         } else {
             str = "SOS działa po przyjęciu przez dowódcę. W nagłej sytuacji dzwoń 112.";
@@ -1706,6 +1770,7 @@ public class Engine {
     public synchronized void wipe(String str) {
         synchronized (this) {
             this.epoch++;
+            this.late = null;
             File[] listFiles = this.dir.listFiles();
             if (listFiles != null) {
                 for (File file : listFiles) {

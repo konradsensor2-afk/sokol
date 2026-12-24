@@ -41,7 +41,7 @@ final class Baza extends SQLiteOpenHelper implements Rdzen.Magazyn {
         contentValues.put("j", str);
         long insert = d().insert("po", null, contentValues);
         if (insert % 200 == 0) {
-            d().execSQL("DELETE FROM po WHERE k<=" + (insert - 5000));
+            d().execSQL("DELETE FROM po WHERE k<=" + (insert - 20000));
         }
     }
 

@@ -464,31 +464,31 @@ final class ZGoPro extends Zrodlo {
                 String str = null;
                 String str2 = null;
                 while (ZGoPro.this.dziala) {
-                    if (str2 == null) {
-                        try {
+                    try {
+                        if (str2 == null) {
                             String[] bluetooth = ZGoPro.this.bluetooth();
                             str2 = bluetooth[0];
                             str = bluetooth[1];
-                        } catch (SecurityException e) {
-                            ZGoPro.this.blad = "Zgódź się na Bluetooth i włącz GoPro ponownie.";
-                            ZGoPro.this.zmiana.run();
-                            return;
-                        } catch (Stop e2) {
-                            if (!ZGoPro.this.dziala) {
-                                return;
-                            }
-                            ZGoPro.this.blad = e2.getMessage();
-                            str2 = null;
-                        } catch (Exception e3) {
-                            if (!ZGoPro.this.dziala) {
-                                return;
-                            }
-                            ZGoPro.this.blad = "Połączenie z GoPro zostało przerwane. Łączę ponownie.";
-                            str2 = null;
                         }
+                        ZGoPro.this.polacz(str2, str);
+                        ZGoPro.this.obraz();
+                    } catch (SecurityException e) {
+                        ZGoPro.this.blad = "Zgódź się na Bluetooth i włącz GoPro ponownie.";
+                        ZGoPro.this.zmiana.run();
+                        return;
+                    } catch (Stop e2) {
+                        if (!ZGoPro.this.dziala) {
+                            return;
+                        }
+                        ZGoPro.this.blad = e2.getMessage();
+                        str2 = null;
+                    } catch (Exception e3) {
+                        if (!ZGoPro.this.dziala) {
+                            return;
+                        }
+                        ZGoPro.this.blad = "Połączenie z GoPro zostało przerwane. Łączę ponownie.";
+                        str2 = null;
                     }
-                    ZGoPro.this.polacz(str2, str);
-                    ZGoPro.this.obraz();
                     ZGoPro.this.sprzatnij();
                     ZGoPro.this.zmiana.run();
                     for (int i = 0; i < 20 && ZGoPro.this.dziala; i++) {

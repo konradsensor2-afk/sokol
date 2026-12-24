@@ -21,58 +21,40 @@ final class Obraz {
         this.z = zrodlo;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* JADX WARN: Can't wrap try/catch for region: R(18:4|5|6|7|(1:60)(2:9|(3:56|57|35)(2:15|16))|17|18|19|20|(2:44|(3:46|(1:48)(1:51)|(1:50)))(1:24)|25|(3:27|28|29)(2:40|(1:42)(1:43))|30|32|33|34|35|2) */
-    /* JADX WARN: Code restructure failed: missing block: B:54:0x0083, code lost:
-    
-        r5 = r2;
-     */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
     public void petla() {
-        long j;
-        int i = 45;
-        long j2 = 0;
-        int i2 = 0;
+        int jakosc = 45;
+        int bledy = 0;
+        long wyslano = 0;
         while (this.dziala) {
-            byte[] bArr = null;
+            byte[] klatka = null;
             try {
-                bArr = this.z.jpeg(i);
+                klatka = this.z.jpeg(jakosc);
             } catch (RuntimeException e) {
             }
-            long currentTimeMillis = System.currentTimeMillis();
-            if (bArr == null) {
-                if (this.ost == null || currentTimeMillis - j2 < 2000 || !(this.z instanceof ZEkran)) {
+            long teraz = System.currentTimeMillis();
+            if (klatka == null) {
+                if (this.ost == null || teraz - wyslano < 2000 || !(this.z instanceof ZEkran)) {
                     Zrodlo.spij(30L);
-                } else {
-                    bArr = this.ost;
+                    continue;
                 }
+                klatka = this.ost;
             }
-            this.ost = bArr;
-            int klatka = this.r.klatka(bArr, this.z.obrot());
-            j2 = System.currentTimeMillis();
-            long j3 = j2 - currentTimeMillis;
-            if (j3 > 700 && i > 15) {
-                i -= 5;
-            } else if (j3 < 250) {
-                if (i < (wifi() ? 70 : 50)) {
-                    i += 2;
+            this.ost = klatka;
+            try {
+                int odp = this.r.klatka(klatka, this.z.obrot());
+                wyslano = System.currentTimeMillis();
+                long trwalo = wyslano - teraz;
+                if (trwalo > 700 && jakosc > 15) {
+                    jakosc -= 5;
+                } else if (trwalo < 250 && jakosc < (wifi() ? 70 : 50)) {
+                    jakosc += 2;
                 }
+                bledy = 0;
+                Zrodlo.spij(odp == 2 ? Math.max(5L, 100 - trwalo) : odp == 1 ? 3000L : 1500L);
+            } catch (Exception e) {
+                Zrodlo.spij(Math.min(10000, 1000 << Math.min(bledy, 4)));
+                bledy++;
             }
-            if (klatka == 2) {
-                try {
-                    j = Math.max(5L, 100 - j3);
-                } catch (Exception e2) {
-                    int i3 = 0;
-                    i2 = i3 + 1;
-                    Zrodlo.spij(Math.min(10000, 1000 << Math.min(i3, 4)));
-                }
-            } else {
-                j = klatka == 1 ? 3000L : 1500L;
-            }
-            Zrodlo.spij(j);
-            i2 = 0;
         }
     }
 

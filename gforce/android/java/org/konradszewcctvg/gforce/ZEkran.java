@@ -33,9 +33,10 @@ final class ZEkran extends Zrodlo {
     }
 
     private int[] rozmiar() {
-        ((WindowManager) this.c.getSystemService("window")).getDefaultDisplay().getRealMetrics(new DisplayMetrics());
-        float min = Math.min(1.0f, 1280.0f / Math.max(r1.widthPixels, r1.heightPixels));
-        return new int[]{Math.round(r1.widthPixels * min) & (-2), Math.round(r1.heightPixels * min) & (-2), Math.max(120, Math.round(min * r1.densityDpi))};
+        DisplayMetrics m = new DisplayMetrics();
+        ((WindowManager) this.c.getSystemService("window")).getDefaultDisplay().getRealMetrics(m);
+        float skala = Math.min(1.0f, 1280.0f / Math.max(m.widthPixels, m.heightPixels));
+        return new int[]{Math.round(m.widthPixels * skala) & (-2), Math.round(m.heightPixels * skala) & (-2), Math.max(120, Math.round(skala * m.densityDpi))};
     }
 
     @Override // org.konradszewcctvg.gforce.Zrodlo

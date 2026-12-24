@@ -50,7 +50,7 @@ public class Net {
     }
 
     public static Reply call(String str, String str2, String str3, String str4) throws IOException {
-        return send(str, str2, null, str3, str4 == null ? null : str4.getBytes("UTF-8"), "application/json", 8000, Engine.MAX_POINTS);
+        return send(str, str2, null, str3, str4 == null ? null : str4.getBytes("UTF-8"), "application/json", 8000, 20000);
     }
 
     static Reply look(String str, String[] strArr) throws IOException {

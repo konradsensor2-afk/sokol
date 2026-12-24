@@ -232,7 +232,7 @@ public final class Json {
         if (obj instanceof Map) {
             sb.append('{');
             boolean z2 = true;
-            for (Map.Entry entry : ((Map) obj).entrySet()) {
+            for (Map.Entry<?, ?> entry : ((Map<?, ?>) obj).entrySet()) {
                 if (!z2) {
                     sb.append(',');
                 }

@@ -106,6 +106,7 @@ public class Rdzen {
     private final Map<String, JSONObject> poz = new HashMap();
     private volatile boolean jestCoWyslac = true;
     private volatile int przerwaSync = 1;
+    private volatile int partia = 40;
     private String fabrykaOdcisk = "";
 
     public static class Brak extends IOException {
@@ -212,6 +213,7 @@ public class Rdzen {
             this.koledzy = tab(jSONObject, "koledzy");
             this.zespoly = tab(jSONObject, "zespoly");
             this.n = jSONObject.optLong("n");
+            this.roznica = jSONObject.optLong("roznica");
             this.klucz = jSONObject.getString("klucz");
         } catch (JSONException e) {
             this.klucz = "";
@@ -328,9 +330,9 @@ public class Rdzen {
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    public void nadawaj(int i) {
-        int i2 = 2;
-        while (this.dziala && i == this.pokolenie) {
+    public void nadawaj(int nr) {
+        int przerwa = 2;
+        while (this.dziala && nr == this.pokolenie) {
             synchronized (this.budzik) {
                 if (!this.jestCoWyslac) {
                     try {
@@ -341,21 +343,19 @@ public class Rdzen {
                 }
                 this.jestCoWyslac = false;
             }
-            if (this.dziala && i == this.pokolenie && this.st.equals("ok")) {
-                while (this.dziala && i == this.pokolenie && paczka()) {
-                    try {
-                        i2 = 2;
-                    } catch (Exception e2) {
-                        try {
-                            Thread.sleep(i2 * 1000);
-                            i2 = Math.min(5, i2 * 2);
-                            synchronized (this.budzik) {
-                                this.jestCoWyslac = true;
-                            }
-                        } catch (InterruptedException e3) {
-                            return;
-                        }
-                    }
+            try {
+                while (this.dziala && nr == this.pokolenie && this.st.equals("ok") && paczka()) {
+                    przerwa = 2;
+                }
+            } catch (Exception e) {
+                try {
+                    Thread.sleep(przerwa * 1000);
+                } catch (InterruptedException e2) {
+                    return;
+                }
+                przerwa = Math.min(5, przerwa * 2);
+                synchronized (this.budzik) {
+                    this.jestCoWyslac = true;
                 }
             }
         }
@@ -467,13 +467,11 @@ public class Rdzen {
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    public void odbieraj(int i) {
-        String str;
-        Odp zadanie;
-        JSONObject jSONObject;
-        while (this.dziala && i == this.pokolenie) {
+    public void odbieraj(int nr) {
+        while (this.dziala && nr == this.pokolenie) {
             try {
                 this.przerwano = false;
+                String str;
                 synchronized (this) {
                     str = "/t/sync?act=" + URLEncoder.encode(this.akcja.optString("id"), "UTF-8") + "&n=" + this.n + "&rv=" + this.rv + "&pv=" + this.pv + "&fg=" + (this.naEkranie ? 1 : 0);
                 }
@@ -482,33 +480,33 @@ public class Rdzen {
                     lacze(true, "");
                     this.nieudane = 0;
                 }
-                zadanie = zadanie("GET", str, null, null, 75000);
-                jSONObject = new JSONObject(zadanie.tekst());
-                if (zadanie.kod == 401) {
-                    jSONObject.put("st", "brak");
+                Odp odp = zadanie("GET", str, null, null, 75000);
+                JSONObject o = new JSONObject(odp.tekst());
+                if (odp.kod == 401) {
+                    o.put("st", "brak");
                 }
-            } catch (Exception e) {
-                if (!this.dziala || i != this.pokolenie) {
+                if (!this.dziala || nr != this.pokolenie) {
                     return;
                 }
-                if (!this.przerwano) {
-                    lacze(false, opis(e));
-                    int i2 = this.nieudane + 1;
-                    this.nieudane = i2;
-                    if (i2 % 3 != 2 || !odszukaj()) {
-                        drzemka(this.przerwaSync * 1000);
-                        this.przerwaSync = Math.min(30, this.przerwaSync * 2);
-                    }
+                lacze(true, "");
+                this.przerwaSync = 1;
+                obsluz(o);
+                if (odp.kod == 429 || (!this.st.equals("ok") && !this.st.equals("czeka"))) {
+                    drzemka(60000L);
                 }
-            }
-            if (!this.dziala || i != this.pokolenie) {
-                return;
-            }
-            lacze(true, "");
-            this.przerwaSync = 1;
-            obsluz(jSONObject);
-            if (zadanie.kod == 429 || (!this.st.equals("ok") && !this.st.equals("czeka"))) {
-                drzemka(60000L);
+            } catch (Exception e) {
+                if (!this.dziala || nr != this.pokolenie) {
+                    return;
+                }
+                if (this.przerwano) {
+                    continue;
+                }
+                lacze(false, opis(e));
+                this.nieudane++;
+                if (this.nieudane % 3 != 2 || !odszukaj()) {
+                    drzemka(this.przerwaSync * 1000);
+                    this.przerwaSync = Math.min(30, this.przerwaSync * 2);
+                }
             }
         }
     }
@@ -549,7 +547,8 @@ public class Rdzen {
         if (Double.isNaN(d) || Double.isInfinite(d)) {
             return 0.0d;
         }
-        return Math.round(d * r0) / Math.pow(10.0d, i);
+        double skala = Math.pow(10.0d, i);
+        return Math.round(d * skala) / skala;
     }
 
     static String opis(Throwable th) {
@@ -561,66 +560,139 @@ public class Rdzen {
         return th instanceof Nieudane ? th.getMessage() : th instanceof SocketTimeoutException ? "Sztab nie odpowiada." : th instanceof UnknownHostException ? "Brak internetu albo zły adres sztabu." : ((th instanceof ConnectException) || (th instanceof NoRouteToHostException)) ? "Nie mogę połączyć się ze sztabem. Sprawdź, czy telefon jest w tej samej sieci." : th.getMessage() == null ? "Błąd połączenia." : th.getMessage();
     }
 
+    /**
+     * Jedna runda wysyłania. Najpierw idą zdarzenia bez plików i pozycje (SOS na przedzie), dopiero potem jeden plik.
+     * Dzięki temu duże zdjęcie przy słabym zasięgu nie zatrzymuje alarmów ani śladu.
+     */
     private boolean paczka() throws IOException, JSONException {
-        List<String[]> zKolejki = this.m.zKolejki(40);
-        List<String> pozycje = this.m.pozycje(500);
-        if (zKolejki.isEmpty() && pozycje.isEmpty()) {
-            return false;
-        }
-        JSONArray jSONArray = new JSONArray();
-        JSONArray jSONArray2 = new JSONArray();
-        for (String[] strArr : zKolejki) {
-            if (strArr[2].length() > 0 && !strArr[3].equals("1")) {
-                File plikLokalny = plikLokalny(strArr[2]);
-                if (plikLokalny.exists()) {
-                    Odp zadanie = zadanie("POST", "/t/file/" + strArr[2], zPliku(plikLokalny), "application/octet-stream", 90000);
-                    if (zadanie.kod == 429) {
-                        throw new IOException("Za dużo plików naraz.");
-                    }
-                    if (zadanie.kod != 200) {
-                        this.m.blad(strArr[0], new JSONObject(zadanie.tekst()).optString("err", "Nie udało się wysłać pliku."));
-                        this.sl.zmiana();
-                    }
+        List<String[]> gotowe = new ArrayList<>();
+        String[] zPlikiem = null;
+        for (String[] w : this.m.zKolejki(200)) {
+            if (w[2].length() == 0 || w[3].equals("1")) {
+                if (pilne(w[1])) {
+                    gotowe.add(0, w);
+                } else {
+                    gotowe.add(w);
                 }
-                this.m.plikWyslany(strArr[0], true);
+            } else if (zPlikiem == null) {
+                zPlikiem = w;
             }
-            jSONArray.put(new JSONObject(strArr[1]));
         }
-        Iterator<String> it = pozycje.iterator();
-        while (it.hasNext()) {
-            jSONArray2.put(new JSONObject(it.next()));
+        while (gotowe.size() > Math.min(40, this.partia)) {
+            gotowe.remove(gotowe.size() - 1);
         }
-        if (jSONArray.length() == 0 && jSONArray2.length() == 0) {
+        List<String> pozycje = this.partia > 1 ? this.m.pozycje(500) : gotowe.isEmpty() ? this.m.pozycje(1) : new ArrayList<String>();
+        if (!gotowe.isEmpty() || !pozycje.isEmpty()) {
+            zdarzenia(gotowe, pozycje);
             return true;
         }
-        Odp zadanie2 = zadanie("POST", "/t/ev", new JSONObject().put("ev", jSONArray).put("pos", jSONArray2).toString().getBytes(UTF), "application/json", 30000);
-        if (zadanie2.kod != 200) {
-            throw new Brak(zadanie2.kod, zadanie2.tekst());
+        if (zPlikiem == null) {
+            return false;
         }
-        JSONObject jSONObject = new JSONObject(zadanie2.tekst()).getJSONObject("res");
+        File plik = plikLokalny(zPlikiem[2]);
+        if (plik.exists()) {
+            Odp odp = zadanie("POST", "/t/file/" + zPlikiem[2], zPliku(plik), "application/octet-stream", 90000);
+            if (odp.kod == 429) {
+                throw new IOException("Za dużo plików naraz.");
+            }
+            if (odp.kod != 200) {
+                this.m.blad(zPlikiem[0], new JSONObject(odp.tekst()).optString("err", "Nie udało się wysłać pliku."));
+                this.sl.zmiana();
+            }
+        }
+        this.m.plikWyslany(zPlikiem[0], true);
+        return true;
+    }
+
+    private static boolean pilne(String j) {
+        try {
+            JSONObject o = new JSONObject(j);
+            return o.optString("type").equals("alarm") || obj(o, "p").optString("text").startsWith("SOS:");
+        } catch (JSONException e) {
+            return false;
+        }
+    }
+
+    private void zdarzenia(List<String[]> wpisy, List<String> pozycje) throws IOException, JSONException {
+        JSONArray ev = new JSONArray();
+        JSONArray pos = new JSONArray();
+        for (String[] w : wpisy) {
+            ev.put(new JSONObject(w[1]));
+        }
+        for (String p : pozycje) {
+            pos.put(new JSONObject(p));
+        }
+        Odp odp = zadanie("POST", "/t/ev", new JSONObject().put("ev", ev).put("pos", pos).toString().getBytes(UTF), "application/json", 30000);
+        if (odp.kod == 400 || odp.kod == 413) {
+            // jeden zły wpis nie może zatrzymać całej kolejki: dzielimy paczkę, aż zostanie sam winny
+            if (this.partia > 1) {
+                this.partia = this.partia > 40 ? 20 : this.partia / 2;
+                return;
+            }
+            this.m.usunPozycje(pozycje.size());
+            for (String[] w : wpisy) {
+                this.m.blad(w[0], "Sztab odrzucił wpis.");
+            }
+            this.partia = 40;
+            this.sl.zmiana();
+            return;
+        }
+        if (odp.kod != 200) {
+            throw new Brak(odp.kod, odp.tekst());
+        }
+        this.partia = Math.min(40, this.partia * 2);
+        JSONObject res = new JSONObject(odp.tekst()).getJSONObject("res");
+        boolean ok = false;
         this.m.poczatek();
         try {
             this.m.usunPozycje(pozycje.size());
-            for (int i = 0; i < jSONArray.length(); i++) {
-                String string = jSONArray.getJSONObject(i).getString("id");
-                String optString = jSONObject.optString(string, "");
-                if (optString.length() == 0) {
-                    this.m.usunZKolejki(string);
-                } else if (optString.equals("plik")) {
-                    this.m.plikWyslany(string, false);
+            for (int i = 0; i < ev.length(); i++) {
+                String nr = ev.getJSONObject(i).getString("id");
+                String wynik = res.optString(nr, "");
+                if (wynik.length() == 0) {
+                    this.m.usunZKolejki(nr);
+                } else if (wynik.equals("plik")) {
+                    this.m.plikWyslany(nr, false);
                 } else {
-                    this.m.blad(string, optString);
+                    this.m.blad(nr, wynik);
                 }
             }
-            this.m.koniec(true);
-            if (jSONArray.length() > 0) {
-                this.sl.zmiana();
-            }
-            return true;
-        } catch (Throwable th) {
-            this.m.koniec(false);
-            throw th;
+            ok = true;
+        } finally {
+            this.m.koniec(ok);
         }
+        if (ev.length() > 0) {
+            this.sl.zmiana();
+        }
+    }
+
+    /** SOS idzie natychmiast osobnym połączeniem, nawet gdy w tle wysyła się duży plik. Sztab rozpoznaje powtórkę po id. */
+    private void sosTeraz(final String id, final String j) {
+        final int nr = this.pokolenie;
+        new Thread(new Runnable() {
+            @Override
+            public void run() {
+                for (int i = 0; i < 40 && Rdzen.this.dziala && nr == Rdzen.this.pokolenie; i++) {
+                    try {
+                        Odp odp = zadanie("POST", "/t/ev", new JSONObject().put("ev", new JSONArray().put(new JSONObject(j))).put("pos", new JSONArray()).toString().getBytes(UTF), "application/json", 10000);
+                        if (odp.kod == 200) {
+                            if (new JSONObject(odp.tekst()).getJSONObject("res").optString(id, "").length() == 0) {
+                                Rdzen.this.m.usunZKolejki(id);
+                                Rdzen.this.sl.zmiana();
+                            }
+                            return;
+                        }
+                    } catch (Exception e) {
+                        // kolejna próba niżej; wpis i tak czeka w kolejce
+                    }
+                    try {
+                        Thread.sleep(Math.min(10000, 1000 * (i + 1)));
+                    } catch (InterruptedException e) {
+                        return;
+                    }
+                }
+            }
+        }, "gf-sos").start();
     }
 
     private void polaczAdresy(JSONArray jSONArray) throws JSONException {
@@ -780,7 +852,7 @@ public class Rdzen {
 
     private synchronized void zapiszKonto() {
         try {
-            this.m.zapisz("konto", new JSONObject().put("klucz", this.klucz).put("id", this.id).put("odcisk", this.odcisk).put("adresy", this.adresy).put("st", this.st).put("ja", this.ja).put("koledzy", this.koledzy).put("zespoly", this.zespoly).put("akcja", this.akcja).put("n", this.n).toString());
+            this.m.zapisz("konto", new JSONObject().put("klucz", this.klucz).put("id", this.id).put("odcisk", this.odcisk).put("adresy", this.adresy).put("st", this.st).put("ja", this.ja).put("koledzy", this.koledzy).put("zespoly", this.zespoly).put("akcja", this.akcja).put("n", this.n).put("roznica", this.roznica).toString());
         } catch (JSONException e) {
             throw new IllegalStateException(e);
         }
@@ -945,82 +1017,38 @@ public class Rdzen {
         obudz();
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:30:0x00f0 A[LOOP:1: B:15:0x0077->B:30:0x00f0, LOOP_END] */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public String sprawdz(JSONObject jSONObject) {
-        String str;
-        IOException e;
-        Throwable th;
-        HttpsURLConnection httpsURLConnection;
+    public String sprawdz(JSONObject zapr) {
         StringBuilder sb = new StringBuilder("Telefon: " + this.otwieracz.siec());
-        JSONArray optJSONArray = jSONObject != null ? jSONObject.optJSONArray("a") : this.adresy;
-        String optString = jSONObject != null ? jSONObject.optString("p") : this.odcisk;
-        if (optJSONArray == null || optJSONArray.length() == 0) {
-            return ((Object) sb) + "\nBrak adresu sztabu.";
+        JSONArray adr = zapr != null ? zapr.optJSONArray("a") : this.adresy;
+        String odc = zapr != null ? zapr.optString("p") : this.odcisk;
+        if (adr == null || adr.length() == 0) {
+            return sb + "\nBrak adresu sztabu.";
         }
-        for (int i = 0; i < optJSONArray.length() && i < 5; i++) {
-            String optString2 = optJSONArray.optJSONObject(i).optString("u", optJSONArray.optJSONObject(i).optString("url"));
-            String str2 = "";
-            int i2 = 0;
-            while (true) {
-                if (i2 >= 2) {
-                    break;
-                }
-                HttpsURLConnection httpsURLConnection2 = null;
+        for (int i = 0; i < adr.length() && i < 5; i++) {
+            String url = adr.optJSONObject(i).optString("u", adr.optJSONObject(i).optString("url"));
+            String wynik = "";
+            for (int droga = 0; droga < 2 && !wynik.equals("działa"); droga++) {
+                HttpsURLConnection c = null;
                 try {
-                    try {
-                        httpsURLConnection = (HttpsURLConnection) this.otwieracz.otworz(new URL(optString2 + "/t/ping"), i2 == 1);
-                    } catch (Throwable th2) {
-                        th = th2;
+                    c = (HttpsURLConnection) this.otwieracz.otworz(new URL(url + "/t/ping"), droga == 1);
+                    if (c == null) {
+                        break;
                     }
-                } catch (IOException e2) {
-                    e = e2;
-                }
-                if (httpsURLConnection != null) {
-                    try {
-                        httpsURLConnection.setSSLSocketFactory(fabryka(optString));
-                        httpsURLConnection.setHostnameVerifier(KAZDA);
-                        httpsURLConnection.setConnectTimeout(4000);
-                        httpsURLConnection.setReadTimeout(7000);
-                        httpsURLConnection.getResponseCode();
-                        if (httpsURLConnection != null) {
-                            httpsURLConnection.disconnect();
-                            str = "działa";
-                        } else {
-                            str = "działa";
-                        }
-                    } catch (IOException e3) {
-                        e = e3;
-                        httpsURLConnection2 = httpsURLConnection;
-                        str = etap(e);
-                        if (httpsURLConnection2 != null) {
-                            httpsURLConnection2.disconnect();
-                        }
-                        if (str.equals("działa")) {
-                            sb.append("\n").append(optString2.replace("https://", "")).append(": ").append(str);
-                        }
-                    } catch (Throwable th3) {
-                        th = th3;
-                        httpsURLConnection2 = httpsURLConnection;
-                        if (httpsURLConnection2 == null) {
-                            throw th;
-                        }
-                        httpsURLConnection2.disconnect();
-                        throw th;
+                    c.setSSLSocketFactory(fabryka(odc));
+                    c.setHostnameVerifier(KAZDA);
+                    c.setConnectTimeout(4000);
+                    c.setReadTimeout(7000);
+                    c.getResponseCode();
+                    wynik = "działa";
+                } catch (IOException e) {
+                    wynik = etap(e);
+                } finally {
+                    if (c != null) {
+                        c.disconnect();
                     }
-                    if (str.equals("działa")) {
-                        i2++;
-                        str2 = str;
-                    }
-                } else if (httpsURLConnection != null) {
-                    httpsURLConnection.disconnect();
-                    str = str2;
                 }
             }
-            str = str2;
-            sb.append("\n").append(optString2.replace("https://", "")).append(": ").append(str);
+            sb.append("\n").append(url.replace("https://", "")).append(": ").append(wynik);
         }
         return sb.toString();
     }
@@ -1084,8 +1112,12 @@ public class Rdzen {
     public String wyslij(String str, String str2, JSONObject jSONObject) {
         String nowyId = nowyId();
         try {
-            this.m.doKolejki(nowyId, new JSONObject().put("id", nowyId).put("t", System.currentTimeMillis() + this.roznica).put("type", str).put("to", str2).put("p", jSONObject).toString(), jSONObject.optString("file", ""));
+            String j = new JSONObject().put("id", nowyId).put("t", System.currentTimeMillis() + this.roznica).put("type", str).put("to", str2).put("p", jSONObject).toString();
+            this.m.doKolejki(nowyId, j, jSONObject.optString("file", ""));
             obudz();
+            if (pilne(j) && jSONObject.optString("file", "").length() == 0) {
+                sosTeraz(nowyId, j);
+            }
             this.sl.zmiana();
             return nowyId;
         } catch (JSONException e) {

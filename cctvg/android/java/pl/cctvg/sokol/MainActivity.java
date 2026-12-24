@@ -477,7 +477,7 @@ public class MainActivity extends Activity {
             return;
         }
         final File file = new File(getCacheDir(), "aparat.jpg");
-        final boolean z = (i == GALLERY || i == QR_PICTURE) ? CAMERA : false;
+        final boolean z = i == GALLERY || i == QR_PICTURE;
         final boolean z2 = i == QR_PICTURE;
         if (z && (intent == null || intent.getData() == null)) {
             return;
@@ -639,8 +639,8 @@ public class MainActivity extends Activity {
                     startSharing();
                     return;
                 }
-                boolean z = checkSelfPermission("android.permission.ACCESS_COARSE_LOCATION") == 0 ? CAMERA : false;
-                boolean z2 = shouldShowRequestPermissionRationale("android.permission.ACCESS_FINE_LOCATION") ? false : CAMERA;
+                boolean z = checkSelfPermission("android.permission.ACCESS_COARSE_LOCATION") == 0;
+                boolean z2 = !shouldShowRequestPermissionRationale("android.permission.ACCESS_FINE_LOCATION");
                 say(z ? "Potrzebna jest dokładna lokalizacja. Naciśnij jeszcze raz i wybierz „Dokładna”." : "Bez zgody na lokalizację pozycja nie będzie wysyłana.");
                 if (!z2 || z) {
                     return;

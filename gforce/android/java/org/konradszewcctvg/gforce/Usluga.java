@@ -246,7 +246,6 @@ public final class Usluga extends Service implements Rdzen.Sluchacz, LocationLis
             }
             return rdzen2;
         }
-        return rdzen2;
     }
 
     static Network siecWifi(Context context) {
@@ -284,45 +283,39 @@ public final class Usluga extends Service implements Rdzen.Sluchacz, LocationLis
     }
 
     static JSONArray szukajSztabu(Context context, String str) throws IOException {
-        HashSet hashSet;
-        Network siecWifi = siecWifi(context);
-        JSONArray jSONArray = new JSONArray();
-        int i = siecWifi == null ? 1 : 0;
-        while (true) {
-            int i2 = i;
-            if (i2 >= 2 || jSONArray.length() != 0) {
-                break;
-            }
-            DatagramSocket datagramSocket = new DatagramSocket();
+        Network wifi = siecWifi(context);
+        JSONArray wynik = new JSONArray();
+        for (int droga = wifi == null ? 1 : 0; droga < 2 && wynik.length() == 0; droga++) {
+            DatagramSocket gniazdo = new DatagramSocket();
             try {
-                hashSet = new HashSet();
-                if (i2 == 0) {
-                    siecWifi.bindSocket(datagramSocket);
+                if (droga == 0) {
+                    try {
+                        wifi.bindSocket(gniazdo);
+                    } catch (IOException e) {
+                        // Wi-Fi właśnie zniknęło: szukamy zwykłą drogą
+                    }
                 }
-            } catch (IOException e) {
-            } finally {
-                datagramSocket.close();
-            }
-            if (str.length() > 0) {
-                hashSet.add(InetAddress.getByName(str.replace("https://", "").split("[:/]")[0]));
-            } else {
-                hashSet.add(InetAddress.getByName("255.255.255.255"));
-                Iterator it = Collections.list(NetworkInterface.getNetworkInterfaces()).iterator();
-                while (it.hasNext()) {
-                    NetworkInterface networkInterface = (NetworkInterface) it.next();
-                    if (networkInterface.isUp()) {
-                        for (InterfaceAddress interfaceAddress : networkInterface.getInterfaceAddresses()) {
-                            if (interfaceAddress.getBroadcast() != null) {
-                                hashSet.add(interfaceAddress.getBroadcast());
+                HashSet<InetAddress> cele = new HashSet<>();
+                if (str.length() > 0) {
+                    cele.add(InetAddress.getByName(str.replace("https://", "").split("[:/]")[0]));
+                } else {
+                    cele.add(InetAddress.getByName("255.255.255.255"));
+                    for (NetworkInterface karta : Collections.list(NetworkInterface.getNetworkInterfaces())) {
+                        if (karta.isUp()) {
+                            for (InterfaceAddress a : karta.getInterfaceAddresses()) {
+                                if (a.getBroadcast() != null) {
+                                    cele.add(a.getBroadcast());
+                                }
                             }
                         }
                     }
                 }
+                wynik = Rdzen.szukaj(gniazdo, cele);
+            } finally {
+                gniazdo.close();
             }
-            jSONArray = Rdzen.szukaj(datagramSocket, hashSet);
-            i = i2 + 1;
         }
-        return jSONArray;
+        return wynik;
     }
 
     static void uruchom(Context context) {
@@ -369,14 +362,8 @@ public final class Usluga extends Service implements Rdzen.Sluchacz, LocationLis
         kamera("ekran");
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:15:0x0057  */
-    /* JADX WARN: Removed duplicated region for block: B:18:? A[RETURN, SYNTHETIC] */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
     void kamera(String str) {
         Zrodlo zrodlo;
-        Ekran ekran2;
         boolean z = this.obraz != null;
         if (z) {
             Obraz obraz = this.obraz;
@@ -408,26 +395,19 @@ public final class Usluga extends Service implements Rdzen.Sluchacz, LocationLis
             this.zgodaEkranu = null;
         }
         try {
-            if (zrodlo == null) {
-                if (z) {
-                    rdzen(this).wyslij("cam", "HQ", new JSONObject().put("on", false));
-                    naWierzch();
-                }
-                odswiezLacze();
-                ekran2 = ekran;
-                if (ekran2 == null) {
-                    ekran2.zmiana();
-                    return;
-                }
-                return;
+            if (zrodlo != null) {
+                this.obraz = new Obraz(this, rdzen(this), str, zrodlo);
+                naWierzch();
+                rdzen(this).wyslij("cam", "HQ", new JSONObject().put("on", true).put("src", str));
+                this.obraz.start();
+            } else if (z) {
+                rdzen(this).wyslij("cam", "HQ", new JSONObject().put("on", false));
+                naWierzch();
             }
-            this.obraz = new Obraz(this, rdzen(this), str, zrodlo);
-            naWierzch();
-            rdzen(this).wyslij("cam", "HQ", new JSONObject().put("on", true).put("src", str));
-            this.obraz.start();
             odswiezLacze();
-            ekran2 = ekran;
-            if (ekran2 == null) {
+            Ekran ekran2 = ekran;
+            if (ekran2 != null) {
+                ekran2.zmiana();
             }
         } catch (JSONException e) {
             throw new IllegalStateException(e);

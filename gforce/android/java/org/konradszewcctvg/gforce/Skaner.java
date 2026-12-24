@@ -57,8 +57,8 @@ public final class Skaner extends Activity implements SurfaceHolder.Callback, Ca
     }
 
     static String czytaj(byte[] bArr, int i, int i2) {
-        EnumMap enumMap = new EnumMap(DecodeHintType.class);
-        enumMap.put((EnumMap) DecodeHintType.TRY_HARDER, (DecodeHintType) Boolean.TRUE);
+        EnumMap<DecodeHintType, Object> enumMap = new EnumMap<>(DecodeHintType.class);
+        enumMap.put(DecodeHintType.TRY_HARDER, Boolean.TRUE);
         try {
             return new QRCodeReader().decode(new BinaryBitmap(new HybridBinarizer(new PlanarYUVLuminanceSource(bArr, i, i2, 0, 0, i, i2, false))), enumMap).getText();
         } catch (ReaderException e) {

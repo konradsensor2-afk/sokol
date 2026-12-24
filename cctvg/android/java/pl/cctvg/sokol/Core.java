@@ -50,6 +50,16 @@ final class Core {
                         }
                     }
                 }, 1L, 3L, TimeUnit.SECONDS);
+                // SOS ma własny wątek: nie czeka na zdjęcia, filmy ani na odpowiedź serwera
+                net.scheduleWithFixedDelay(new Runnable() {
+                    @Override
+                    public void run() {
+                        try {
+                            Core.engine.sosNow();
+                        } catch (Throwable th) {
+                        }
+                    }
+                }, 1L, 1L, TimeUnit.SECONDS);
             }
             engine2 = engine;
         }
