@@ -101,11 +101,11 @@
   OKNA.forEach(function (o, i) { var b = btn(o[0], function () { otworz(o[0] === 'Raport' ? 'Raport z akcji' : o[0] === 'Służby' ? 'Współpraca ze służbami' : o[0], o[1], o[2]); if (strona) strona(); }); if (!i) b.appendChild(licznik); pasek.appendChild(b); });
   function ustaw() {
     var m = document.querySelector('.map'), r = m && m.getBoundingClientRect(); pasek.hidden = !r || r.width < 300 || r.height < 160; if (pasek.hidden) return;
-    spozn.style.left = r.left + r.width / 2 + 'px'; spozn.style.bottom = innerHeight - r.bottom + 50 + 'px'; spozn.style.maxWidth = Math.min(620, r.width - 130) + 'px';
     var sz = m.querySelector('.sz'), zg = [].filter.call(document.querySelectorAll('.pto,.map .mt,.map .mz'), function (e) { return e.offsetWidth; }), lewa = r.left + 10, prawa = r.right - 10, top = r.top + 10, s = sz && sz.offsetWidth ? sz.getBoundingClientRect() : null;
     zg.forEach(function (e) { var q = e.getBoundingClientRect(); if (q.top < (s ? s.bottom : r.top + 60) + 50 && q.left > r.left + r.width / 2) prawa = Math.min(prawa, q.left - 10); });
     if (s) { top = s.top; if (prawa - s.right - 10 >= pasek.offsetWidth) lewa = s.right + 10; else top = s.bottom + 8; }
     pasek.style.left = Math.max(lewa, lewa + (prawa - lewa - pasek.offsetWidth) / 2) + 'px'; pasek.style.top = top + 'px'; pasek.style.maxWidth = Math.max(200, prawa - lewa) + 'px';
+    var pp = pasek.getBoundingClientRect(); spozn.style.left = r.left + r.width / 2 + 'px'; spozn.style.bottom = 'auto'; spozn.style.top = Math.max(pp.bottom + 10, r.top + 60) + 'px'; spozn.style.maxWidth = Math.min(620, r.width - 130) + 'px';
   }
 
   // ---------- SOS po zamknięciu akcji i telefony, które nie oddały danych ----------
