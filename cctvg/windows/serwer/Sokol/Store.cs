@@ -42,6 +42,13 @@ public class Store
 
 	public readonly List<Audit> Log = new List<Audit>();
 
+	public readonly Dictionary<string, Rozkaz> Rozkazy = new Dictionary<string, Rozkaz>();
+
+	public readonly Dictionary<string, Odpowiedz> Odpowiedzi = new Dictionary<string, Odpowiedz>();
+
+	/// <summary>Kiedy telefon ostatnio coś dosłał lub odezwał się po zakończeniu akcji (tylko w pamięci).</summary>
+	public readonly Dictionary<string, long> Oddali = new Dictionary<string, long>();
+
 	public List<Formation> Formations = new List<Formation>
 	{
 		new Formation("sokol", "Sokół", "#26c6b0"),
@@ -93,6 +100,55 @@ public class Store
 		KeepTeam();
 	}
 
+	/// <summary>Kopia do raportu: tylko w pamięci, niczego nie zapisuje.</summary>
+	private Store(string dir, bool _)
+	{
+		Dir = dir;
+	}
+
+	/// <summary>Odtwarza akcję z wierszy dziennika (bieżącego albo z archiwum) do raportu.</summary>
+	public static Store ZWierszy(string dir, IEnumerable<string> lines)
+	{
+		Store s = new Store(dir, true);
+		foreach (string line in lines)
+		{
+			s.Wczytaj(line);
+		}
+		return s;
+	}
+
+	private readonly Dictionary<string, long> wersje = new Dictionary<string, long>();
+
+	private void Wczytaj(string line)
+	{
+		if (line.Length < 2)
+		{
+			return;
+		}
+		try
+		{
+			using JsonDocument doc = JsonDocument.Parse(line);
+			JsonElement e = doc.RootElement;
+			string k = e.GetProperty("k").GetString();
+			JsonElement d = e.GetProperty("d");
+			if (k is not ("pos" or "msg" or "audit"))
+			{
+				string key = ((k == "formations") ? k : (k + ":" + d.GetProperty("id").GetString()));
+				long t = (e.TryGetProperty("t", out var tt) ? tt.GetInt64() : 0L);
+				if (t < wersje.GetValueOrDefault(key))
+				{
+					return;
+				}
+				wersje[key] = t;
+			}
+			Apply(k, d.Clone());
+		}
+		catch (Exception ex) when (ex is JsonException or InvalidOperationException or KeyNotFoundException)
+		{
+			// urwany wiersz (np. po zaniku prądu) nie może zablokować raportu
+		}
+	}
+
 	public void KeepTeam()
 	{
 		if (Formations.All((Formation f) => f.Id != "sokol"))
@@ -132,6 +188,13 @@ public class Store
 						invite.Uses = Math.Max(invite.Uses, value.Uses);
 					}
 					Invites[invite.Id] = invite;
+				}
+				break;
+			case 'a':
+				if (k == "answer")
+				{
+					Odpowiedz odpowiedz = R<Odpowiedz>();
+					Odpowiedzi[odpowiedz.Id] = odpowiedz;
 				}
 				break;
 			case 'r':
@@ -232,6 +295,16 @@ public class Store
 			{
 				Log.Add(R<Audit>());
 			}
+			else if (k == "order")
+			{
+				Rozkaz rozkaz = R<Rozkaz>();
+				if (Rozkazy.TryGetValue(rozkaz.Id, out var staryRozkaz) && staryRozkaz.Cancelled)
+				{
+					rozkaz.Cancelled = true;
+					rozkaz.CancelT = staryRozkaz.CancelT;
+				}
+				Rozkazy[rozkaz.Id] = rozkaz;
+			}
 			break;
 		case 10:
 			if (k == "formations")
@@ -262,6 +335,9 @@ public class Store
 		MsgSeq = 0L;
 		Alarms.Clear();
 		Log.Clear();
+		Rozkazy.Clear();
+		Odpowiedzi.Clear();
+		Oddali.Clear();
 	}
 
 	public void Import(IEnumerable<string> lines)

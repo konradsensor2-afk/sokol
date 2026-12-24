@@ -203,7 +203,32 @@ public class Ledger
 	{
 		starts.Add(f.Position);
 		f.Write(Encoding.UTF8.GetBytes(line + "\n"));
-		f.Flush();
+		// Zapis ma przetrwać zanik prądu, a nie tylko zamknięcie programu. Pozycje (jest ich najwięcej) najwyżej raz na sekundę.
+		long now = Environment.TickCount64;
+		bool pozycja = line.StartsWith("{\"k\":\"pos\"");
+		if (!pozycja || now - lastSync > 1000)
+		{
+			f.Flush(flushToDisk: true);
+			lastSync = now;
+		}
+		else
+		{
+			f.Flush();
+		}
+	}
+
+	private long lastSync;
+
+	public List<string> Lines()
+	{
+		using FileStream s = new FileStream(file, FileMode.Open, FileAccess.Read, FileShare.ReadWrite);
+		using StreamReader r = new StreamReader(s, Encoding.UTF8);
+		List<string> list = new List<string>();
+		while (r.ReadLine() is { } line)
+		{
+			list.Add(line);
+		}
+		return list;
 	}
 
 	public bool Import(string line, Func<string, JsonElement, string, bool> accept, Action<string, JsonElement> apply)

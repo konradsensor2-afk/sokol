@@ -17,4 +17,9 @@ public class Sos
 	public string AckBy { get; set; }
 
 	public long AckT { get; set; }
+
+	public long Recv { get; set; }
+
+	/// <summary>Wiek pozycji w sekundach w chwili alarmu (-1: nieznany).</summary>
+	public long FixAge { get; set; } = -1L;
 }

@@ -113,6 +113,15 @@ public class Program
 		{
 			string text4 = c.Request.Path.Value ?? "/";
 			c.Response.Headers["X-Content-Type-Options"] = "nosniff";
+			if (!text4.StartsWith("/api/"))
+			{
+				// panelu nie da się osadzić w cudzej stronie ani wczytać w nim obcego skryptu
+				c.Response.Headers["X-Frame-Options"] = "SAMEORIGIN";
+			}
+			else
+			{
+				c.Response.Headers["Cache-Control"] = "no-store";
+			}
 			c.Response.Headers["Referrer-Policy"] = "strict-origin-when-cross-origin";
 			if (text4.StartsWith("/api/admin"))
 			{
@@ -207,16 +216,17 @@ public class Program
 				}
 			}
 		});
+		(long znak, string skrot) skrotApk = (0L, "");
 		app.MapGet("/pobierz", (Func<IResult>)(() =>
 		{
-			string text4 = (File.Exists(apk) ? $"<p>Wersja {"1.4.2"} · {new FileInfo(apk).Length / 1024} KB · Android 8 lub nowszy</p><p><a class=b href=/sokol.apk>Pobierz aplikację</a></p><p class=s>SHA-256: {Convert.ToHexString(SHA256.HashData(File.ReadAllBytes(apk))).ToLowerInvariant()}</p>" : "<p>Brak pliku aplikacji na serwerze.</p>");
+			string text4 = (File.Exists(apk) ? $"<p>Wersja {Wersja.Nr} · {new FileInfo(apk).Length / 1024} KB · Android 8 lub nowszy</p><p><a class=b href=/sokol.apk>Pobierz aplikację</a></p><p class=s>SHA-256: {SkrotApk()}</p>" : "<p>Brak pliku aplikacji na serwerze.</p>");
 			return Results.Content(Pages.Wrap("SOKÓŁ Android", text4 + "<ol><li>Pobierz plik i otwórz go.</li><li>Zezwól przeglądarce na instalację nieznanych aplikacji.</li><li>Aplikacja jest spoza Sklepu Play, więc telefon może wyświetlić ostrzeżenie. Sprawdź, czy instalujesz SOKÓŁ, i potwierdź.</li><li>Po instalacji zeskanuj drugi kod: „Dołącz do akcji”.</li></ol>"), "text/html; charset=utf-8");
 		}));
 		app.MapGet("/sokol.apk", (Func<IResult>)(() => (!File.Exists(apk)) ? Results.NotFound() : Results.File(apk, "application/vnd.android.package-archive", "sokol.apk")));
 		app.MapGet("/j", (Func<IResult>)(() => Results.Content(Pages.Wrap("Dołącz do akcji", $"<h2>Bez instalowania</h2><p>Dla służb i każdego, kto nie chce aplikacji. Działa też na iPhonie i laptopie.</p><p><a class=b id=w href=\"#\">Otwórz w przeglądarce</a></p>\n<p class=\"s n\">Pojawi się ostrzeżenie o połączeniu, bo to prywatny serwer akcji. Sprawdź, czy adres zgadza się z tym od dowódcy, i wybierz „Zaawansowane”, a potem „Przejdź” (iPhone: „Pokaż szczegóły”, „odwiedź witrynę”). Pozycja jest wysyłana tylko przy włączonym ekranie.</p>\n<div id=a><h2>Aplikacja na Androida</h2>\n<p>1. Zainstaluj aplikację SOKÓŁ, jeśli jeszcze jej nie masz.</p><p><a class=b href=/pobierz>Pobierz aplikację</a></p>\n<p>2. Otwórz zaproszenie w aplikacji.</p><p><a class=b id=o href=\"#\">Otwórz w SOKÓŁ</a></p>\n<p class=s>Jeśli przycisk nie działa, skopiuj ten kod i wklej w aplikacji:</p><textarea id=k readonly rows=4></textarea></div>\n<script>var h=location.hash.slice(1);var l='sokol://join?'+h;document.getElementById('o').href=l;document.getElementById('k').value=l;\nvar t=new URLSearchParams(h).get('t')||'';document.getElementById('w').href='https://'+location.hostname+':{tlsPort}/w/#t='+encodeURIComponent(t);if(!/Android/i.test(navigator.userAgent))document.getElementById('a').hidden=true</script>"), "text/html; charset=utf-8")));
 		app.MapGet("/centrum", (Func<HttpContext, IResult>)((HttpContext c) => (!remoteAdmin && c.Request.IsHttps && SameNetwork(c)) ? Results.Json(new
 		{
-			sokol = "1.4.2",
+			sokol = Wersja.Nr,
 			name = Environment.MachineName,
 			open = members.LanOpen
 		}, Store.Json) : Results.NotFound()));
@@ -358,7 +368,7 @@ public class Program
 				{
 					server = new
 					{
-						version = "1.4.2",
+						version = Wersja.Nr,
 						env = (remoteAdmin ? "serwer w internecie" : "serwer na komputerze dowódcy"),
 						remote = remoteAdmin,
 						time = Store.Now,
@@ -370,6 +380,8 @@ public class Program
 						check = CheckCode(),
 						lanOpen = members.LanOpen,
 						apk = File.Exists(apk),
+					diskFree = WolnyDysk(),
+					late = store.Zalegli(),
 						hasBoard = hasBoard,
 						board = ((member == null) ? null : (member.First + " " + member.Last)),
 						backup = ((backup != null) ? new
@@ -404,7 +416,9 @@ public class Program
 					films = store.Pending(),
 					messages = store.Msgs.TakeLast(300),
 					sos = store.Alarms.Values,
-					audit = store.Log.TakeLast(400)
+					audit = store.Log.TakeLast(400),
+				orders = store.Rozkazy.Values.OrderByDescending((Rozkaz r) => r.T).Take(100),
+				answers = store.Odpowiedzi.Values
 				}, Store.Json);
 			}
 		}));
@@ -451,7 +465,24 @@ public class Program
 				return Results.Ok(new { store.Op.Id });
 			}
 		}));
-		endpoints.MapPost("/archive", (Func<IResult>)(() => (!store.Archive()) ? Err(409, "Zarchiwizować można tylko zakończoną akcję.") : Results.Ok()));
+		long archiwumPytano = 0L;
+		endpoints.MapPost("/archive", (Func<IResult>)(() =>
+		{
+			lock (store.Gate)
+			{
+				List<string> zalegli = store.Zalegli();
+				if (zalegli.Count > 0 && Store.Now - archiwumPytano > 60000)
+				{
+					archiwumPytano = Store.Now;
+					return Err(409, $"Nie wszystkie telefony oddały dane po akcji ({string.Join(", ", zalegli.Take(8))}{((zalegli.Count > 8) ? " i inne" : "")}). Poczekaj, aż złapią zasięg, albo naciśnij jeszcze raz, żeby mimo to zamknąć akcję.");
+				}
+				archiwumPytano = 0L;
+				return (!store.Archive()) ? Err(409, "Zarchiwizować można tylko zakończoną akcję.") : Results.Ok();
+			}
+		}));
+		endpoints.MapTeren(store);
+		endpoints.MapRaport(store);
+		app.MapRozkazy(endpoints, store);
 		endpoints.MapPost("/op/status", (Func<JsonElement, IResult>)((JsonElement b) =>
 		{
 			string text4 = b.Str("status", 20);
@@ -1594,7 +1625,7 @@ public class Program
 				ok = true
 			});
 		}));
-		app.MapGet("/api/session", (Func<HttpContext, long?, long?, IResult>)((HttpContext c, long? since, long? plan) =>
+		app.MapGet("/api/session", (Func<HttpContext, long?, long?, string, IResult>)((HttpContext c, long? since, long? plan, string? rozkazy) =>
 		{
 			lock (store.Gate)
 			{
@@ -1615,8 +1646,11 @@ public class Program
 				string rank = p.Rank;
 				long lastSeq = p.LastSeq;
 				string memberId = p.MemberId;
+				var (orders, ordTag) = flag ? store.DlaTelefonu(p, rozkazy ?? "") : (null, null);
 				return Results.Json(new
 				{
+					orders = orders,
+					ordTag = ordTag,
 					Status = status,
 					Call = call,
 					First = first,
@@ -1664,7 +1698,7 @@ public class Program
 		{
 			lock (store.Gate)
 			{
-				var (participant, result2) = store.Auth(c);
+				var (participant, result2) = store.Auth(c, late: true);
 				if (result2 != null)
 				{
 					return result2;
@@ -1686,6 +1720,8 @@ public class Program
 				int num2 = 0;
 				long now = Store.Now;
 				long num3 = participant.LastSeq;
+				long off = store.Zegar(participant, b, property.EnumerateArray().Select((JsonElement e) => (long)e.Num("t").GetValueOrDefault()).DefaultIfEmpty(0L).Max());
+				long doKiedy = (store.Closed ? store.Op.End : now) + 120000;
 				foreach (JsonElement item7 in from e in property.EnumerateArray()
 					orderby e.Num("seq").GetValueOrDefault()
 					select e)
@@ -1694,7 +1730,7 @@ public class Program
 					{
 						Pid = participant.Id,
 						Seq = (long)item7.Num("seq").GetValueOrDefault(),
-						T = (long)item7.Num("t").GetValueOrDefault(),
+						T = (long)item7.Num("t").GetValueOrDefault() + off,
 						Lat = (item7.Num("lat") ?? 999.0),
 						Lon = (item7.Num("lon") ?? 999.0),
 						Acc = (item7.Num("acc") ?? 999.0),
@@ -1704,7 +1740,7 @@ public class Program
 						Recv = now
 					};
 					num3 = Math.Max(num3, pos.Seq);
-					if (pos.Seq <= participant.LastSeq || Math.Abs(pos.Lat) > 90.0 || Math.Abs(pos.Lon) > 180.0 || pos.Acc < 0.0 || pos.T > now + 120000 || pos.T < participant.Approved - 120000)
+					if (pos.Seq <= participant.LastSeq || Math.Abs(pos.Lat) > 90.0 || Math.Abs(pos.Lon) > 180.0 || pos.Acc < 0.0 || pos.T > doKiedy || pos.T < participant.Approved - 120000)
 					{
 						num2++;
 					}
@@ -1740,7 +1776,7 @@ public class Program
 			}
 			lock (store.Gate)
 			{
-				var (p, result2) = store.Auth(c);
+				var (p, result2) = store.Auth(c, late: true);
 				if (result2 != null)
 				{
 					return result2;
@@ -1769,7 +1805,7 @@ public class Program
 					Lat = b.Num("lat"),
 					Lon = b.Num("lon"),
 					Acc = b.Num("acc").GetValueOrDefault(),
-					T = (long)(b.Num("t") ?? ((double)Store.Now)),
+					T = Math.Min(Store.Now, (long)(b.Num("t") ?? ((double)Store.Now)) + store.Zegar(p, b)),
 					Recv = Store.Now
 				};
 				if (array != null)
@@ -1793,7 +1829,7 @@ public class Program
 		{
 			lock (store.Gate)
 			{
-				IResult item = store.Auth(c).Item2;
+				IResult item = store.Auth(c, late: true).Item2;
 				if (item != null)
 				{
 					return item;
@@ -1821,7 +1857,7 @@ public class Program
 			await c.Request.Body.CopyToAsync(m);
 			lock (store.Gate)
 			{
-				var (p, result2) = store.Auth(c);
+				var (p, result2) = store.Auth(c, late: true);
 				if (result2 != null)
 				{
 					return result2;
@@ -1848,7 +1884,7 @@ public class Program
 			}
 			lock (store.Gate)
 			{
-				var (p, result2) = store.Auth(c);
+				var (p, result2) = store.Auth(c, late: true, sos: true);
 				if (result2 != null)
 				{
 					return result2;
@@ -1860,13 +1896,22 @@ public class Program
 						Id = Store.Same(p.Id, cid),
 						Pid = p.Id,
 						ClientId = cid,
-						T = Store.Now,
+						T = Math.Min(Store.Now, (long)(b.Num("t") ?? ((double)Store.Now)) + store.Zegar(p, b)),
+						Recv = Store.Now,
 						Lat = b.Num("lat"),
-						Lon = b.Num("lon")
+						Lon = b.Num("lon"),
+						FixAge = (long)(b.Num("fixAge") ?? (-1.0))
 					};
+					Pos ostatnia = store.Positions.LastOrDefault((Pos x) => x.Pid == p.Id);
+					if (ostatnia != null && (!sos.Lat.HasValue || !sos.Lon.HasValue || (sos.FixAge >= 0 && ostatnia.T > sos.T - sos.FixAge * 1000 + 5000)))
+					{
+						sos.Lat = ostatnia.Lat;
+						sos.Lon = ostatnia.Lon;
+						sos.FixAge = Math.Max(0L, (sos.T - ostatnia.T) / 1000);
+					}
 					store.Alarms[sos.Id] = sos;
 					store.Write("sos", sos);
-					store.Note(p.Call, "ALARM SOS");
+					store.Note(p.Call, "ALARM SOS" + (sos.Lat.HasValue ? ((sos.FixAge > 300) ? $" (pozycja sprzed {sos.FixAge / 60} min)" : "") : " (telefon nie zna pozycji)") + ((sos.Recv - sos.T > 60000) ? $", dotarł po {(sos.Recv - sos.T) / 60000} min" : "") + (store.Closed ? ", PO ZAKOŃCZENIU AKCJI" : ""));
 				}
 				return Results.Ok(new
 				{
@@ -1905,7 +1950,7 @@ public class Program
 			}
 			lock (store.Gate)
 			{
-				var (participant, result2) = store.Auth(c);
+				var (participant, result2) = store.Auth(c, late: true);
 				if (result2 != null)
 				{
 					return result2;
@@ -2001,7 +2046,7 @@ public class Program
 		{
 			File.Delete(text3);
 		}
-		Console.WriteLine($"SOKÓŁ CCTVG serwer {"1.4.2"}\n  Telefony: http://{Addresses()[0]}:{httpPort}/pobierz\n  Dane: {data}");
+		Console.WriteLine($"SOKÓŁ CCTVG serwer {Wersja.Nr}\n  Telefony: http://{Addresses()[0]}:{httpPort}/pobierz\n  Dane: {data}");
 		Console.WriteLine(remoteAdmin ? ("  Kod dla programu centrum (traktuj jak hasło): " + text3) : $"  Centrum dowodzenia na tym komputerze: http://127.0.0.1:{httpPort}/#k=…  (klucz w pliku klucz-dowodcy.txt)");
 		if (int.TryParse(Arg("parent", ""), out var result))
 		{
@@ -2023,6 +2068,26 @@ public class Program
 		}
 		app.Run();
 		return 0;
+		long WolnyDysk()
+		{
+			try
+			{
+				return new DriveInfo(Path.GetPathRoot(Path.GetFullPath(data))).AvailableFreeSpace;
+			}
+			catch (Exception)
+			{
+				return -1L;
+			}
+		}
+		string SkrotApk()
+		{
+			long znak = File.GetLastWriteTimeUtc(apk).Ticks;
+			if (skrotApk.znak != znak)
+			{
+				skrotApk = (znak, Convert.ToHexString(SHA256.HashData(File.ReadAllBytes(apk))).ToLowerInvariant());
+			}
+			return skrotApk.skrot;
+		}
 		string[] Addresses()
 		{
 			List<(bool, string)> list = new List<(bool, string)>();

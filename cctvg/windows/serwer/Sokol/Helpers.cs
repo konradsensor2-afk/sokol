@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using System;
 using System.Linq;
 using System.Text.Json;
@@ -61,7 +62,7 @@ public static class Helpers
 		return (invite, null);
 	}
 
-	public static (Participant, IResult) Auth(this Store s, HttpContext c, bool allowPending = false)
+	public static (Participant, IResult) Auth(this Store s, HttpContext c, bool allowPending = false, bool late = false, bool sos = false)
 	{
 		string text = c.Request.Headers.Authorization.ToString();
 		object obj;
@@ -82,7 +83,20 @@ public static class Helpers
 		}
 		if (s.Closed)
 		{
-			return (null, Err(410, "Akcja została zakończona. Dostęp wygasł."));
+			bool przyjmuje = s.PrzyjmujePo(participant);
+			if (przyjmuje)
+			{
+				s.Oddali[participant.Id] = (late ? Store.Now : s.Oddali.GetValueOrDefault(participant.Id, Store.Now - 20000L));
+				if (late)
+				{
+					return (participant, null);
+				}
+			}
+			return (null, Results.Json(new
+			{
+				error = "Akcja została zakończona. Dostęp wygasł.",
+				late = przyjmuje
+			}, (JsonSerializerOptions?)null, (string?)null, (int?)410));
 		}
 		bool flag;
 		switch (participant.Status)
@@ -108,7 +122,7 @@ public static class Helpers
 			}
 			return (participant, null);
 		}
-		if (participant.LeaseUntil <= Store.Now && s.Seats(participant.Id) >= 90)
+		if (!sos && participant.LeaseUntil <= Store.Now && s.Seats(participant.Id) >= 90)
 		{
 			return (null, Err(409, "Brak miejsc: limit 90 telefonów."));
 		}

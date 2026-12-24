@@ -39,4 +39,7 @@ public class Participant
 	public long LastSeq { get; set; }
 
 	public long MsgSeen { get; set; }
+
+	/// <summary>O ile ms poprawiamy godziny z tego telefonu.</summary>
+	public long ClockOff { get; set; }
 }

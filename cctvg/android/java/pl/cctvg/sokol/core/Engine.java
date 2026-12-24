@@ -144,90 +144,105 @@ public class Engine {
         return str;
     }
 
+    private volatile int filmPart = 65536;
+
     private File draft() {
         return new File(this.dir, "film-szkic.webm");
     }
 
     private void films(String str, String str2, String str3, int i) throws IOException {
         long currentTimeMillis = 8000 + System.currentTimeMillis();
-        int i2 = 65536;
         while (System.currentTimeMillis() < currentTimeMillis) {
+            Map<String, Object> obj;
+            String str4;
+            File file;
+            long num;
+            long min;
             synchronized (this) {
                 if (i != this.epoch || list("films").isEmpty() || !list("outbox").isEmpty()) {
                     return;
                 }
-                Map<String, Object> obj = Json.obj(list("films").get(0));
-                String str4 = Json.str(obj.get("id"));
-                File file = new File(this.dir, "film-" + str4 + ".webm");
-                long num = (long) Json.num(obj.get("size"));
-                long min = Math.min((long) Json.num(obj.get("sent")), num);
+                obj = Json.obj(list("films").get(0));
+                str4 = Json.str(obj.get("id"));
+                file = new File(this.dir, "film-" + str4 + ".webm");
+                num = (long) Json.num(obj.get("size"));
+                min = Math.min((long) Json.num(obj.get("sent")), num);
+            }
+            byte[] bArr;
+            try {
+                RandomAccessFile randomAccessFile = new RandomAccessFile(file, "r");
                 try {
-                    RandomAccessFile randomAccessFile = new RandomAccessFile(file, "r");
-                    try {
-                        randomAccessFile.seek(min);
-                        byte[] bArr = new byte[(int) Math.min(i2, randomAccessFile.length() - min)];
-                        randomAccessFile.readFully(bArr);
-                        randomAccessFile.close();
-                        long currentTimeMillis2 = System.currentTimeMillis();
-                        Net.Reply put = Net.put(str + "/api/film/" + str4 + "?at=" + min, str2, str3, bArr);
-                        long currentTimeMillis3 = System.currentTimeMillis() - currentTimeMillis2;
-                        if (currentTimeMillis3 < 700) {
-                            i2 = Math.min(i2 * 2, 1048576);
-                        } else if (currentTimeMillis3 > 2500) {
-                            i2 = Math.max(i2 / 2, 16384);
-                        }
-                        synchronized (this) {
-                            if (i != this.epoch || put.code == 401) {
-                                return;
-                            }
-                            if (put.code == 410) {
-                                wipe(put.error());
-                                return;
-                            }
-                            if (put.code == 404) {
-                                list("films").remove(obj);
-                                list("films").add(obj);
-                                save();
-                                return;
-                            }
-                            boolean z = put.code == 400;
-                            boolean flag = Json.flag(Json.obj(put.body).get("done"));
-                            if (put.code != 200 && !z) {
-                                this.st.put("error", put.error());
-                                return;
-                            }
-                            if (z || flag) {
-                                list("films").remove(obj);
-                                file.delete();
-                                mark(str4, z ? "dotarło, film odrzucony" : "dotarło z filmem");
-                            } else {
-                                long num2 = (long) Json.num(Json.obj(put.body).get("at"));
-                                obj.put("sent", Long.valueOf(num2));
-                                mark(str4, "dotarło, wysyłam film: " + ((num2 * 100) / num) + "%");
-                            }
-                            save();
-                        }
-                    } catch (Throwable th) {
-                        randomAccessFile.close();
-                        throw th;
-                    }
-                } catch (IOException | RuntimeException e) {
-                    synchronized (this) {
-                        if (i != this.epoch) {
-                            return;
-                        }
-                        list("films").remove(obj);
-                        file.delete();
-                        mark(str4, "dotarło, ale film utracony");
-                        save();
-                    }
+                    randomAccessFile.seek(min);
+                    bArr = new byte[(int) Math.min(this.filmPart, randomAccessFile.length() - min)];
+                    randomAccessFile.readFully(bArr);
+                } finally {
+                    randomAccessFile.close();
                 }
+            } catch (IOException | RuntimeException e) {
+                // tylko błąd odczytu pliku; zerwana sieć (niżej) filmu nie kasuje
+                synchronized (this) {
+                    if (i != this.epoch) {
+                        return;
+                    }
+                    list("films").remove(obj);
+                    file.delete();
+                    mark(str4, "dotarło, ale film utracony");
+                    save();
+                }
+                continue;
+            }
+            long currentTimeMillis2 = System.currentTimeMillis();
+            Net.Reply put;
+            try {
+                put = Net.put(str + "/api/film/" + str4 + "?at=" + min, str2, str3, bArr);
+            } catch (IOException e) {
+                this.filmPart = Math.max(this.filmPart / 2, 8192); // rwące się łącze: następnym razem mniejszy kawałek
+                throw e;
+            }
+            long currentTimeMillis3 = System.currentTimeMillis() - currentTimeMillis2;
+            if (currentTimeMillis3 < 700) {
+                this.filmPart = Math.min(this.filmPart * 2, 1048576);
+            } else if (currentTimeMillis3 > 2500) {
+                this.filmPart = Math.max(this.filmPart / 2, 8192);
+            }
+            synchronized (this) {
+                if (i != this.epoch || put.code == 401) {
+                    return;
+                }
+                if (put.code == 410) {
+                    wipe(put.error());
+                    return;
+                }
+                if (put.code == 404) {
+                    list("films").remove(obj);
+                    list("films").add(obj);
+                    save();
+                    return;
+                }
+                boolean z = put.code == 400;
+                boolean flag = Json.flag(Json.obj(put.body).get("done"));
+                if (put.code != 200 && !z) {
+                    this.st.put("error", put.error());
+                    return;
+                }
+                if (z || flag) {
+                    list("films").remove(obj);
+                    file.delete();
+                    mark(str4, z ? "dotarło, film odrzucony" : "dotarło z filmem");
+                } else {
+                    long num2 = (long) Json.num(Json.obj(put.body).get("at"));
+                    obj.put("sent", Long.valueOf(num2));
+                    mark(str4, "dotarło, wysyłam film: " + ((num2 * 100) / num) + "%");
+                }
+                save();
             }
         }
     }
 
     private boolean flush(String str, String str2, String str3, int i) throws IOException {
         while (true) {
+            Map<String, Object> obj;
+            LinkedHashMap linkedHashMap;
             synchronized (this) {
                 if (i != this.epoch) {
                     return false;
@@ -235,8 +250,8 @@ public class Engine {
                 if (list("outbox").isEmpty()) {
                     return true;
                 }
-                Map<String, Object> obj = Json.obj(list("outbox").get(0));
-                LinkedHashMap linkedHashMap = new LinkedHashMap(Json.obj(obj.get("body")));
+                obj = Json.obj(list("outbox").get(0));
+                linkedHashMap = new LinkedHashMap(Json.obj(obj.get("body")));
                 String str4 = Json.str(obj.get("photo"));
                 if (str4.length() > 0) {
                     try {
@@ -246,55 +261,55 @@ public class Engine {
                     }
                 }
                 linkedHashMap.put("now", Long.valueOf(System.currentTimeMillis()));
-                Net.Reply call = Net.call(str + "/api/" + obj.get("kind"), str2, str3, Json.write(linkedHashMap));
-                synchronized (this) {
-                    if (i != this.epoch) {
-                        return false;
-                    }
-                    if (call.code == 401) {
-                        return false;
-                    }
-                    if (call.code == 410) {
-                        wipe(call.error());
-                        return false;
-                    }
-                    boolean z = call.code == 400 || call.code == 413 || (call.code == 403 && "message".equals(obj.get("kind")))
-                            || (call.code == 404 && "odpowiedz".equals(obj.get("kind")));
-                    if (call.code >= 500 && !"sos".equals(obj.get("kind"))) {
-                        // jedno trudne zgłoszenie nie może zatrzymać całej kolejki
-                        int tries = (int) Json.num(obj.get("tries")) + 1;
-                        obj.put("tries", Integer.valueOf(tries));
-                        if (tries % 3 == 0 && list("outbox").remove(obj)) {
-                            list("outbox").add(obj);
-                        }
-                        save();
-                    }
-                    if (call.code != 200 && !z) {
-                        this.st.put("error", call.error());
-                        return false;
-                    }
-                    if (!list("outbox").remove(obj)) {
-                        continue;
-                    }
-                    String str5 = Json.str(obj.get("photo"));
-                    if (str5.length() > 0) {
-                        new File(this.dir, str5).delete();
-                    }
-                    Map<String, Object> obj2 = Json.obj(obj.get("body"));
-                    File file = new File(this.dir, "film-" + obj.get("clientId") + ".webm");
-                    if (obj2.containsKey("film")) {
-                        if (z) {
-                            file.delete();
-                        } else {
-                            list("films").add(Json.map("id", obj.get("clientId"), "size", obj2.get("film"), "sent", 0L));
-                        }
-                    }
-                    mark(Json.str(obj.get("clientId")), z ? "odrzucone: " + call.error() : "sos".equals(obj.get("kind")) ? "dotarło, czeka na potwierdzenie" : "dotarło");
-                    if ("message".equals(obj.get("kind")) && !z) {
-                        this.echo = true;
+            }
+            Net.Reply call = Net.call(str + "/api/" + obj.get("kind"), str2, str3, Json.write(linkedHashMap));
+            synchronized (this) {
+                if (i != this.epoch) {
+                    return false;
+                }
+                if (call.code == 401) {
+                    return false;
+                }
+                if (call.code == 410) {
+                    wipe(call.error());
+                    return false;
+                }
+                boolean z = call.code == 400 || call.code == 413 || (call.code == 403 && "message".equals(obj.get("kind")))
+                        || (call.code == 404 && "odpowiedz".equals(obj.get("kind")));
+                if (call.code >= 500 && !"sos".equals(obj.get("kind"))) {
+                    // jedno trudne zgłoszenie nie może zatrzymać całej kolejki
+                    int tries = (int) Json.num(obj.get("tries")) + 1;
+                    obj.put("tries", Integer.valueOf(tries));
+                    if (tries % 3 == 0 && list("outbox").remove(obj)) {
+                        list("outbox").add(obj);
                     }
                     save();
                 }
+                if (call.code != 200 && !z) {
+                    this.st.put("error", call.error());
+                    return false;
+                }
+                if (!list("outbox").remove(obj)) {
+                    continue;
+                }
+                String str5 = Json.str(obj.get("photo"));
+                if (str5.length() > 0) {
+                    new File(this.dir, str5).delete();
+                }
+                Map<String, Object> obj2 = Json.obj(obj.get("body"));
+                File file = new File(this.dir, "film-" + obj.get("clientId") + ".webm");
+                if (obj2.containsKey("film")) {
+                    if (z) {
+                        file.delete();
+                    } else {
+                        list("films").add(Json.map("id", obj.get("clientId"), "size", obj2.get("film"), "sent", 0L));
+                    }
+                }
+                mark(Json.str(obj.get("clientId")), z ? "odrzucone: " + call.error() : "sos".equals(obj.get("kind")) ? "dotarło, czeka na potwierdzenie" : "dotarło");
+                if ("message".equals(obj.get("kind")) && !z) {
+                    this.echo = true;
+                }
+                save();
             }
         }
     }
@@ -415,31 +430,31 @@ public class Engine {
             if (hasAccount() && (str2 != null ? !str2.equalsIgnoreCase(a("fp")) : a("fp").length() > 0)) {
                 return "Jesteś zalogowany na innym serwerze. Najpierw się wyloguj.";
             }
-            try {
-                Net.Reply call = Net.call(base + "/api/konto/sprawdz", str2, null, Json.write(Json.map("group", str3)));
-                if (call.code != 200) {
-                    return call.error();
-                }
-                synchronized (this) {
-                    this.acc.put("url", base);
-                    this.acc.put("home", base);
-                    this.acc.remove("alts");
-                    this.acc.put("fp", str2);
-                    this.acc.put("group", str3);
-                    this.acc.put("ranks", Json.obj(call.body).get("ranks"));
-                    this.acc.remove("error");
-                    this.acc.remove("note");
-                    this.acc.put("name", "");
-                    this.online = true;
-                    saveAcc();
-                }
-                if (hasLocal()) {
-                    return submitLocal();
-                }
-                return null;
-            } catch (IOException e) {
-                return NET;
+        }
+        try {
+            Net.Reply call = Net.call(base + "/api/konto/sprawdz", str2, null, Json.write(Json.map("group", str3)));
+            if (call.code != 200) {
+                return call.error();
             }
+            synchronized (this) {
+                this.acc.put("url", base);
+                this.acc.put("home", base);
+                this.acc.remove("alts");
+                this.acc.put("fp", str2);
+                this.acc.put("group", str3);
+                this.acc.put("ranks", Json.obj(call.body).get("ranks"));
+                this.acc.remove("error");
+                this.acc.remove("note");
+                this.acc.put("name", "");
+                this.online = true;
+                saveAcc();
+            }
+            if (hasLocal()) {
+                return submitLocal();
+            }
+            return null;
+        } catch (IOException e) {
+            return NET;
         }
     }
 
@@ -830,43 +845,48 @@ public class Engine {
         } catch (IOException e) {
             this.online = false;
             synchronized (this) {
-                if (i == this.epoch) {
-                    boolean other = other(this.st);
-                    save();
-                    if (!other) {
-                        moved(s, s2);
-                    }
+                if (i != this.epoch) {
+                    return;
+                }
+                boolean other = other(this.st);
+                save();
+                if (other) {
+                    return;
                 }
             }
+            moved(s, s2); // przeszukuje sieć do 12 s, więc nigdy pod blokadą
         }
     }
 
     private void tryHome(boolean z) {
         long currentTimeMillis = System.currentTimeMillis();
+        String str;
+        String str2;
+        String[] strArr;
         synchronized (this) {
             Map<String, Object> map = z ? this.st : this.acc;
             if (!onBackup(map) || currentTimeMillis - this.lastHome < 20000) {
                 return;
             }
             this.lastHome = currentTimeMillis;
-            String str = Json.str(map.get("home"));
-            String str2 = Json.str(map.get("fp"));
-            String[] strArr = new String[1];
-            try {
-                Net.look(str + "/centrum", strArr);
-                if (str2.equalsIgnoreCase(strArr[0])) {
-                    synchronized (this) {
-                        if (z) {
-                            go(this.st, str);
-                            save();
-                        } else {
-                            go(this.acc, str);
-                            saveAcc();
-                        }
+            str = Json.str(map.get("home"));
+            str2 = Json.str(map.get("fp"));
+            strArr = new String[1];
+        }
+        try {
+            Net.look(str + "/centrum", strArr);
+            if (str2.equalsIgnoreCase(strArr[0])) {
+                synchronized (this) {
+                    if (z) {
+                        go(this.st, str);
+                        save();
+                    } else {
+                        go(this.acc, str);
+                        saveAcc();
                     }
                 }
-            } catch (IOException e) {
             }
+        } catch (IOException e) {
         }
     }
 
@@ -888,59 +908,63 @@ public class Engine {
 
     public void accountSync() {
         tryHome(false);
+        String a;
+        String a2;
+        String a3;
         synchronized (this) {
-            if (hasAccount()) {
-                String a = a("url");
-                String a2 = a("fp");
-                String a3 = a("token");
-                try {
-                    Net.Reply call = Net.call(a + "/api/konto", a2, a3, null);
-                    this.online = true;
-                    synchronized (this) {
-                        if (a3.equals(a("token"))) {
-                            if (call.code == 401 && patience(this.acc)) {
-                                saveAcc();
-                                return;
-                            }
-                            if (call.code == 401 || call.code == 403) {
-                                signOut(call.error());
-                                return;
-                            }
-                            this.denied = 0L;
-                            if (call.code != 200) {
-                                this.acc.put("error", call.error());
-                                return;
-                            }
-                            Map<String, Object> obj = Json.obj(call.body);
-                            servers(this.acc, a, obj.get("serwery"));
-                            this.acc.put("profile", obj.get("profile"));
-                            this.acc.put("op", obj.get("op"));
-                            this.acc.put("joined", obj.get("joined"));
-                            this.acc.put("funcs", obj.get("funcs"));
-                            this.acc.put("ranks", obj.get("ranks"));
-                            this.acc.remove("error");
-                            String str = Json.str(Json.obj(obj.get("op")).get("code"));
-                            if (str.length() > 0 && !str.equals(a("seenOp"))) {
-                                this.acc.put("seenOp", str);
-                                if (!joined()) {
-                                    this.acc.put("newOp", str);
-                                }
-                            }
-                            saveAcc();
-                        }
-                    }
-                } catch (IOException e) {
-                    this.online = false;
-                    synchronized (this) {
-                        boolean other = other(this.acc);
+            if (!hasAccount()) {
+                return;
+            }
+            a = a("url");
+            a2 = a("fp");
+            a3 = a("token");
+        }
+        try {
+            Net.Reply call = Net.call(a + "/api/konto", a2, a3, null);
+            this.online = true;
+            synchronized (this) {
+                if (a3.equals(a("token"))) {
+                    if (call.code == 401 && patience(this.acc)) {
                         saveAcc();
-                        if (other) {
-                            return;
-                        }
-                        moved(a, a2);
+                        return;
                     }
+                    if (call.code == 401 || call.code == 403) {
+                        signOut(call.error());
+                        return;
+                    }
+                    this.denied = 0L;
+                    if (call.code != 200) {
+                        this.acc.put("error", call.error());
+                        return;
+                    }
+                    Map<String, Object> obj = Json.obj(call.body);
+                    servers(this.acc, a, obj.get("serwery"));
+                    this.acc.put("profile", obj.get("profile"));
+                    this.acc.put("op", obj.get("op"));
+                    this.acc.put("joined", obj.get("joined"));
+                    this.acc.put("funcs", obj.get("funcs"));
+                    this.acc.put("ranks", obj.get("ranks"));
+                    this.acc.remove("error");
+                    String str = Json.str(Json.obj(obj.get("op")).get("code"));
+                    if (str.length() > 0 && !str.equals(a("seenOp"))) {
+                        this.acc.put("seenOp", str);
+                        if (!joined()) {
+                            this.acc.put("newOp", str);
+                        }
+                    }
+                    saveAcc();
                 }
             }
+        } catch (IOException e) {
+            this.online = false;
+            synchronized (this) {
+                boolean other = other(this.acc);
+                saveAcc();
+                if (other) {
+                    return;
+                }
+            }
+            moved(a, a2);
         }
     }
 
@@ -1093,6 +1117,9 @@ public class Engine {
     }
 
     public String join(String str, String str2, String str3, String str4, String str5) {
+        String s;
+        String s2;
+        String write;
         synchronized (this) {
             if (joined()) {
                 return null;
@@ -1107,33 +1134,37 @@ public class Engine {
                 this.st.put("secret", random(32));
                 save();
             }
-            String s = s("url");
-            String s2 = s("fp");
+            s = s("url");
+            s2 = s("fp");
             String s3 = s("secret");
             this.st.put("first", str.trim());
             this.st.put("last", str2.trim());
-            String write = Json.write(Json.map("token", s("token"), "secret", s3, "deviceId", s("deviceId"), "first", str.trim(), "last", str2.trim(), "formation", str3, "func", str4, "rank", str5));
-            try {
-                Net.Reply call = Net.call(s + "/api/join", s2, null, write);
-                if (call.code != 200) {
-                    return call.error();
-                }
-                synchronized (this) {
-                    Map<String, Object> obj = Json.obj(call.body);
-                    this.st.put("participantId", Json.str(obj.get("participantId")));
-                    this.st.put("status", Json.str(obj.get("status")));
-                    this.st.remove("token");
-                    save();
-                }
-                sync();
-                return null;
-            } catch (IOException e) {
-                return "Brak połączenia z centrum. Spróbuj ponownie.";
+            write = Json.write(Json.map("token", s("token"), "secret", s3, "deviceId", s("deviceId"), "first", str.trim(), "last", str2.trim(), "formation", str3, "func", str4, "rank", str5));
+        }
+        try {
+            Net.Reply call = Net.call(s + "/api/join", s2, null, write);
+            if (call.code != 200) {
+                return call.error();
             }
+            synchronized (this) {
+                Map<String, Object> obj = Json.obj(call.body);
+                this.st.put("participantId", Json.str(obj.get("participantId")));
+                this.st.put("status", Json.str(obj.get("status")));
+                this.st.remove("token");
+                save();
+            }
+            sync();
+            return null;
+        } catch (IOException e) {
+            return "Brak połączenia z centrum. Spróbuj ponownie.";
         }
     }
 
     public String joinAsMember(String str) {
+        String a;
+        String a2;
+        String a3;
+        String write;
         synchronized (this) {
             if (!hasAccount()) {
                 return "Zaloguj się.";
@@ -1157,35 +1188,35 @@ public class Engine {
             this.st.remove("invite");
             this.st.remove("token");
             save();
-            String a = a("url");
-            String a2 = a("fp");
-            String a3 = a("token");
-            String write = Json.write(Json.map("secret", s("secret"), "deviceId", s("deviceId"), "func", str));
-            try {
-                String str2 = a + "/api/konto/dolacz";
-                if (a2.length() == 0) {
-                    a2 = null;
-                }
-                Net.Reply call = Net.call(str2, a2, a3, write);
-                if (call.code != 200) {
-                    return call.error();
-                }
-                synchronized (this) {
-                    Map<String, Object> obj = Json.obj(call.body);
-                    Map<String, Object> obj2 = Json.obj(this.acc.get("profile"));
-                    this.st.put("participantId", Json.str(obj.get("participantId")));
-                    this.st.put("status", Json.str(obj.get("status")));
-                    this.st.put("first", obj2.get("first"));
-                    this.st.put("last", obj2.get("last"));
-                    this.acc.remove("newOp");
-                    save();
-                    saveAcc();
-                }
-                sync();
-                return null;
-            } catch (IOException e) {
-                return NET;
+            a = a("url");
+            a2 = a("fp");
+            a3 = a("token");
+            write = Json.write(Json.map("secret", s("secret"), "deviceId", s("deviceId"), "func", str));
+        }
+        try {
+            String str2 = a + "/api/konto/dolacz";
+            if (a2.length() == 0) {
+                a2 = null;
             }
+            Net.Reply call = Net.call(str2, a2, a3, write);
+            if (call.code != 200) {
+                return call.error();
+            }
+            synchronized (this) {
+                Map<String, Object> obj = Json.obj(call.body);
+                Map<String, Object> obj2 = Json.obj(this.acc.get("profile"));
+                this.st.put("participantId", Json.str(obj.get("participantId")));
+                this.st.put("status", Json.str(obj.get("status")));
+                this.st.put("first", obj2.get("first"));
+                this.st.put("last", obj2.get("last"));
+                this.acc.remove("newOp");
+                save();
+                saveAcc();
+            }
+            sync();
+            return null;
+        } catch (IOException e) {
+            return NET;
         }
     }
 
@@ -1217,29 +1248,35 @@ public class Engine {
 
     public String loadCodes() {
         String str;
+        String a;
+        String a2;
+        String a3;
         synchronized (this) {
             if (!hasAccount()) {
                 return "Zaloguj się.";
             }
-            String a = a("url");
-            String a2 = a("fp");
-            String a3 = a("token");
-            try {
-                Net.Reply call = Net.call(a + "/api/konto/kody", a2, a3, "{}");
-                if (call.code != 200) {
-                    str = call.error();
-                } else {
-                    this.codes = Json.obj(call.body);
-                    str = null;
-                }
-                return str;
-            } catch (IOException e) {
-                return NET;
+            a = a("url");
+            a2 = a("fp");
+            a3 = a("token");
+        }
+        try {
+            Net.Reply call = Net.call(a + "/api/konto/kody", a2, a3, "{}");
+            if (call.code != 200) {
+                str = call.error();
+            } else {
+                this.codes = Json.obj(call.body);
+                str = null;
             }
+            return str;
+        } catch (IOException e) {
+            return NET;
         }
     }
 
     public String login(String str, String str2) {
+        String a;
+        String a2;
+        String write;
         synchronized (this) {
             if (a("url").length() == 0) {
                 return "Najpierw wybierz centrum albo zeskanuj kod dla członków.";
@@ -1247,14 +1284,14 @@ public class Engine {
             if (str.trim().length() == 0 || str2.length() == 0) {
                 return "Podaj numer członka i hasło.";
             }
-            String a = a("url");
-            String a2 = a("fp");
-            String write = Json.write(Json.map("number", str.trim(), "password", str2, "deviceId", s("deviceId")));
-            try {
-                return signedIn(Net.call(a + "/api/konto/logowanie", a2, null, write), str);
-            } catch (IOException e) {
-                return NET;
-            }
+            a = a("url");
+            a2 = a("fp");
+            write = Json.write(Json.map("number", str.trim(), "password", str2, "deviceId", s("deviceId")));
+        }
+        try {
+            return signedIn(Net.call(a + "/api/konto/logowanie", a2, null, write), str);
+        } catch (IOException e) {
+            return NET;
         }
     }
 
@@ -1349,31 +1386,31 @@ public class Engine {
                 save();
                 return null;
             }
-            try {
-                Net.Reply call = Net.call(base + "/api/invite/check", str3, null, Json.write(Json.map("token", str4)));
-                if (call.code != 200) {
-                    return call.error();
-                }
-                synchronized (this) {
-                    Map<String, Object> obj = Json.obj(call.body);
-                    this.st.put("url", base);
-                    this.st.put("home", base);
-                    this.st.remove("alts");
-                    this.st.put("fp", str3);
-                    this.st.put("token", str4);
-                    this.st.put("invite", obj);
-                    this.st.put("role", Json.str(obj.get("role")));
-                    this.st.remove("closed");
-                    this.st.remove("error");
-                    this.st.remove("secret");
-                    this.st.remove("member");
-                    this.online = true;
-                    save();
-                }
-                return null;
-            } catch (IOException e) {
-                return NET;
+        }
+        try {
+            Net.Reply call = Net.call(base + "/api/invite/check", str3, null, Json.write(Json.map("token", str4)));
+            if (call.code != 200) {
+                return call.error();
             }
+            synchronized (this) {
+                Map<String, Object> obj = Json.obj(call.body);
+                this.st.put("url", base);
+                this.st.put("home", base);
+                this.st.remove("alts");
+                this.st.put("fp", str3);
+                this.st.put("token", str4);
+                this.st.put("invite", obj);
+                this.st.put("role", Json.str(obj.get("role")));
+                this.st.remove("closed");
+                this.st.remove("error");
+                this.st.remove("secret");
+                this.st.remove("member");
+                this.online = true;
+                save();
+            }
+            return null;
+        } catch (IOException e) {
+            return NET;
         }
     }
 
@@ -1403,6 +1440,8 @@ public class Engine {
         new SecureRandom().nextBytes(bArr);
         try {
             String encode = this.coder.encode(pbkdf2(str4.getBytes("UTF-8"), bArr, ITER));
+            boolean wyslij = false;
+            boolean jestCentrum;
             synchronized (this) {
                 if (hasAccount()) {
                     str6 = "Jesteś już zalogowany.";
@@ -1410,13 +1449,16 @@ public class Engine {
                     this.acc.put("local", Json.map("regId", random(12), "rank", str, "first", str2.trim(), "last", str3.trim(), "leader", Boolean.valueOf(z), "hash", encode, "salt", this.coder.encode(bArr)));
                     this.acc.remove("note");
                     saveAcc();
-                    boolean z2 = a("url").length() > 0;
-                    if (z2) {
-                        str6 = submitLocal();
-                    } else {
-                        search();
-                        str6 = null;
-                    }
+                    str6 = null;
+                    wyslij = true;
+                }
+                jestCentrum = a("url").length() > 0;
+            }
+            if (wyslij) {
+                if (jestCentrum) {
+                    str6 = submitLocal();
+                } else {
+                    search();
                 }
             }
             return str6;
@@ -1443,7 +1485,7 @@ public class Engine {
                     this.filmSec = 0;
                     this.poster = null;
                 } else {
-                    str5 = "Nie udało się zapisać filmu.";
+                    return "Nie udało się zapisać filmu.";
                 }
             }
             if (bArr != null) {
@@ -1453,7 +1495,10 @@ public class Engine {
                     fileOutputStream.write(bArr);
                     fileOutputStream.close();
                 } catch (IOException e) {
-                    str5 = "Nie udało się zapisać zdjęcia.";
+                    if (!map.containsKey("film")) {
+                        return "Nie udało się zapisać zdjęcia. Sprawdź, czy w telefonie jest wolne miejsce.";
+                    }
+                    str4 = null; // film jest zapisany, zgłoszenie idzie bez miniatury
                 }
             } else {
                 str4 = null;
@@ -1467,6 +1512,9 @@ public class Engine {
     }
 
     public String resetPassword(String str, String str2, String str3, String str4) {
+        String a;
+        String a2;
+        String write;
         synchronized (this) {
             if (a("url").length() == 0) {
                 return "Najpierw wybierz centrum albo zeskanuj kod dla członków.";
@@ -1477,14 +1525,14 @@ public class Engine {
             if (!str3.equals(str4)) {
                 return "Hasła nie są takie same.";
             }
-            String a = a("url");
-            String a2 = a("fp");
-            String write = Json.write(Json.map("number", str.trim(), "code", str2.trim(), "password", str3, "deviceId", s("deviceId")));
-            try {
-                return signedIn(Net.call(a + "/api/konto/haslo", a2, null, write), str);
-            } catch (IOException e) {
-                return NET;
-            }
+            a = a("url");
+            a2 = a("fp");
+            write = Json.write(Json.map("number", str.trim(), "code", str2.trim(), "password", str3, "deviceId", s("deviceId")));
+        }
+        try {
+            return signedIn(Net.call(a + "/api/konto/haslo", a2, null, write), str);
+        } catch (IOException e) {
+            return NET;
         }
     }
 
@@ -1495,12 +1543,12 @@ public class Engine {
             }
             this.searching = true;
             this.lastSearch = System.currentTimeMillis();
-            try {
-                this.found = this.finder.scan();
-            } finally {
-                this.searched = true;
-                this.searching = false;
-            }
+        }
+        try {
+            this.found = this.finder.scan();
+        } finally {
+            this.searched = true;
+            this.searching = false;
         }
     }
 
@@ -1529,34 +1577,38 @@ public class Engine {
     }
 
     public String submitLocal() {
+        Map<String, Object> obj;
+        String a;
+        String a2;
+        String write;
         synchronized (this) {
-            Map<String, Object> obj = Json.obj(this.acc.get("local"));
+            obj = Json.obj(this.acc.get("local"));
             if (!hasLocal() || a("url").length() == 0) {
                 return null;
             }
             this.lastSubmit = System.currentTimeMillis();
-            String a = a("url");
-            String a2 = a("fp");
+            a = a("url");
+            a2 = a("fp");
             obj.remove("error");
-            String write = Json.write(Json.map("group", a("group"), "regId", obj.get("regId"), "rank", obj.get("rank"), "first", obj.get("first"), "last", obj.get("last"), "leader", Boolean.valueOf(Json.flag(obj.get("leader"))), "passHash", obj.get("hash"), "passSalt", obj.get("salt"), "passIter", Integer.valueOf(ITER), "deviceId", s("deviceId")));
-            try {
-                Net.Reply call = Net.call(a + "/api/konto/rejestracja", a2, null, write);
-                this.online = true;
-                if (call.code == 200) {
-                    return signedIn(call, null);
-                }
-                synchronized (this) {
-                    Json.obj(this.acc.get("local")).put("error", call.error());
-                    if (call.code == 403) {
-                        this.acc.remove("group");
-                    }
-                    saveAcc();
-                }
-                return call.error();
-            } catch (IOException e) {
-                this.online = false;
-                return "Konto jest zapisane w telefonie. Wyślę je, gdy telefon połączy się z centrum.";
+            write = Json.write(Json.map("group", a("group"), "regId", obj.get("regId"), "rank", obj.get("rank"), "first", obj.get("first"), "last", obj.get("last"), "leader", Boolean.valueOf(Json.flag(obj.get("leader"))), "passHash", obj.get("hash"), "passSalt", obj.get("salt"), "passIter", Integer.valueOf(ITER), "deviceId", s("deviceId")));
+        }
+        try {
+            Net.Reply call = Net.call(a + "/api/konto/rejestracja", a2, null, write);
+            this.online = true;
+            if (call.code == 200) {
+                return signedIn(call, null);
             }
+            synchronized (this) {
+                Json.obj(this.acc.get("local")).put("error", call.error());
+                if (call.code == 403) {
+                    this.acc.remove("group");
+                }
+                saveAcc();
+            }
+            return call.error();
+        } catch (IOException e) {
+            this.online = false;
+            return "Konto jest zapisane w telefonie. Wyślę je, gdy telefon połączy się z centrum.";
         }
     }
 
@@ -1667,8 +1719,8 @@ public class Engine {
             this.acc.remove("error");
             this.found = new ArrayList();
             saveAcc();
-            return submitLocal();
         }
+        return submitLocal();
     }
 
     public synchronized String view() {
