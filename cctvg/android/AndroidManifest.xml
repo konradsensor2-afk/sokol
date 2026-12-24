@@ -19,6 +19,7 @@
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION"/>
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE"/>
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_LOCATION"/>
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE"/>
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
     <uses-permission android:name="android.permission.WAKE_LOCK"/>
     <uses-permission android:name="android.permission.VIBRATE"/>
@@ -70,6 +71,18 @@
             android:name="pl.cctvg.sokol.TrackService"
             android:exported="false"
             android:foregroundServiceType="location"/>
+        <service
+            android:name="pl.cctvg.sokol.SendJob"
+            android:permission="android.permission.BIND_JOB_SERVICE"
+            android:exported="false"/>
+        <service
+            android:name="pl.cctvg.sokol.SosService"
+            android:exported="false"
+            android:foregroundServiceType="specialUse">
+            <property
+                android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+                android:value="Alarm SOS ratownika: ponawianie wysylki do sztabu przy zgaszonym ekranie, az do potwierdzenia przez dowodce"/>
+        </service>
         <provider
             android:name="pl.cctvg.sokol.PhotoProvider"
             android:exported="false"

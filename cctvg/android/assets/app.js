@@ -224,7 +224,7 @@ function renderChat() {
   if (changed('tabs', [chan, CH.map(unread), chName('f')])) {
     var tabs = $('tabs'); tabs.textContent = '';
     CH.forEach(function (c) {
-      var b = el('button', c === chan ? 'on' : '', chName(c)); b.title = chName(c); b.type = 'button'; b.setAttribute('role', 'tab'); b.setAttribute('aria-selected', String(c === chan));
+      var b = el('button', c === chan ? 'on' : '', chName(c)); b.title = chName(c); b.textContent = chName(c).replace(/\s*\(.*\)$/, ''); b.type = 'button'; b.setAttribute('role', 'tab'); b.setAttribute('aria-selected', String(c === chan));
       var n = c === 'sent' ? 0 : unread(c); if (n) b.appendChild(el('b', '', String(n)));
       b.onclick = function () { chan = c; renderChat(); };
       tabs.appendChild(b);
@@ -354,7 +354,7 @@ function render(a) {
     if (ack > (last.ack || 0) && last.ack !== undefined) beep('ok'); last.ack = ack;
     if (last.waited) { last.waited = false; beep('ok'); }
     show('main'); initMap(); drawMap(s); drawPlan(s); orders(s); incoming(); renderChat();
-    var f = s.formation || {};
+    var f = s.formation || {}; sosBar(s);
     $('formtag').textContent = (s.rank && s.rank !== 'bez stopnia' ? s.rank + ' · ' : '') + (f.name || ''); $('formtag').style.setProperty('--c', f.color || '#b48cff');
     $('share').hidden = s.observer;
     $('share').textContent = s.sharing ? 'Udostępniasz pozycję. Zatrzymaj' : 'Udostępnij moją pozycję';
@@ -390,6 +390,14 @@ function render(a) {
     return;
   }
   show('start');
+}
+// stan ostatniego SOS stale na ekranie: człowiek w kłopocie ma wiedzieć, czy ktoś o nim wie
+function sosBar(s) {
+  var m = s.sent.filter(function (x) { return x.kind === 'sos' && Date.now() - x.t < 7200000; }).pop(), z = !m ? '' : m.state === 'czeka' ? 'nie' : m.state.indexOf('potwierdzone') === 0 ? 'ok' : m.state.indexOf('dotarło') === 0 ? 'jest' : 'zle', b = $('sosbar');
+  if (z === 'ok' && Date.now() - m.t > 1800000) z = '';
+  b.hidden = !z; if (!z || !changed('sosbar', [z, m.clientId])) return;
+  b.className = z; b.firstChild.textContent = { nie: 'SOS jeszcze nie dotarł', jest: 'SOS dotarł do sztabu', ok: 'Dowódca potwierdził SOS', zle: 'SOS odrzucony' }[z];
+  b.lastChild.textContent = { nie: 'Ponawiam sam. Dotknij, żeby zadzwonić pod 112.', jest: 'Czekam na potwierdzenie dowódcy.', ok: 'Pomoc wie o alarmie. Zostań na miejscu, jeśli możesz.', zle: 'Dotknij, żeby zadzwonić pod 112.' }[z];
 }
 function tick() { try { render(JSON.parse(Sokol.state())); } catch (e) { console.error(e); } }
 // kody QR dowódcy drużyny
@@ -456,6 +464,7 @@ function drawMute() { $('mute').classList.toggle('off', mute); $('mute').setAttr
 $('mute').onclick = function () { mute = !mute; try { localStorage.setItem('cisza', mute ? '1' : '0'); } catch (e) { /* */ } drawMute(); toast(mute ? 'Dźwięki w aplikacji wyłączone.' : 'Dźwięki włączone.'); if (!mute) beep('wiadomosc'); };
 drawMute();
 $('c112').onclick = function () { call({ a: 'dial' }); };
+$('sosbar').onclick = function () { if (this.className === 'nie' || this.className === 'zle') call({ a: 'dial' }); };
 $('leave').onclick = function () { confirmBox('Opuścić akcję?', 'Niewysłane dane i zdjęcia zostaną usunięte z telefonu. Konto członka zostaje.', 'Opuść', function () { call({ a: 'leave' }); }); };
 $('chatb').onclick = function () { $('chat').hidden = false; last.tabs = last.msgs = null; renderChat(); };
 $('cclose').onclick = function () { $('chat').hidden = true; };

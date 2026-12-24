@@ -93,3 +93,11 @@ body{background:none}.wm{position:fixed;right:-70px;bottom:-26px;width:min(118vw
 .ord p{font-size:19px;line-height:1.3;font-weight:700;margin:4px 0 8px;white-space:pre-wrap;word-break:break-word}.ord small{display:block;color:#BFC7A2;font-size:13px}.ord .way{color:#FFC04A;font-weight:700;margin:0 0 8px}.ord .way.in{color:#B6E36C}.ord .way:empty{display:none}
 .ord button{width:100%;margin-top:8px}.ord .row button{margin-top:0}.ord .urg{color:#ff8a80}
 .leaflet-tooltip.tt.ord-t{border-color:#FFB834;color:#FFC04A}
+.tabs button{white-space:normal;overflow:visible;line-height:1.15;overflow-wrap:anywhere}
+.tabs b{top:0;right:0}
+#sosbar{display:flex;flex-direction:column;align-items:flex-start;gap:2px;width:100%;margin:0;padding:8px 12px;border:0;border-left:8px solid #ff8a80;border-radius:0;box-shadow:none;background:#7d1f1a;color:#fff;text-align:left;min-height:0}
+#sosbar[hidden]{display:none}
+#sosbar b{font:400 17px/1.2 Szablon,sans-serif}
+#sosbar span{font-size:14px;font-weight:600}
+#sosbar.jest{background:#6b4a08;border-color:#FFB834}
+#sosbar.ok{background:#2c5220;border-color:#9be07a}

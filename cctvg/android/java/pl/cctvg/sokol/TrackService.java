@@ -76,6 +76,9 @@ public class TrackService extends Service implements LocationListener {
         }
         Core.serviceRunning = false;
         this.engine.setSharing(false);
+        if (!Core.visible && this.engine.hasPending()) {
+            SendJob.schedule(this);
+        }
         super.onDestroy();
     }
 
@@ -94,7 +97,7 @@ public class TrackService extends Service implements LocationListener {
 
     @Override // android.app.Service
     public int onStartCommand(Intent intent, int i, int i2) {
-        if (intent == null || STOP.equals(intent.getAction())) {
+        if (intent == null ? !Core.broken : STOP.equals(intent.getAction())) {
             this.engine.setSharing(false);
             stopSelf();
         } else {
@@ -106,6 +109,7 @@ public class TrackService extends Service implements LocationListener {
                 } else if (this.lm == null) {
                     this.engine.setSharing(true);
                     Core.serviceRunning = true;
+                    Core.broken = false;
                     this.lm = (LocationManager) getSystemService("location");
                     try {
                         this.lm.requestLocationUpdates("gps", 3000L, 0.0f, this, Looper.getMainLooper());
@@ -119,9 +123,13 @@ public class TrackService extends Service implements LocationListener {
             } catch (RuntimeException e2) {
                 this.engine.setSharing(false);
                 stopSelf();
+                if (intent == null) {
+                    Core.tellBroken(this);
+                }
             }
         }
-        return 2;
+        // gdy system ubije aplikację w trakcie akcji, ma ją uruchomić ponownie
+        return Core.serviceRunning ? START_STICKY : START_NOT_STICKY;
     }
 
     @Override // android.location.LocationListener

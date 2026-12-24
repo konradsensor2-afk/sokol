@@ -602,6 +602,34 @@ public class Engine {
         return map;
     }
 
+    /** 0 = nic do pilnowania, 1 = SOS czeka na zasięg, 2 = SOS dotarł, dowódca jeszcze nie potwierdził. */
+    public synchronized int sosState() {
+        int state = 0;
+        if (!joined()) {
+            return 0;
+        }
+        if (sosWaiting()) {
+            return 1;
+        }
+        for (Object o : list("sent")) {
+            Map<String, Object> m = Json.obj(o);
+            if ("sos".equals(m.get("kind")) && Json.str(m.get("state")).startsWith("dotarło") && Math.abs(System.currentTimeMillis() - (long) Json.num(m.get("t"))) < 7200000) {
+                state = 2;
+            }
+        }
+        return state;
+    }
+
+    /** Czy w telefonie są dane, które jeszcze nie dotarły do centrum. */
+    public synchronized boolean hasPending() {
+        return joined() && pending();
+    }
+
+    /** Czy warto zaglądać do centrum przy zamkniętej aplikacji. */
+    public synchronized boolean needsCheck() {
+        return joined() || hasAccount() || hasLocal();
+    }
+
     private boolean sosWaiting() {
         for (Object o : list("outbox")) {
             if ("sos".equals(Json.obj(o).get("kind"))) {

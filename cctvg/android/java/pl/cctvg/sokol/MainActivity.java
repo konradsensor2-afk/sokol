@@ -108,8 +108,8 @@ public class MainActivity extends Activity {
                             } else {
                                 MainActivity.this.engine.leave();
                             }
-                            if (str2.equals("register") || str2.equals("centre") || str2.equals("sendLocal") || str2.equals("open") || str2.equals("login") || str2.equals("reset") || str2.equals("logout")) {
-                                CheckJob.schedule(MainActivity.this, MainActivity.this.engine.hasAccount());
+                            if (str2.equals("register") || str2.equals("centre") || str2.equals("sendLocal") || str2.equals("open") || str2.equals("login") || str2.equals("reset") || str2.equals("logout") || str2.equals("join") || str2.equals("joinMember") || str2.equals("leave")) {
+                                CheckJob.schedule(MainActivity.this, MainActivity.this.engine.needsCheck());
                             }
                             if (str3 != null) {
                                 MainActivity.this.say(str3);
@@ -185,6 +185,20 @@ public class MainActivity extends Activity {
             String sos = this.engine.sos();
             if (sos == null) {
                 sos = "Wysyłam SOS. Czekaj na potwierdzenie.";
+                SosService.start(this);
+                Core.sos.execute(new Runnable() {
+                    @Override
+                    public void run() {
+                        try {
+                            MainActivity.this.engine.sosNow();
+                        } catch (Throwable th) {
+                        }
+                    }
+                });
+                if (hasGps() && !this.engine.sharing() && !this.engine.observer()) {
+                    startSharing(); // sztab ma widzieć, gdzie szukać
+                    sos = "Wysyłam SOS i Twoją pozycję. Czekaj na potwierdzenie.";
+                }
             }
             say(sos);
             syncNow();
@@ -382,11 +396,24 @@ public class MainActivity extends Activity {
     }
 
     private void refreshFix() {
-        Location lastKnownLocation;
-        if (!hasGps() || this.engine.sharing() || (lastKnownLocation = ((LocationManager) getSystemService("location")).getLastKnownLocation("gps")) == null || System.currentTimeMillis() - lastKnownLocation.getTime() >= 120000) {
+        if (!hasGps() || this.engine.sharing()) {
             return;
         }
-        this.engine.addPoint(lastKnownLocation.getTime(), lastKnownLocation.getLatitude(), lastKnownLocation.getLongitude(), lastKnownLocation.getAccuracy(), 0.0d, null);
+        LocationManager lm = (LocationManager) getSystemService("location");
+        Location best = null;
+        for (String provider : new String[]{"gps", "fused", "network"}) { // gdy GPS nie złapał, lepsza pozycja z sieci niż żadna
+            try {
+                Location l = lm.getAllProviders().contains(provider) ? lm.getLastKnownLocation(provider) : null;
+                if (l != null && System.currentTimeMillis() - l.getTime() < 120000) {
+                    best = l;
+                    break;
+                }
+            } catch (RuntimeException e) {
+            }
+        }
+        if (best != null) {
+            this.engine.addPoint(best.getTime(), best.getLatitude(), best.getLongitude(), best.hasAccuracy() ? best.getAccuracy() : 999.0d, 0.0d, null);
+        }
     }
 
     private void registerBack() {
@@ -626,6 +653,9 @@ public class MainActivity extends Activity {
         Core.visible = false;
         this.web.evaluateJavascript("window.pauseScan&&pauseScan()", null);
         this.web.onPause();
+        if (this.engine.hasPending()) {
+            SendJob.schedule(this);
+        }
     }
 
     @Override // android.app.Activity
@@ -671,8 +701,15 @@ public class MainActivity extends Activity {
         super.onResume();
         Core.visible = true;
         this.web.onResume();
-        if (this.engine.hasAccount()) {
+        if (this.engine.needsCheck()) {
             CheckJob.schedule(this, true);
+        }
+        if (this.engine.sosState() != 0 && !Core.sosRunning) {
+            SosService.start(this);
+        }
+        if (Core.broken && !Core.serviceRunning) {
+            Core.broken = false;
+            say("Telefon przerwał udostępnianie pozycji. Włącz je ponownie.");
         }
         Core.net.execute(new Runnable() { // from class: pl.cctvg.sokol.MainActivity.4
             @Override // java.lang.Runnable

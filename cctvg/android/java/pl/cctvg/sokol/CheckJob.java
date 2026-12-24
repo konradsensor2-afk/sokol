@@ -25,7 +25,7 @@ public class CheckJob extends JobService {
                 return;
             }
         }
-        jobScheduler.schedule(new JobInfo.Builder(ID, new ComponentName(context, (Class<?>) CheckJob.class)).setPeriodic(900000L).setRequiredNetworkType(1).setPersisted(true).build());
+        jobScheduler.schedule(SendJob.network(new JobInfo.Builder(ID, new ComponentName(context, (Class<?>) CheckJob.class)).setPeriodic(900000L).setPersisted(true)).build());
     }
 
     @Override // android.app.job.JobService
@@ -38,11 +38,18 @@ public class CheckJob extends JobService {
                     engine.sync();
                     if (!Core.visible) {
                         Alerts.show(CheckJob.this, engine.takeEvents());
+                        Core.tellBroken(CheckJob.this);
                     }
-                    CheckJob.this.jobFinished(jobParameters, false);
+                    if (engine.hasPending()) {
+                        SendJob.schedule(CheckJob.this);
+                    }
+                    if (!engine.needsCheck()) {
+                        schedule(CheckJob.this, false);
+                    }
                 } catch (Throwable th) {
+                    // następna próba za 15 minut
+                } finally {
                     CheckJob.this.jobFinished(jobParameters, false);
-                    throw th;
                 }
             }
         }).start();
