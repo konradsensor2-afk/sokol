@@ -23,8 +23,8 @@ public class Symulacja {
     static Process odpal(Path dane, int h, int t, String... dod) throws Exception {
         List<String> c = new ArrayList<>(List.of("dotnet", dll, "--data", dane.toString(), "--http", "" + h, "--tls", "" + t, "--host", "127.0.0.1", "--web", kat + "/brak"));
         c.addAll(List.of(dod)); Process p = new ProcessBuilder(c).redirectErrorStream(true).redirectOutput(ProcessBuilder.Redirect.appendTo(dane.resolveSibling(dane.getFileName() + ".log").toFile())).start();
-        for (int i = 0; i < 300; i++) { try { new Socket("127.0.0.1", t).close(); return p; } catch (IOException e) { Thread.sleep(100); } }
-        throw new IllegalStateException("serwer nie wstał");
+        for (int i = 0; i < 300; i++) { if (!p.isAlive()) break; try { new Socket("127.0.0.1", t).close(); new Socket("127.0.0.1", h).close(); return p; } catch (IOException e) { Thread.sleep(100); } }
+        throw new IllegalStateException("serwer nie wstał, zobacz " + dane + ".log");
     }
     static String admin(String m, String path, Object body) throws Exception { return admin(kat.resolve("dane"), http, m, path, body); }
     static String admin(Path dane, int port, String m, String path, Object body) throws Exception {

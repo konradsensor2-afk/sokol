@@ -1126,8 +1126,6 @@ public class Rdzen {
     }
 
     Odp zadanie(String str, String str2, byte[] bArr, String str3, int i) throws IOException {
-        String str4;
-        byte[] czytaj;
         IOException iOException = null;
         JSONArray jSONArray = this.adresy;
         int i2 = this.ktory;
@@ -1135,101 +1133,73 @@ public class Rdzen {
         if (jSONArray.length() == 0) {
             throw new IOException("Brak adresu sztabu.");
         }
-        int i3 = 0;
         String str5 = "";
-        while (i3 < jSONArray.length()) {
-            int i4 = 0;
-            String str6 = str5;
-            while (true) {
-                if (i4 >= 2) {
-                    str4 = str6;
+        for (int i3 = 0; i3 < jSONArray.length(); i3++) {
+            int length = (i2 + i3) % jSONArray.length();
+            JSONObject adres = jSONArray.optJSONObject(length);
+            // droga 0: Wi-Fi sztabu, droga 1: zwykła sieć telefonu; drugiej próbujemy tylko wtedy, gdy pierwsza w ogóle się nie połączyła
+            for (int droga = 0; droga < 2; droga++) {
+                HttpsURLConnection c = (HttpsURLConnection) this.otwieracz.otworz(new URL(adres.optString("url") + str2), droga == 1);
+                if (c == null) {
                     break;
                 }
-                int length = (i2 + i3) % jSONArray.length();
-                JSONObject optJSONObject = jSONArray.optJSONObject(length);
-                HttpsURLConnection httpsURLConnection = (HttpsURLConnection) this.otwieracz.otworz(new URL(optJSONObject.optString("url") + str2), i4 == 1);
-                if (httpsURLConnection == null) {
-                    str4 = str6;
-                    break;
-                }
+                boolean polaczono = false;
                 try {
-                    if (!optJSONObject.optBoolean("ca")) {
-                        httpsURLConnection.setSSLSocketFactory(zOdciskiem());
-                        httpsURLConnection.setHostnameVerifier(KAZDA);
+                    if (!adres.optBoolean("ca")) {
+                        c.setSSLSocketFactory(zOdciskiem());
+                        c.setHostnameVerifier(KAZDA);
                     }
-                    httpsURLConnection.setInstanceFollowRedirects(false);
-                    httpsURLConnection.setUseCaches(false);
-                    httpsURLConnection.setConnectTimeout(jSONArray.length() > 1 ? 5000 : 8000);
-                    httpsURLConnection.setReadTimeout(i);
-                    httpsURLConnection.setRequestMethod(str);
+                    c.setInstanceFollowRedirects(false);
+                    c.setUseCaches(false);
+                    c.setConnectTimeout(jSONArray.length() > 1 ? 5000 : 8000);
+                    c.setReadTimeout(i);
+                    c.setRequestMethod(str);
                     if (this.klucz.length() > 0) {
-                        httpsURLConnection.setRequestProperty("Authorization", "Bearer " + this.id + "." + this.klucz);
+                        c.setRequestProperty("Authorization", "Bearer " + this.id + "." + this.klucz);
                     }
                     if (startsWith) {
-                        this.czeka = httpsURLConnection;
+                        this.czeka = c;
                     }
                     if (bArr != null) {
-                        httpsURLConnection.setDoOutput(true);
-                        httpsURLConnection.setFixedLengthStreamingMode(bArr.length);
-                        httpsURLConnection.setRequestProperty("Content-Type", str3);
+                        c.setDoOutput(true);
+                        c.setFixedLengthStreamingMode(bArr.length);
+                        c.setRequestProperty("Content-Type", str3);
                     }
-                    httpsURLConnection.connect();
+                    c.connect();
+                    polaczono = true;
                     if (bArr != null) {
-                        OutputStream outputStream = httpsURLConnection.getOutputStream();
-                        outputStream.write(bArr);
-                        outputStream.close();
+                        OutputStream wy = c.getOutputStream();
+                        wy.write(bArr);
+                        wy.close();
                     }
                     Odp odp = new Odp();
-                    odp.kod = httpsURLConnection.getResponseCode();
-                    odp.typ = httpsURLConnection.getContentType();
-                    InputStream inputStream = odp.kod < 400 ? httpsURLConnection.getInputStream() : httpsURLConnection.getErrorStream();
-                    if (inputStream == null) {
-                        czytaj = new byte[0];
-                    } else {
-                        czytaj = czytaj(inputStream, str2.startsWith("/t/file") ? MAX_PLIK : 33554432);
-                    }
-                    odp.b = czytaj;
-                    if (inputStream != null) {
-                        inputStream.close();
+                    odp.kod = c.getResponseCode();
+                    odp.typ = c.getContentType();
+                    InputStream we = odp.kod < 400 ? c.getInputStream() : c.getErrorStream();
+                    odp.b = we == null ? new byte[0] : czytaj(we, str2.startsWith("/t/file") ? MAX_PLIK : 33554432);
+                    if (we != null) {
+                        we.close();
                     }
                     if (odp.kod >= 500 || odp.typ == null || !(odp.typ.startsWith("application/json") || odp.kod == 200)) {
                         throw new IOException("Serwer odpowiedział kodem " + odp.kod + ".");
                     }
                     this.ktory = length;
-                    if (startsWith) {
-                        this.czeka = null;
-                    }
                     return odp;
                 } catch (IOException e) {
-                    try {
-                        httpsURLConnection.disconnect();
-                        if (startsWith && this.przerwano) {
-                            throw e;
-                        }
-                        if (iOException == null || waga(e) > waga(iOException)) {
-                            str4 = optJSONObject.optString("url").replace("https://", "");
-                            iOException = e;
-                        } else {
-                            str4 = str6;
-                        }
-                        if (0 != 0) {
-                            if (startsWith) {
-                                this.czeka = null;
-                            }
-                            i3++;
-                            str5 = str4;
-                        } else {
-                            if (startsWith) {
-                                this.czeka = null;
-                            }
-                            i4++;
-                            str6 = str4;
-                        }
-                    } catch (Throwable th) {
-                        if (startsWith) {
-                            this.czeka = null;
-                        }
-                        throw th;
+                    c.disconnect();
+                    if (startsWith && this.przerwano) {
+                        throw e;
+                    }
+                    if (iOException == null || waga(e) > waga(iOException)) {
+                        str5 = adres.optString("url").replace("https://", "");
+                        iOException = e;
+                    }
+                    if (polaczono) {
+                        break;
+                    }
+                } finally {
+                    if (startsWith) {
+                        this.czeka = null;
                     }
                 }
             }

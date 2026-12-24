@@ -25,6 +25,9 @@ public class Porownaj {
             if (x.owner.matches("java/lang/(StringBuilder|String|Integer|Long|Boolean|Double|Float|Math|Object|Throwable|AssertionError)|java/util/.*") || x.name.startsWith("access$") || x.name.contains("$$Nest") || x.name.equals("<init>") && x.owner.matches("(pl/cctvg|org/konradszewcctvg)/.*")) continue;
             TreeSet<String> ct = new TreeSet<>(); for (TryCatchBlockNode t : m.tryCatchBlocks) if (l.indexOf(t.start) <= i && i < l.indexOf(t.end) && t.type != null && !t.type.endsWith("Throwable")) ct.add(t.type.replaceAll(".*/", ""));
             r.merge(x.owner.replaceAll(".*/", "") + "." + x.name + (g[i] > 0 ? " [blokada]" : "") + (ct.isEmpty() ? "" : " catch " + ct), 1, Integer::sum); }
+        // pętle i liczniki: dekompilator potrafi zgubić „i++” i zrobić pętlę bez końca
+        int licz = 0; for (int i = 0; i < n; i++) if (g[i] >= 0) { if (l.get(i) instanceof IincInsnNode) licz++; if ((l.get(i).getOpcode() == Opcodes.IADD || l.get(i).getOpcode() == Opcodes.ISUB) && i > 0 && l.get(i - 1).getOpcode() >= Opcodes.ICONST_M1 && l.get(i - 1).getOpcode() <= Opcodes.SIPUSH) licz++; }
+        r.put("#liczniki=" + licz, 1);
         return r;
     }
     public static void main(String[] a) throws Exception {
