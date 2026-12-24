@@ -18,7 +18,7 @@
       .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { code: r.status, body: j, error: j.error || 'Błąd serwera ' + r.status }; }); }).finally(function () { clearTimeout(t); });
   }
   function mark(id, state) { S.sent.forEach(function (m) { if (m.clientId === id) m.state = state; }); }
-  function here(o) { if (S.fix && Date.now() - S.fix.t < 300000) { o.lat = S.fix.lat; o.lon = S.fix.lon; o.acc = S.fix.acc; } return o; }
+  function here(o, zawsze) { if (S.fix && (zawsze || Date.now() - S.fix.t < 300000)) { if (zawsze) o.fixAge = Math.round((Date.now() - S.fix.t) / 1000); o.lat = S.fix.lat; o.lon = S.fix.lon; o.acc = S.fix.acc; } return o; }
   function queue(kind, body, label, first) {
     var it = { kind: kind, clientId: body.clientId, body: body }; if (first) S.outbox.unshift(it); else S.outbox.push(it);
     S.sent.push({ kind: kind, clientId: body.clientId, label: label, t: Date.now(), state: 'czeka', to: body.to, text: body.text }); S.sent = S.sent.slice(-100); save(); setTimeout(sync, 0);
@@ -28,7 +28,7 @@
   function point(p) {
     var c = p.coords, t = Date.now(); S.fix = { t: t, lat: c.latitude, lon: c.longitude, acc: c.accuracy };
     if (!S.sharing || t - lastPt < 3000) return; lastPt = t;
-    S.points.push({ seq: ++S.seq, t: t, lat: c.latitude, lon: c.longitude, acc: c.accuracy, spd: c.speed || 0, hdg: isFinite(c.heading) ? c.heading : null }); S.points = S.points.slice(-5000);
+    S.points.push({ seq: ++S.seq, t: t, lat: c.latitude, lon: c.longitude, acc: c.accuracy, spd: c.speed || 0, hdg: isFinite(c.heading) ? c.heading : null }); S.points = S.points.slice(-20000);
     S.track.push([c.latitude, c.longitude]); S.track = S.track.slice(-800); save();
   }
   function wake() { if (S.sharing && navigator.wakeLock && !document.hidden) navigator.wakeLock.request('screen').then(function (l) { lock = l; }, function () { /* bez blokady */ }); }
@@ -41,29 +41,45 @@
   }
 
   // ---------- wymiana z centrum ----------
-  function denied(r) { if (r.code === 410 || r.code === 401 || r.code === 403) { wipe(r.error); return true; } return false; }
+  function denied(r) { if (r.code === 410 && r.body && r.body.late && (S.outbox.length || S.points.length || S.films.length)) { if (!S.late) say('Akcja zakończona. Wysyłam zaległe dane, nie zamykaj strony.'); S.late = r.error; S.opStatus = 'zakończona'; if (S.sharing) share(false); return false; } if (r.code === 410 || r.code === 401 || r.code === 403) { wipe(r.error); return true; } return false; }
+  function session(b) {
+    var op = b.op || {}; S.alts = (b.serwery || {}).zapas || [];
+    if (b.lastSeq > S.seq) S.seq = b.lastSeq;
+    Object.assign(S, { status: b.status, call: b.call, first: b.first, last: b.last, rank: b.rank, formation: b.formation, opCode: op.code, opStatus: op.status, goal: op.goal, chatAll: b.chatAll !== false, planVer: b.planVer });
+    if (b.formations) S.formations = b.formations; if (b.plan) S.plan = b.plan;
+    (b.messages || []).forEach(function (m) { S.since = Math.max(S.since || 0, m.n); if (!S.messages.some(function (x) { return x.id === m.id; })) S.messages.push(Object.assign({}, m, { n: ++S.n })); }); S.messages = S.messages.slice(-300);
+    (b.sos || []).forEach(function (a) { if (a.acked) mark(a.clientId, 'potwierdzone przez dowódcę'); });
+    if (b.orders) { S.orders = b.orders; S.ordTag = b.ordTag; S.outbox.forEach(function (o) { if (o.kind === 'odpowiedz') state(o.body.order, o.body.state); }); }
+  }
+  function state(id, st) { (S.orders || []).forEach(function (o) { if (o.id === id) o.state = st; }); }
+  // SOS wychodzi osobno: nie czeka na zdjęcia ani na resztę kolejki
+  var sosBusy = false;
+  async function sosNow() {
+    var it = S.outbox.filter(function (o) { return o.kind === 'sos'; })[0]; if (!it || sosBusy) return; sosBusy = true; var id = S.participantId;
+    try {
+      var r = await req('sos', Object.assign({}, it.body, { now: Date.now() })); if (S.participantId !== id) return;
+      if (r.code === 200 || r.code === 400) { var k = S.outbox.indexOf(it); if (k >= 0) S.outbox.splice(k, 1); mark(it.clientId, r.code === 200 ? 'dotarło, czeka na potwierdzenie' : 'odrzucone: ' + r.error); save(); }
+    } catch (e) { /* ponowi za sekundę */ } finally { sosBusy = false; }
+  }
+  setInterval(sosNow, 1000);
   async function sync() {
     if (running || !S.participantId) return; running = true; var id = S.participantId;
     try {
-      var r = await req('session?since=' + (S.since || 0) + '&plan=' + (S.planVer || 0)); if (S.participantId !== id) return;
-      if (r.code !== 200) { if (!denied(r)) S.error = r.error; return; }
-      var b = r.body, op = b.op || {}; S.online = true; down = 0; S.error = ''; S.alts = (b.serwery || {}).zapas || [];
-      if (b.lastSeq > S.seq) S.seq = b.lastSeq;
-      Object.assign(S, { status: b.status, call: b.call, first: b.first, last: b.last, rank: b.rank, formation: b.formation, opCode: op.code, opStatus: op.status, goal: op.goal, chatAll: b.chatAll !== false, planVer: b.planVer });
-      if (b.formations) S.formations = b.formations; if (b.plan) S.plan = b.plan;
-      (b.messages || []).forEach(function (m) { S.since = Math.max(S.since || 0, m.n); if (!S.messages.some(function (x) { return x.id === m.id; })) S.messages.push(Object.assign({}, m, { n: ++S.n })); }); S.messages = S.messages.slice(-300);
-      (b.sos || []).forEach(function (a) { if (a.acked) mark(a.clientId, 'potwierdzone przez dowódcę'); });
+      var r = await req('session?since=' + (S.since || 0) + '&plan=' + (S.planVer || 0) + '&rozkazy=' + encodeURIComponent(S.ordTag || '')); if (S.participantId !== id) return;
+      S.online = true; down = 0;
+      if (r.code === 200) { S.late = ''; S.error = ''; session(r.body); } else if (denied(r)) return; else if (!S.late) { S.error = r.error; return; }
       if (S.status !== 'aktywny') return;
+      await sosNow(); if (S.participantId !== id) return;
       while (S.outbox.length) {
-        var it = S.outbox[0]; r = await req(it.kind, it.body); if (S.participantId !== id) return;
+        var it = S.outbox[0]; if (it.kind === 'sos') { await sosNow(); if (S.outbox.indexOf(it) >= 0) return; continue; } r = await req(it.kind, Object.assign({}, it.body, { now: Date.now() })); if (S.participantId !== id) return;
         if (r.code === 410 || r.code === 401) { wipe(r.error); return; }
-        var bad = r.code === 400 || r.code === 413 || (r.code === 403 && it.kind === 'message'); if (r.code !== 200 && !bad) { S.error = r.error; return; }
-        S.outbox.splice(S.outbox.indexOf(it), 1);
+        var bad = r.code === 400 || r.code === 413 || (r.code === 403 && it.kind === 'message') || (r.code === 404 && it.kind === 'odpowiedz'); if (r.code !== 200 && !bad) { S.error = r.error; return; }
+        var gdzie = S.outbox.indexOf(it); if (gdzie < 0) continue; S.outbox.splice(gdzie, 1);
         if (it.body.film) { if (bad) delete films[it.clientId]; else S.films.push({ id: it.clientId, size: it.body.film, sent: 0 }); }
         mark(it.clientId, bad ? 'odrzucone: ' + r.error : it.kind === 'sos' ? 'dotarło, czeka na potwierdzenie' : 'dotarło');
       }
       while (S.points.length) {
-        r = await req('positions', { points: S.points.slice(0, 200) }); if (S.participantId !== id) return;
+        r = await req('positions', { points: S.points.slice(0, 200), now: Date.now() }); if (S.participantId !== id) return;
         if (r.code !== 200) { if (r.code !== 425) S.error = r.error; break; }
         var k = S.points.length; S.points = S.points.filter(function (p) { return p.seq > r.body.ack; }); S.sentPoints += k - S.points.length; if (k === S.points.length) break;
       }
@@ -75,6 +91,7 @@
         if (r.code !== 200 && r.code !== 400) { S.error = r.error; break; }
         if (r.code === 400 || r.body.done) { S.films.shift(); delete films[f.id]; mark(f.id, r.code === 400 ? 'dotarło, film odrzucony' : 'dotarło z filmem'); } else { f.sent = r.body.at; mark(f.id, 'dotarło, wysyłam film: ' + Math.floor(100 * f.sent / f.size) + '%'); }
       }
+      if (S.late && !S.outbox.length && !S.points.length && !S.films.length) wipe(S.late + ' Wszystkie zaległe dane dotarły.');
     } catch (e) { S.online = false; if (!down) down = Date.now(); } finally { running = false; save(); }
   }
   setInterval(function () {
@@ -117,8 +134,9 @@
   }
   var DO = {
     join: join, share: function (m) { share(m.on); }, report: report, camera: function () { pick(true); }, gallery: function () { pick(false); }, nophoto: function () { photo = ''; },
-    sos: function () { queue('sos', here({ clientId: rnd(12) }), 'ALARM SOS', true); say('Wysyłam SOS. Czekaj na potwierdzenie.'); },
+    sos: function () { queue('sos', here({ clientId: rnd(12), t: Date.now() }, true), 'ALARM SOS', true); sosNow(); say('Wysyłam SOS. Czekaj na potwierdzenie.'); },
     msg: function (m) { if (m.to === 'all' && !S.chatAll) return say('Dowódca wyłączył pisanie do wszystkich.'); queue('message', { clientId: rnd(12), text: m.text, to: m.to }, (m.to === 'all' ? 'Do wszystkich: ' : m.to === 'f' ? 'Do formacji: ' : 'Do dowódcy: ') + m.text); },
+    answer: function (m) { state(m.order, m.state); queue('odpowiedz', { clientId: rnd(12), order: m.order, state: m.state, note: m.note || '', t: Date.now() }, 'Rozkaz: ' + ({ przyjety: 'przyjęty', wykonany: 'wykonany', odmowa: 'nie mogę' })[m.state]); },
     leave: function () { req('leave', {}).catch(function () { /* miejsce zwolni się samo */ }); wipe('Opuściłeś akcję. Dane akcji usunięte z przeglądarki.'); },
     dial: function () { location.href = 'tel:112'; }, dismiss: function () { S.closed = NOLINK; save(); },
     filmstart: function () { draft = { parts: [], size: 0 }; }, filmdata: function (m) { var d = b64(m.d); if (draft && draft.size + d.length <= 40000000) { draft.parts.push(d); draft.size += d.length; } },
@@ -130,7 +148,7 @@
       return JSON.stringify({ toast: toastText, toastId: toastId, busy: busy, photo: photo, gps: true, cam: true, mic: true, asking: false, vis: true, s: {
         joined: !!S.participantId, invite: S.participantId ? null : S.invite, status: S.status, call: S.call, first: S.first, last: S.last, rank: S.rank, formation: S.formation, formations: S.formations, chatAll: S.chatAll !== false,
         opCode: S.opCode, opStatus: S.opStatus, goal: S.goal, observer: false, sharing: !!S.sharing, online: !!S.online, queuedPoints: S.points.length, queuedItems: S.outbox.length + S.films.length, films: S.films, film: draft && draft.sec ? { size: draft.size, sec: draft.sec } : null,
-        sentPoints: S.sentPoints, fix: S.fix, track: S.track, plan: S.plan, messages: S.messages, sent: S.sent, closed: S.closed || (S.participantId || S.invite || busy ? '' : NOLINK), error: S.error } });
+        sentPoints: S.sentPoints, fix: S.fix, track: S.track, plan: S.plan, messages: S.messages, sent: S.sent, orders: S.orders || [], closed: S.closed || (S.participantId || S.invite || busy ? '' : NOLINK), error: S.error } });
     }
   };
   var h = new URLSearchParams(location.hash.slice(1)); history.replaceState(null, '', location.pathname);

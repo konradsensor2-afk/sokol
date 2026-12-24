@@ -12,42 +12,6 @@ internal sealed class ServerDialog : Form
 
 	public ServerDialog(int now)
 	{
-		//IL_0030: Unknown result type (might be due to invalid IL or missing references)
-		//IL_003a: Expected Obj, but got Unknown
-		//IL_007f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0084: Unknown result type (might be due to invalid IL or missing references)
-		//IL_008b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0092: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0099: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00a7: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00b1: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00bd: Expected Obj, but got Unknown
-		//IL_00ca: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00cf: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00d6: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00f2: Unknown result type (might be due to invalid IL or missing references)
-		//IL_011a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_014c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_015b: Expected Obj, but got Unknown
-		//IL_015c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0161: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0168: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0190: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01c2: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01d1: Expected Obj, but got Unknown
-		//IL_0205: Unknown result type (might be due to invalid IL or missing references)
-		//IL_020a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0218: Unknown result type (might be due to invalid IL or missing references)
-		//IL_021f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_022f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0260: Unknown result type (might be due to invalid IL or missing references)
-		//IL_026b: Expected Obj, but got Unknown
-		//IL_02af: Unknown result type (might be due to invalid IL or missing references)
-		//IL_02b4: Unknown result type (might be due to invalid IL or missing references)
-		//IL_02bb: Unknown result type (might be due to invalid IL or missing references)
-		//IL_02c2: Unknown result type (might be due to invalid IL or missing references)
-		//IL_02c9: Unknown result type (might be due to invalid IL or missing references)
-		//IL_02d1: Expected Obj, but got Unknown
 		ServerDialog serverDialog = this;
 		((Control)this).Text = "SOKÓŁ CCTVG – serwer";
 		((Control)this).Font = new Font("Segoe UI", 10f);
@@ -96,10 +60,10 @@ internal sealed class ServerDialog : Form
 				Checked = (num == now),
 				Margin = new Padding(px(3), px(4), px(3), px(4))
 			};
-			((ControlCollection)val.Controls).Add((Control)(object)opt[num]);
+			val.Controls.Add((Control)(object)opt[num]);
 		}
-		((ControlCollection)val.Controls).Add((Control)(object)hint);
-		((ControlCollection)val.Controls).Add((Control)(object)code);
+		val.Controls.Add((Control)(object)hint);
+		val.Controls.Add((Control)(object)code);
 		FlowLayoutPanel val2 = new FlowLayoutPanel
 		{
 			AutoSize = true,
@@ -109,15 +73,6 @@ internal sealed class ServerDialog : Form
 		};
 		Func<string, Button> func = (string t) =>
 		{
-			//IL_0000: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-			//IL_000c: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0013: Unknown result type (might be due to invalid IL or missing references)
-			//IL_001a: Unknown result type (might be due to invalid IL or missing references)
-			//IL_004d: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0057: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0067: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0072: Expected Obj, but got Unknown
 			return new Button
 			{
 				Text = t,
@@ -132,7 +87,7 @@ internal sealed class ServerDialog : Form
 		val3.DialogResult = (DialogResult)2;
 		((Control)val2).Controls.Add((Control)(object)val3);
 		((Control)val2).Controls.Add((Control)(object)val4);
-		((ControlCollection)val.Controls).Add((Control)(object)val2);
+		val.Controls.Add((Control)(object)val2);
 		RadioButton[] array = opt;
 		for (int num2 = 0; num2 < array.Length; num2++)
 		{
@@ -143,7 +98,6 @@ internal sealed class ServerDialog : Form
 		}
 		((Control)val4).Click += (object s, EventArgs e) =>
 		{
-			//IL_0095: Unknown result type (might be due to invalid IL or missing references)
 			int num3 = pick();
 			if (num3 == 0)
 			{

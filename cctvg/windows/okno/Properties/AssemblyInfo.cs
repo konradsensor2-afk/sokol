@@ -5,5 +5,5 @@ using System.Runtime.CompilerServices;
 [assembly: AssemblyTitle("Sokół CCTVG Command Center")]
 [assembly: AssemblyProduct("Sokół CCTVG")]
 [assembly: AssemblyCompany("CCTVG")]
-[assembly: AssemblyFileVersion("1.4.2.0")]
-[assembly: AssemblyVersion("1.4.2.0")]
+[assembly: AssemblyFileVersion("1.6.0.0")]
+[assembly: AssemblyVersion("1.6.0.0")]

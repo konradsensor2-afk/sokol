@@ -1,0 +1,12 @@
+Składniki obce w programie SOKÓŁ CCTVG
+
+Leaflet (BSD-2-Clause), (c) Volodymyr Agafonkin, CloudMade
+React (MIT), (c) Meta Platforms, Inc.
+node-qrcode (MIT), (c) Ryan Day
+qr (MIT lub Apache-2.0), (c) Paul Miller – skaner QR w aplikacji Android
+Barlow Semi Condensed (SIL Open Font License 1.1), (c) The Barlow Project Authors
+Microsoft Edge WebView2 SDK, (c) Microsoft Corporation, licencja z pakietu Microsoft.Web.WebView2
+Microsoft ASP.NET Core Runtime (MIT), (c) .NET Foundation; pobierany osobno z serwerów Microsoftu
+
+Dane map: Geoportal (c) GUGiK; OpenStreetMap (c) autorzy OpenStreetMap, ODbL; Google Maps na warunkach Google i tylko z własnym kluczem.
+Lista miejscowości: GeoNames (geonames.org), CC BY 4.0.

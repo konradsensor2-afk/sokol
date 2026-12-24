@@ -77,3 +77,19 @@ button.sos,.share,#mjoin,#gbtn,#jbtn,#send,#rep{font-family:Szablon,sans-serif;f
 .act{border-top:3px solid #78874B;background:linear-gradient(#151A10a0,#151A10d9),url(kamuflaz-noc.webp) 0 0/420px}
 .modal{background:#0d0904d9}.modal .box{background:#202818}#toast{border-radius:0;border:2px solid #FFB834;background:#EEF1DC}.ctop{border-bottom:3px solid #78874B}label.ck input{accent-color:#AEBA78}
 #mapbox{isolation:isolate}
+/* 1.4.3: ikony na przyciskach, znak w tle, wąskie ekrany */
+.ib{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;vertical-align:-5px;margin-right:8px}
+.row3 .ib{display:block;width:25px;height:25px;margin:0 auto 2px}.row3 button{min-height:68px}.mtools .ib{width:27px;height:27px;margin:0;vertical-align:-5px}
+.sl{display:none}.off .sl{display:inline}.off{color:#ff8a80}.box p:empty{display:none}
+body{background:none}.wm{position:fixed;right:-70px;bottom:-26px;width:min(118vw,520px);color:#A5B26C;opacity:.42;z-index:-1;pointer-events:none}
+@media(max-width:400px){.ctop .x{width:42px}.tabs button{padding:6px 1px;letter-spacing:-.1px}.row button{padding:11px 8px}}
+
+/* 1.5: rozkazy */
+#ordbar{position:absolute;z-index:500;left:8px;right:8px;bottom:24px;display:flex;gap:8px;align-items:center;text-align:left;min-height:48px;padding:7px 10px;border-left:8px solid #FFB834;background:#202818f2}
+#ordbar b{color:#FFC04A;font:400 15px/1.15 Szablon,sans-serif;flex:none}#ordbar span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14px;flex:1}
+#ordbar.new{background:linear-gradient(#FFC24A,#DB8C18);color:#12170A;border-color:#12170A;animation:ord 1.1s ease-in-out infinite}#ordbar.new b{color:#12170A}
+@keyframes ord{50%{filter:brightness(1.25)}}@media(prefers-reduced-motion:reduce){#ordbar.new{animation:none}}
+.ord{background:#0E120A;border:1px solid #6F7D48;border-left:8px solid #8D9B5C;padding:12px;margin-bottom:10px}.ord.new{border-left-color:#FFB834;border-color:#FFB834}.ord.fin{opacity:.75}
+.ord p{font-size:19px;line-height:1.3;font-weight:700;margin:4px 0 8px;white-space:pre-wrap;word-break:break-word}.ord small{display:block;color:#BFC7A2;font-size:13px}.ord .way{color:#FFC04A;font-weight:700;margin:0 0 8px}.ord .way.in{color:#B6E36C}.ord .way:empty{display:none}
+.ord button{width:100%;margin-top:8px}.ord .row button{margin-top:0}.ord .urg{color:#ff8a80}
+.leaflet-tooltip.tt.ord-t{border-color:#FFB834;color:#FFC04A}

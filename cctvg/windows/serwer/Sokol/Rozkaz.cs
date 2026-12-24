@@ -106,7 +106,7 @@ public static class Rozkazy
 				var (p, bad) = store.Auth(c, late: true);
 				if (bad != null) return bad;
 				if (!store.Rozkazy.TryGetValue(id, out var r) || !store.Dla(r, p)) return Err(400, "Tego rozkazu już nie ma.");
-				var o = new Odpowiedz { Id = Store.Same(r.Id, p.Id), Order = r.Id, Pid = p.Id, State = state, Note = b.Str("note", 200), T = Store.Now };
+				var o = new Odpowiedz { Id = Store.Same(r.Id, p.Id), Order = r.Id, Pid = p.Id, State = state, Note = b.Str("note", 200), T = Math.Min(Store.Now, (long)(b.Num("t") ?? Store.Now) + store.Zegar(p, b)) };
 				if (store.Odpowiedzi.TryGetValue(o.Id, out var old) && old.State == state && old.Note == o.Note) return Results.Ok(new { ok = true });
 				store.Odpowiedzi[o.Id] = o;
 				store.Write("answer", o);

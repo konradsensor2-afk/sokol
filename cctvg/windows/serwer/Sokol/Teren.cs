@@ -12,6 +12,7 @@ namespace Sokol;
 public static class Teren
 {
 	/// <summary>Tyle po zakończeniu akcji telefon może jeszcze dosłać ślad, zdjęcia i zgłoszenia.</summary>
+	private static readonly System.Globalization.CultureInfo Pl = Raport.Pl;
 	public const long PoAkcji = 86400000L;
 
 	private static IResult Err(int code, string error) => Results.Json(new { error }, (JsonSerializerOptions)null, null, code);
@@ -47,7 +48,7 @@ public static class Teren
 	{
 		admin.MapPost("/warunki", (JsonElement b) => Wpis("WARUNKI", new[]
 		{
-			(b.Num("temp") is { } t ? $"{t:0.#} °C" : ""), (b.Num("wiatr") is { } w ? $"wiatr {w:0} km/h" : ""),
+			(b.Num("temp") is { } t ? t.ToString("0.#", Pl) + " °C" : ""), (b.Num("wiatr") is { } w ? $"wiatr {w:0} km/h" : ""),
 			b.Str("opady", 60), (b.Num("widocznosc") is { } v ? $"widoczność {v:0} m" : ""), b.Str("uwagi", 300)
 		}));
 		admin.MapPost("/sluzby", (JsonElement b) => Wpis("SŁUŻBY", new[]

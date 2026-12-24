@@ -219,7 +219,7 @@ public class Program
 		(long znak, string skrot) skrotApk = (0L, "");
 		app.MapGet("/pobierz", (Func<IResult>)(() =>
 		{
-			string text4 = (File.Exists(apk) ? $"<p>Wersja {Wersja.Nr} · {new FileInfo(apk).Length / 1024} KB · Android 8 lub nowszy</p><p><a class=b href=/sokol.apk>Pobierz aplikację</a></p><p class=s>SHA-256: {SkrotApk()}</p>" : "<p>Brak pliku aplikacji na serwerze.</p>");
+			string text4 = (File.Exists(apk) ? $"<p>Wersja {WersjaApk()} · {new FileInfo(apk).Length / 1024} KB · Android 8 lub nowszy</p><p><a class=b href=/sokol.apk>Pobierz aplikację</a></p><p class=s>SHA-256: {SkrotApk()}</p>" : "<p>Brak pliku aplikacji na serwerze.</p>");
 			return Results.Content(Pages.Wrap("SOKÓŁ Android", text4 + "<ol><li>Pobierz plik i otwórz go.</li><li>Zezwól przeglądarce na instalację nieznanych aplikacji.</li><li>Aplikacja jest spoza Sklepu Play, więc telefon może wyświetlić ostrzeżenie. Sprawdź, czy instalujesz SOKÓŁ, i potwierdź.</li><li>Po instalacji zeskanuj drugi kod: „Dołącz do akcji”.</li></ol>"), "text/html; charset=utf-8");
 		}));
 		app.MapGet("/sokol.apk", (Func<IResult>)(() => (!File.Exists(apk)) ? Results.NotFound() : Results.File(apk, "application/vnd.android.package-archive", "sokol.apk")));
@@ -417,6 +417,7 @@ public class Program
 					messages = store.Msgs.TakeLast(300),
 					sos = store.Alarms.Values,
 					audit = store.Log.TakeLast(400),
+				teren = store.Log.Where(a => a.Who is "WARUNKI" or "SŁUŻBY").TakeLast(300),
 				orders = store.Rozkazy.Values.OrderByDescending((Rozkaz r) => r.T).Take(100),
 				answers = store.Odpowiedzi.Values
 				}, Store.Json);
@@ -2078,6 +2079,11 @@ public class Program
 			{
 				return -1L;
 			}
+		}
+		string WersjaApk()
+		{
+			string plik = Path.Combine(Path.GetDirectoryName(Path.GetFullPath(apk)), "sokol-wersja.txt");
+			return File.Exists(plik) ? System.Net.WebUtility.HtmlEncode(File.ReadAllText(plik).Trim()) : Wersja.Nr;
 		}
 		string SkrotApk()
 		{

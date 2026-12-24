@@ -159,6 +159,15 @@ public class Symulacja {
         sprawdz(Json.str(a.widok().get("closed")).contains("zaległe dane dotarły"), "telefon mówi, że wszystko dotarło, i kasuje dane akcji"); czekaj(25, () -> { try { return Json.arr(Json.obj(stan().get("server")).get("late")).isEmpty(); } catch (Exception e) { return false; } });
         admin("POST", "/archive", Json.map()); String n = Json.str(Json.obj(Json.arr(Json.parse(admin("GET", "/archiwum", null))).get(0)).get("name")); String h = admin("GET", "/raport?a=" + n, null); sprawdz(h.contains("plecak") && h.contains("PO ZAKOŃCZENIU AKCJI"), "raport z archiwum zawiera dosłane dane");
     }
+    /** Czy SOS ginie, gdy zostanie wciśnięty w trakcie wysyłania innego zgłoszenia: 12 prób na zwykłym, wolnym łączu. */
+    static void sosproby() throws Exception {
+        akcja("SOS w trakcie wysyłania – 12 prób"); String[] f = new String[12]; for (int i = 0; i < 12; i++) f[i] = String.format("P%02d:psp", i); List<Telefon> t = zespol(f);
+        for (Telefon x : t) { x.siec.opoznienie = 250; x.siec.rozrzut = 100; x.melduj("slad", "ślad", 15000); } long a = java.lang.System.currentTimeMillis();
+        for (int i = 0; i < 12; i++) { Telefon x = t.get(i); spijDo(a + 300 + i * 250); x.jako(() -> x.e.sos()); }
+        czekaj(30, () -> t.stream().allMatch(x -> x.zaległe() == 0)); Thread.sleep(1500); Set<String> ma = new HashSet<>(); for (Object o : lista("sos")) ma.add(Json.str(Json.obj(o).get("pid")));
+        int klam = 0; for (Telefon x : t) if (!ma.contains(x.pid)) { klam++; log("ZGUBIONY SOS " + x.imie + ", telefon pokazuje: " + x.stanSos()); } sprawdz(klam == 0, "SOS z 12 telefonów: dotarło " + ma.size() + ", zgubione " + klam);
+    }
+    static void spijDo(long t) throws Exception { Thread.sleep(Math.max(0, t - java.lang.System.currentTimeMillis())); }
     static void film() throws Exception {
         akcja("DESZCZ – film przez rwące się łącze"); List<Telefon> t = zespol("Sokol1:sokol"); Telefon x = t.get(0); x.siec.zerwanie = .04; x.siec.opoznienie = 10; x.siec.odmowa = .2;
         byte[] f = new byte[400000]; new Random(3).nextBytes(f); f[0] = 0x1A; f[1] = 0x45; f[2] = (byte) 0xDF; f[3] = (byte) 0xA3; Path szkic = x.dir.resolve("film-szkic.webm");

@@ -18,7 +18,14 @@ namespace Sokol;
 /// <summary>Raport z całej akcji: liczony z pełnego dziennika (nie z ostatnich 400 wpisów), dla bieżącej i dla każdej z archiwum.</summary>
 public static class Raport
 {
-	private static readonly CultureInfo Pl = new CultureInfo("pl-PL");
+	public static readonly CultureInfo Pl = Polski();
+	private static CultureInfo Polski()
+	{
+		// bez pl-PL z systemu: serwer działa w trybie Invariant
+		var c = (CultureInfo)CultureInfo.InvariantCulture.Clone();
+		c.NumberFormat.NumberDecimalSeparator = ",";
+		return CultureInfo.ReadOnly(c);
+	}
 	private static readonly CultureInfo Inv = CultureInfo.InvariantCulture;
 	private static readonly string[] Kolory = { "#1f6fd1", "#c2410c", "#15803d", "#a21caf", "#b45309", "#0e7490", "#be123c", "#4d7c0f", "#6d28d9", "#334155" };
 
@@ -152,7 +159,7 @@ public static class Raport
 				for (int j = 0; j < ny; j++)
 					if (Wewnatrz(w, x0 + (i + .5) * k, y0 + (j + .5) * k)) { razem++; if (byl[i, j]) ok++; }
 			string ludzie = o.TryGetProperty("assignees", out var asg) && asg.ValueKind == JsonValueKind.Array ? string.Join(", ", asg.EnumerateArray().Where(x => x.ValueKind == JsonValueKind.String).Select(x => x.GetString())) : "";
-			wyn.Add(new Sektor { Nazwa = o.Str("name", 80), Stan = o.Str("status", 40), Ludzie = ludzie, Ha = pole / 10000, Procent = razem == 0 ? 0 : (int)Math.Floor(100.0 * ok / razem), Ring = ring });
+			wyn.Add(new Sektor { Nazwa = o.Str("name", 80) is { Length: > 0 } n ? n : o.Str("id", 80), Stan = o.Str("status", 40), Ludzie = ludzie, Ha = pole / 10000, Procent = razem == 0 ? 0 : (int)Math.Floor(100.0 * ok / razem), Ring = ring });
 		}
 		return wyn;
 	}
@@ -236,7 +243,7 @@ public static class Raport
 		return b.Append("<p class=n>Szkic bez podkładu mapy. Kolorowe linie to ślady, numery to zgłoszenia z listy niżej. Dokładne ślady są w pliku GPX w paczce.</p>").ToString();
 	}
 
-	private const string Styl = "<style>:root{color-scheme:light}*{box-sizing:border-box}body{margin:0;background:#fff;color:#16190f;font:15px/1.5 system-ui,Segoe UI,Arial,sans-serif}main{max-width:1060px;margin:0 auto;padding:28px 22px 60px}h1{font-size:28px;margin:0 0 4px;line-height:1.2}h2{font-size:19px;margin:34px 0 10px;padding-bottom:5px;border-bottom:3px solid #5b6b2f;break-after:avoid}h3{font-size:15px;margin:16px 0 4px}.n{color:#565d49;margin:6px 0}.k{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:18px 0}.k div{border:1px solid #cfd4c2;border-radius:6px;padding:9px 12px}.k b{display:block;font-size:22px;line-height:1.25}.k span{font-size:13px;color:#565d49}.a{border-left:5px solid #b3261e;background:#fdf1f0;padding:9px 13px;margin:9px 0}.t{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:13.5px}th,td{border:1px solid #d5d9ca;padding:5px 8px;text-align:left;vertical-align:top;overflow-wrap:anywhere}th{background:#eef0e5}tr{break-inside:avoid}svg{width:100%;height:auto;border:1px solid #cfd4c2;background:#fafbf6}.se{fill:#5b6b2f;fill-opacity:.09;stroke:#5b6b2f;stroke-width:1.5;stroke-dasharray:6 5}.sn{font:600 15px system-ui;fill:#4a5726;text-anchor:middle}.kt{font:600 13px system-ui}.zg{fill:#fff;stroke:#16190f;stroke-width:2}.zt,.st{font:700 11px system-ui;text-anchor:middle}.so{fill:#b3261e}.st{fill:#fff;font-size:10px}.f{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}.f figure{margin:0;border:1px solid #cfd4c2;border-radius:6px;overflow:hidden;break-inside:avoid}.f img{display:block;width:100%;height:170px;object-fit:cover;background:#eee}.f figcaption{padding:7px 10px;font-size:13px}@media print{main{max-width:none;padding:0}@page{margin:14mm}}</style>";
+	private const string Styl = "<style>:root{color-scheme:light}*{box-sizing:border-box}body{margin:0;background:#fff;color:#16190f;font:15px/1.5 system-ui,Segoe UI,Arial,sans-serif}main{max-width:1060px;margin:0 auto;padding:28px 22px 60px}h1{font-size:28px;margin:0 0 4px;line-height:1.2}h2{font-size:19px;margin:34px 0 10px;padding-bottom:5px;border-bottom:3px solid #5b6b2f;break-after:avoid}h3{font-size:15px;margin:16px 0 4px}.n{color:#565d49;margin:6px 0}.k{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:18px 0}.k div{border:1px solid #cfd4c2;border-radius:6px;padding:9px 12px}.k b{display:block;font-size:22px;line-height:1.25}.k span{font-size:13px;color:#565d49}.a{border-left:5px solid #b3261e;background:#fdf1f0;padding:9px 13px;margin:9px 0}.t{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:13.5px}th,td{border:1px solid #d5d9ca;padding:5px 8px;text-align:left;vertical-align:top;overflow-wrap:anywhere}th{background:#eef0e5}tr{break-inside:avoid}svg{width:100%;height:auto;border:1px solid #cfd4c2;background:#fafbf6}.se{fill:#5b6b2f;fill-opacity:.09;stroke:#5b6b2f;stroke-width:1.5;stroke-dasharray:6 5}.sn{font:600 15px system-ui;fill:#4a5726;text-anchor:middle}.kt{font:600 13px system-ui;paint-order:stroke;stroke:#fafbf6;stroke-width:4px}.zg{fill:#fff;stroke:#16190f;stroke-width:2}.zt,.st{font:700 11px system-ui;text-anchor:middle}.so{fill:#b3261e}.st{fill:#fff;font-size:10px}.f{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}.f figure{margin:0;border:1px solid #cfd4c2;border-radius:6px;overflow:hidden;break-inside:avoid}.f img{display:block;width:100%;height:170px;object-fit:cover;background:#eee}.f figcaption{padding:7px 10px;font-size:13px}@media print{main{max-width:none;padding:0}@page{margin:14mm}}</style>";
 
 	public static string Html(Store s, bool zPlikami)
 	{
@@ -250,7 +257,7 @@ public static class Raport
 		var b = new StringBuilder("<!doctype html><html lang=pl><meta charset=utf-8><meta name=viewport content=\"width=device-width,initial-scale=1\"><title>Raport: ").Append(E(op.Code)).Append("</title>").Append(Styl).Append("<main>");
 		b.Append($"<h1>Raport z akcji: {E(op.Code)}</h1><p class=n>{E(op.Goal)}</p>");
 		b.Append($"<p>Początek: <b>{Dt(op.Start)}</b>. Koniec: <b>{(op.End > 0 ? Dt(op.End) : "akcja trwa (stan: " + E(op.Status) + ")")}</b>. Czas trwania: <b>{Ile(koniec - op.Start)}</b>.</p>");
-		b.Append($"<p class=n>Wygenerowano {Dt(teraz)} (czas {E(TimeZoneInfo.Local.BaseUtcOffset == TimeSpan.Zero ? "UTC" : TimeZoneInfo.Local.StandardName)}), SOKÓŁ CCTVG {Wersja.Nr}. Dokument zawiera dane osobowe i pozycje ludzi. Przekazuj go tylko uprawnionym.</p>");
+		b.Append($"<p class=n>Wygenerowano {Dt(teraz)} (godziny w czasie UTC{TimeZoneInfo.Local.GetUtcOffset(DateTime.UtcNow).TotalHours.ToString("+0.#;-0.#;+0", Pl)}), SOKÓŁ CCTVG {Wersja.Nr}. Dokument zawiera dane osobowe i pozycje ludzi. Przekazuj go tylko uprawnionym.</p>");
 		b.Append("<div class=k>");
 		void Liczba(string v, string t) => b.Append($"<div><b>{v}</b><span>{t}</span></div>");
 		Liczba(wAkcji.Count.ToString(), "osób w akcji"); Liczba(Km(slady.Sum(x => x.Metry)), "razem przeszli"); Liczba(zgl.Count.ToString(), "zgłoszeń"); Liczba(alarmy.Count.ToString(), "alarmów SOS"); Liczba(s.Rozkazy.Count.ToString(), "rozkazów"); Liczba(s.Msgs.Count.ToString(), "wiadomości"); b.Append("</div>");

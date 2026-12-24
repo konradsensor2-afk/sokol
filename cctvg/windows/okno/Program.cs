@@ -45,10 +45,69 @@ internal static class Program
 	[DllImport("user32.dll")]
 	private static extern bool SetProcessDpiAwarenessContext(IntPtr v);
 
+	[DllImport("kernel32.dll")]
+	private static extern uint SetThreadExecutionState(uint flags);
+
+	/// <summary>Laptop nie zaśnie sam, dopóki działa serwer: uśpiony sztab nie odbierze SOS.</summary>
+	private static void NieUsypiaj(bool tak)
+	{
+		try
+		{
+			SetThreadExecutionState(tak ? 0x80000003u : 0x80000000u);
+		}
+		catch (Exception)
+		{
+		}
+	}
+
+	private static volatile bool pilnuj;
+
+	/// <summary>Gdy serwer padnie w trakcie akcji, wstaje sam po sekundzie i czyta dziennik z dysku.</summary>
+	private static void Pilnuj(Process p)
+	{
+		pilnuj = true;
+		new Thread(() =>
+		{
+			while (pilnuj)
+			{
+				Thread.Sleep(1000);
+				try
+				{
+					if (!pilnuj || !p.HasExited)
+					{
+						continue;
+					}
+					Process n = new Process { StartInfo = p.StartInfo };
+					n.OutputDataReceived += zapis;
+					n.ErrorDataReceived += zapis;
+					lock (startGate)
+					{
+						if (!pilnuj)
+						{
+							return;
+						}
+						n.Start();
+						server = n;
+					}
+					n.BeginOutputReadLine();
+					n.BeginErrorReadLine();
+					p = n;
+					Thread.Sleep(2000);
+				}
+				catch (Exception)
+				{
+				}
+			}
+		}) { IsBackground = true }.Start();
+	}
+
+	private static readonly object startGate = new object();
+
+	private static DataReceivedEventHandler zapis;
+
 	[STAThread]
 	private static void Main()
 	{
-		//IL_001e: Unknown result type (might be due to invalid IL or missing references)
 		bool createdNew;
 		using (new Mutex(initiallyOwned: true, "SokolCCTVG_CommandCenter", out createdNew))
 		{
@@ -104,8 +163,6 @@ internal static class Program
 
 	private static bool Ready()
 	{
-		//IL_0024: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002a: Invalid comparison between Unknown and I4
 		string value = null;
 		try
 		{
@@ -153,8 +210,6 @@ internal static class Program
 
 	private static bool TrainingOnly(string why)
 	{
-		//IL_0013: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0019: Invalid comparison between Unknown and I4
 		if ((int)MessageBox.Show(why + "\n\nUruchomić sam tryb szkolenia (bez telefonów)?", "SOKÓŁ CCTVG", (MessageBoxButtons)4, (MessageBoxIcon)48) != 6)
 		{
 			return false;
@@ -165,15 +220,6 @@ internal static class Program
 
 	private static bool StartCenter()
 	{
-		//IL_0024: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002a: Invalid comparison between Unknown and I4
-		//IL_003a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0357: Unknown result type (might be due to invalid IL or missing references)
-		//IL_035c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_035e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0361: Invalid comparison between Unknown and I4
-		//IL_036b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_036e: Invalid comparison between Unknown and I4
 		string text = NetRuntime.Find(OwnRuntime);
 		if (text == null)
 		{
@@ -242,6 +288,7 @@ internal static class Program
 					}
 				}
 			};
+			zapis = value;
 			server.OutputDataReceived += value;
 			server.ErrorDataReceived += value;
 			server.Start();
@@ -256,6 +303,8 @@ internal static class Program
 				if (Answers() && !server.HasExited)
 				{
 					Home = "http://127.0.0.1:5090/#k=" + Uri.EscapeDataString(File.ReadAllText(Path.Combine(text3, "klucz-dowodcy.txt")).Trim());
+					Pilnuj(server);
+					NieUsypiaj(true);
 					return true;
 				}
 				Thread.Sleep(250);
@@ -304,24 +353,27 @@ internal static class Program
 
 	private static void StopServer()
 	{
-		try
+		NieUsypiaj(false);
+		lock (startGate)
 		{
-			if (ServerRunning)
+			pilnuj = false;
+			try
 			{
-				server.Kill();
-				server.WaitForExit(5000);
+				if (ServerRunning)
+				{
+					server.Kill();
+					server.WaitForExit(5000);
+				}
 			}
+			catch (Exception)
+			{
+			}
+			server = null;
 		}
-		catch (Exception)
-		{
-		}
-		server = null;
 	}
 
 	public static bool ChooseServer(IWin32Window owner)
 	{
-		//IL_001d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0023: Invalid comparison between Unknown and I4
 		ServerDialog serverDialog = new ServerDialog((Remote != null) ? 1 : ((BackupOf != null) ? 2 : 0));
 		try
 		{

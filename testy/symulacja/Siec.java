@@ -12,12 +12,14 @@ final class Siec implements Closeable {
     volatile boolean cisza;                 // brak zasięgu
     volatile int cel;
     final int port;
+    private static int licznik = 1;
+    private final String adres;            // każdy telefon ma swój adres, jak w terenie
     private final ServerSocket ss;
     private final Set<Socket> otwarte = ConcurrentHashMap.newKeySet();
     private final Random los;
 
     Siec(int cel, long ziarno) throws IOException {
-        this.cel = cel; this.los = new Random(ziarno);
+        this.cel = cel; synchronized (Siec.class) { licznik++; adres = "127.0." + (licznik / 250) + "." + (licznik % 250 + 2); } this.los = new Random(ziarno);
         ss = new ServerSocket(0, 200, InetAddress.getByName("127.0.0.1")); port = ss.getLocalPort();
         watek(() -> { while (true) { Socket a; try { a = ss.accept(); } catch (IOException e) { return; } watek(() -> obsluz(a)); } });
     }
@@ -29,7 +31,7 @@ final class Siec implements Closeable {
         if (cisza || los.nextDouble() < odmowa) { zamknij(a); return; }
         otwarte.add(a);
         try {
-            Socket b = new Socket("127.0.0.1", cel); otwarte.add(b);
+            Socket b = new Socket(InetAddress.getByName("127.0.0.1"), cel, InetAddress.getByName(adres), 0); otwarte.add(b);
             boolean gub = los.nextDouble() < zgubOdpowiedz;
             watek(() -> pompuj(a, b, false)); pompuj(b, a, gub);
         } catch (IOException e) { zamknij(a); }

@@ -64,8 +64,6 @@ internal static class NetRuntime
 
 	public static void Latest(string json, out string url, out string hash, out string version)
 	{
-		//IL_0000: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
 		object[] array = (object[])((Dictionary<string, object>)new JavaScriptSerializer
 		{
 			MaxJsonLength = int.MaxValue

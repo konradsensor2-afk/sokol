@@ -1,5 +1,5 @@
 'use strict';
-// SOKÓŁ CCTVG 1.0 – ekrany aplikacji. Cała logika danych jest w Javie (Engine); tu tylko wygląd i przyciski.
+// SOKÓŁ CCTVG – ekrany aplikacji. Cała logika danych jest w Javie (Engine); tu tylko wygląd i przyciski.
 var TYPES = { slad: 'Ślad', rzecz: 'Znaleziona rzecz', osoba: 'Osoba znaleziona', medyczna: 'Potrzebna pomoc medyczna', zagrozenie: 'Zagrożenie', material: 'Zdjęcie lub film', inne: 'Inne' };
 var URGENT = ['osoba', 'medyczna'];
 // lista stopni dostępna, zanim telefon połączy się z centrum
@@ -109,6 +109,93 @@ function drawPlan(s) {
   }
   if (!s.fix && first && changed('planView', first)) map.setView(ll(first), 15);
 }
+
+// ---------- rozkazy ----------
+var ordLayer, ordLine, ordKnown = null, ordShown = {}, ordIn = {}, refuse = '', STATE = { przyjety: 'Przyjęty', wykonany: 'Wykonany', odmowa: 'Zgłoszono: nie mogę' };
+function openOrd(o) { return !o.cancelled && o.state !== 'wykonany' && o.state !== 'odmowa'; }
+/** Droga do obszaru: metry do granicy (0 w środku) i kierunek do jego środka. */
+function wayTo(ring, p) {
+  var r = Math.PI / 180 * 6371000, k = Math.cos(p.lat * Math.PI / 180), q = ring.map(function (a) { return [(a.lon - p.lon) * r * k, (a.lat - p.lat) * r]; }), d = Infinity, inn = false, cx = 0, cy = 0;
+  q.forEach(function (a, i) {
+    var b = q[(i + 1) % q.length], vx = b[0] - a[0], vy = b[1] - a[1], l = vx * vx + vy * vy, t = l ? Math.max(0, Math.min(1, -(a[0] * vx + a[1] * vy) / l)) : 0;
+    d = Math.min(d, Math.hypot(a[0] + t * vx, a[1] + t * vy)); cx += a[0] / q.length; cy += a[1] / q.length;
+    if ((a[1] > 0) !== (b[1] > 0) && 0 < vx * -a[1] / vy + a[0]) inn = !inn;
+  });
+  return { d: inn ? 0 : d, dir: ['północ', 'północny wschód', 'wschód', 'południowy wschód', 'południe', 'południowy zachód', 'zachód', 'północny zachód'][(Math.round(Math.atan2(cx, cy) / (Math.PI / 4)) + 8) % 8] };
+}
+function wayText(o) {
+  if (!o.ring) return '';
+  var f = st.fix; if (!f || Date.now() - f.t > 300000) return 'Obszar jest zaznaczony na mapie. Włącz udostępnianie pozycji, a pokażę kierunek.';
+  var w = wayTo(o.ring, f); return w.d === 0 ? 'Jesteś w wyznaczonym obszarze.' : 'Kieruj się: ' + w.dir + ', ' + (w.d < 1000 ? Math.max(10, Math.round(w.d / 10) * 10) + ' m' : (w.d / 1000).toFixed(1).replace('.', ',') + ' km') + ' do obszaru';
+}
+function answer(o, state, note) { refuse = ''; call({ a: 'answer', order: o.id, state: state, note: note || '' }); toast(state === 'przyjety' ? 'Rozkaz przyjęty.' : state === 'wykonany' ? 'Zgłoszono wykonanie.' : 'Dowódca dostanie odpowiedź.'); setTimeout(tick, 150); }
+function showArea(o) {
+  closeModals(); $('chat').hidden = true; follow = false; var b = L.latLngBounds(o.ring.map(ll)); if (st.fix) b.extend(ll(st.fix)); map.fitBounds(b, { padding: [40, 60], maxZoom: 17 });
+}
+function drawOrders(list) {
+  if (!ordLayer) ordLayer = L.layerGroup().addTo(map);
+  if (changed('ordmap', list.map(function (o) { return [o.id, o.state]; }))) {
+    ordLayer.clearLayers(); ordLine = null;
+    list.forEach(function (o) {
+      if (!o.ring) return;
+      L.polygon(o.ring.map(ll), { color: '#12170A', weight: 7, fill: false, interactive: false }).addTo(ordLayer);
+      L.polygon(o.ring.map(ll), { color: '#FFB834', weight: 4, dashArray: '14 9', fillOpacity: .2 }).bindTooltip(label('Kieruj się tutaj'), { permanent: true, direction: 'center', className: 'tt ord-t' }).on('click', function () { $('mord').hidden = false; tick(); }).addTo(ordLayer);
+    });
+  }
+  // linia od mojej pozycji do najnowszego obszaru, dopóki jestem poza nim
+  var a = list.filter(function (o) { return o.ring; })[0], f = st.fix;
+  if (!changed('ordway', [a && a.id, f && f.lat, f && f.lon])) return;
+  if (ordLine) { ordLayer.removeLayer(ordLine); ordLine = null; }
+  if (!a || !f || wayTo(a.ring, f).d === 0) return;
+  var m = a.ring.reduce(function (s, p) { return [s[0] + p.lat / a.ring.length, s[1] + p.lon / a.ring.length]; }, [0, 0]);
+  ordLine = L.polyline([ll(f), m], { color: '#FFB834', weight: 3, dashArray: '4 9', interactive: false }).addTo(ordLayer);
+}
+function orderCard(o, extra) {
+  var act = openOrd(o), d = el('div', 'ord' + (act && !o.state ? ' new' : '') + (act ? '' : ' fin'));
+  d.appendChild(el('small', o.prio ? 'urg' : '', hm(o.t) + (o.prio ? ' · PILNY' : '') + (o.forMe ? ' · tylko do Ciebie' : '') + (o.cancelled ? ' · ODWOŁANY' : o.state ? ' · ' + STATE[o.state] : ''))); d.appendChild(el('p', '', o.text));
+  if (!act || extra) return d;
+  var w = el('div', 'way'); w.dataset.o = o.id; d.appendChild(w);
+  function btn(cls, t, fn) { var b = el('button', cls, t); b.type = 'button'; b.onclick = fn; return b; }
+  if (o.ring) d.appendChild(btn('', 'Pokaż obszar na mapie', function () { showArea(o); }));
+  if (refuse === o.id) {
+    var i = el('input'); i.maxLength = 200; i.placeholder = 'Dlaczego? (możesz zostawić puste)'; i.setAttribute('aria-label', 'Powód'); i.style.marginTop = '8px'; d.appendChild(i);
+    var r2 = el('div', 'row'); r2.appendChild(btn('', 'Wróć', function () { refuse = ''; tick(); })); r2.appendChild(btn('gold', 'Wyślij: nie mogę', function () { answer(o, 'odmowa', i.value); })); d.appendChild(r2);
+  } else {
+    var r = el('div', 'row'); r.appendChild(btn('', 'Nie mogę', function () { refuse = o.id; tick(); }));
+    r.appendChild(btn('go', o.state ? 'Wykonane' : 'Przyjąłem', function () { answer(o, o.state ? 'wykonany' : 'przyjety'); })); d.appendChild(r);
+  }
+  return d;
+}
+function orders(s) {
+  var all = s.orders || [], list = s.observer ? [] : all.filter(openOrd), fresh = list.filter(function (o) { return !o.state; });
+  drawOrders(list);
+  // dźwięk raz na rozkaz; odwołanie też słychać, jeśli rozkaz był czynny
+  var now = {}; all.forEach(function (o) { now[o.id] = openOrd(o); });
+  if (fresh.some(function (o) { return !ordKnown || !(o.id in ordKnown); })) { beep('pilne'); if (navigator.vibrate) navigator.vibrate([400, 150, 400, 150, 400]); }
+  if (ordKnown) all.forEach(function (o) { if (o.cancelled && ordKnown[o.id]) { beep('wiadomosc'); toast('Dowódca odwołał rozkaz: ' + o.text); } });
+  ordKnown = now;
+  // nowy rozkaz sam wyskakuje, ale nie przerywa SOS, nagrywania, skanera ani pisanego zgłoszenia
+  var free = $('mfilm').hidden && $('mscan').hidden && $('mcodes').hidden && !$('sos').classList.contains('hold') && !document.querySelector('.modal:not([hidden])');
+  if (free && fresh.some(function (o) { return !ordShown[o.id]; })) $('mord').hidden = false;
+  if (!$('mord').hidden) {
+    fresh.forEach(function (o) { ordShown[o.id] = 1; });
+    if (changed('ordlist', [all.map(function (o) { return [o.id, o.state, o.cancelled]; }), refuse])) {
+      var box = $('ordlist'), old = all.filter(function (o) { return !openOrd(o); }).slice(0, 5); box.textContent = '';
+      list.forEach(function (o) { box.appendChild(orderCard(o)); });
+      if (!list.length) box.appendChild(el('p', 'mut', 'Nie masz teraz rozkazu do wykonania.'));
+      if (old.length) box.appendChild(el('h3', '', 'Wcześniejsze')); old.forEach(function (o) { box.appendChild(orderCard(o, true)); });
+    }
+    $('ordlist').querySelectorAll('.way').forEach(function (w) { var o = list.filter(function (x) { return x.id === w.dataset.o; })[0], t = o ? wayText(o) : ''; if (w.textContent !== t) w.textContent = t; w.classList.toggle('in', t.indexOf('Jesteś') === 0); });
+  }
+  list.forEach(function (o) {
+    if (o.state !== 'przyjety' || !o.ring || ordIn[o.id] || !s.fix || Date.now() - s.fix.t > 60000 || wayTo(o.ring, s.fix).d > 0) return;
+    ordIn[o.id] = 1; beep('ok'); if (navigator.vibrate) navigator.vibrate(300); toast('Jesteś w wyznaczonym obszarze.');
+  });
+  var top = fresh[0] || list[0], bar = $('ordbar'); bar.hidden = !top; if (!top) return;
+  bar.className = top.state ? '' : 'new'; bar.firstChild.textContent = (top.state ? 'Rozkaz' : 'NOWY ROZKAZ') + (list.length > 1 ? ' 1/' + list.length : '');
+  var wt = top.ring && s.fix ? wayText(top).replace('Kieruj się: ', '').replace(' do obszaru', '') + ' · ' : ''; bar.lastChild.textContent = wt + top.text;
+}
+$('ordbar').onclick = function () { $('mord').hidden = false; last.ordlist = null; tick(); };
 
 // ---------- czat ----------
 var CH = ['dm', 'all', 'f', 'sent'];
@@ -266,7 +353,7 @@ function render(a) {
     var ack = s.sent.filter(function (m) { return m.kind === 'sos' && m.state.indexOf('potwierdzone') === 0; }).length;
     if (ack > (last.ack || 0) && last.ack !== undefined) beep('ok'); last.ack = ack;
     if (last.waited) { last.waited = false; beep('ok'); }
-    show('main'); initMap(); drawMap(s); drawPlan(s); incoming(); renderChat();
+    show('main'); initMap(); drawMap(s); drawPlan(s); orders(s); incoming(); renderChat();
     var f = s.formation || {};
     $('formtag').textContent = (s.rank && s.rank !== 'bez stopnia' ? s.rank + ' · ' : '') + (f.name || ''); $('formtag').style.setProperty('--c', f.color || '#b48cff');
     $('share').hidden = s.observer;
@@ -365,7 +452,7 @@ $('resign').onclick = function () { call({ a: 'leave' }); };
 $('share').onclick = function () { follow = true; call({ a: 'share', on: !st.sharing }); setTimeout(tick, 300); };
 $('me').onclick = function () { follow = true; if (st.fix) map.setView([st.fix.lat, st.fix.lon], 17); else toast('Brak pozycji. Włącz udostępnianie.'); };
 $('base').onchange = function () { setBase(this.value); };
-function drawMute() { $('mute').textContent = mute ? '🔕' : '🔔'; $('mute').setAttribute('aria-label', mute ? 'Włącz dźwięki' : 'Wycisz dźwięki'); }
+function drawMute() { $('mute').classList.toggle('off', mute); $('mute').setAttribute('aria-label', mute ? 'Włącz dźwięki' : 'Wycisz dźwięki'); }
 $('mute').onclick = function () { mute = !mute; try { localStorage.setItem('cisza', mute ? '1' : '0'); } catch (e) { /* */ } drawMute(); toast(mute ? 'Dźwięki w aplikacji wyłączone.' : 'Dźwięki włączone.'); if (!mute) beep('wiadomosc'); };
 drawMute();
 $('c112').onclick = function () { call({ a: 'dial' }); };

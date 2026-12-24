@@ -13,63 +13,6 @@ using Microsoft.Web.WebView2.WinForms;
 
 internal sealed class Shell : Form
 {
-	[Serializable]
-	[CompilerGenerated]
-	private sealed class _003C_003Ec
-	{
-		public static readonly _003C_003Ec _003C_003E9 = new _003C_003Ec();
-
-		public static FormClosingEventHandler _003C_003E9__6_0;
-
-		public static EventHandler<CoreWebView2ServerCertificateErrorDetectedEventArgs> _003C_003E9__9_2;
-
-		public static EventHandler<CoreWebView2NavigationStartingEventArgs> _003C_003E9__9_5;
-
-		public static EventHandler<CoreWebView2PermissionRequestedEventArgs> _003C_003E9__9_6;
-
-		internal void _003C_002Ector_003Eb__6_0(object s, FormClosingEventArgs e)
-		{
-			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0007: Invalid comparison between Unknown and I4
-			//IL_0024: Unknown result type (might be due to invalid IL or missing references)
-			//IL_002a: Invalid comparison between Unknown and I4
-			if ((int)e.CloseReason == 3 && !Program.Again && Program.ServerRunning && (int)MessageBox.Show("Zamknięcie programu wyłączy serwer: telefony stracą łączność z centrum, a ich dane poczekają w telefonach.\n\nZamknąć?", "SOKÓŁ CCTVG", (MessageBoxButtons)4, (MessageBoxIcon)32) != 6)
-			{
-				((CancelEventArgs)(object)e).Cancel = true;
-			}
-		}
-
-		internal void _003CPrepare_003Eb__9_2(object s, CoreWebView2ServerCertificateErrorDetectedEventArgs e)
-		{
-			bool flag = false;
-			try
-			{
-				flag = Program.Remote != null && Origin(e.RequestUri) == Origin(Program.Remote.Url) && CentreCode.PinOf(e.ServerCertificate.ToPemEncoding()) == Program.Remote.Pin;
-			}
-			catch (Exception)
-			{
-			}
-			e.Action = ((!flag) ? CoreWebView2ServerCertificateErrorAction.Cancel : CoreWebView2ServerCertificateErrorAction.AlwaysAllow);
-		}
-
-		internal void _003CPrepare_003Eb__9_5(object s, CoreWebView2NavigationStartingEventArgs e)
-		{
-			if (!Own(e.Uri))
-			{
-				e.Cancel = true;
-				External(e.Uri);
-			}
-		}
-
-		internal void _003CPrepare_003Eb__9_6(object s, CoreWebView2PermissionRequestedEventArgs e)
-		{
-			if (!Own(e.Uri))
-			{
-				e.State = CoreWebView2PermissionState.Deny;
-			}
-		}
-	}
-
 	private readonly WebView2 view;
 
 	private CoreWebView2Environment env;
@@ -83,7 +26,7 @@ internal sealed class Shell : Form
 
 	protected override void OnHandleCreated(EventArgs e)
 	{
-		((Form)this).OnHandleCreated(e);
+		base.OnHandleCreated(e);
 		try
 		{
 			int v = 1;
@@ -98,14 +41,10 @@ internal sealed class Shell : Form
 
 	public Shell(CoreWebView2Environment shared)
 	{
-		//IL_00be: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00c3: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00c9: Expected Obj, but got Unknown
 		WebView2 webView = new WebView2();
 		((Control)webView).Dock = (DockStyle)5;
 		webView.DefaultBackgroundColor = Color.FromArgb(21, 26, 16);
 		view = webView;
-		((Form)this)._002Ector();
 		env = shared;
 		main = shared == null;
 		((Control)this).Text = "SOKÓŁ CCTVG – centrum dowodzenia";
@@ -122,24 +61,13 @@ internal sealed class Shell : Form
 		((Control)this).Controls.Add((Control)(object)view);
 		if (shared == null)
 		{
-			FormClosingEventHandler val = _003C_003Ec._003C_003E9__6_0;
-			if (val == null)
+			FormClosing += (object o, FormClosingEventArgs e) =>
 			{
-				FormClosingEventHandler val2 = (object s, FormClosingEventArgs e) =>
+				if (e.CloseReason == CloseReason.UserClosing && !Program.Again && Program.ServerRunning && MessageBox.Show("Zamknięcie programu wyłączy serwer: telefony stracą łączność z centrum, a ich dane poczekają w telefonach.\n\nZamknąć?", "SOKÓŁ CCTVG", MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes)
 				{
-					//IL_0001: Unknown result type (might be due to invalid IL or missing references)
-					//IL_0007: Invalid comparison between Unknown and I4
-					//IL_0024: Unknown result type (might be due to invalid IL or missing references)
-					//IL_002a: Invalid comparison between Unknown and I4
-					if ((int)e.CloseReason == 3 && !Program.Again && Program.ServerRunning && (int)MessageBox.Show("Zamknięcie programu wyłączy serwer: telefony stracą łączność z centrum, a ich dane poczekają w telefonach.\n\nZamknąć?", "SOKÓŁ CCTVG", (MessageBoxButtons)4, (MessageBoxIcon)32) != 6)
-					{
-						((CancelEventArgs)(object)e).Cancel = true;
-					}
-				};
-				_003C_003Ec._003C_003E9__6_0 = val2;
-				val = val2;
-			}
-			((Form)this).FormClosing += val;
+					e.Cancel = true;
+				}
+			};
 		}
 		if (shared == null)
 		{
@@ -241,12 +169,6 @@ internal sealed class Shell : Form
 			{
 				((Control)this).BeginInvoke((Delegate)(Action)(() =>
 				{
-					//IL_002b: Unknown result type (might be due to invalid IL or missing references)
-					//IL_0030: Unknown result type (might be due to invalid IL or missing references)
-					//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-					//IL_0033: Invalid comparison between Unknown and I4
-					//IL_0046: Unknown result type (might be due to invalid IL or missing references)
-					//IL_0048: Invalid comparison between Unknown and I4
 					DialogResult val = MessageBox.Show((IWin32Window)(object)this, ((Program.Remote != null) ? "Brak połączenia z serwerem w internecie. Sprawdź internet i czy serwer działa." : "Panel nie odpowiada.") + "\n\nTak – spróbuj ponownie\nNie – zmień serwer", "SOKÓŁ CCTVG", (MessageBoxButtons)3, (MessageBoxIcon)48);
 					if ((int)val == 6)
 					{
@@ -361,9 +283,6 @@ internal sealed class Shell : Form
 
 	private void Full(bool on)
 	{
-		//IL_002e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000a: Unknown result type (might be due to invalid IL or missing references)
 		if (on)
 		{
 			before = ((Form)this).WindowState;
