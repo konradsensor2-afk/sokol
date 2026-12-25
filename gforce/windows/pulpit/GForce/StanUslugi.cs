@@ -27,4 +27,6 @@ public class StanUslugi
 	public string podpis { get; set; }
 
 	public string dziennik { get; set; }
+
+	public bool? trwa { get; set; }
 }

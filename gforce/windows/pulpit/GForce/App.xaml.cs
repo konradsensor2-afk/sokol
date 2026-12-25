@@ -211,6 +211,7 @@ public partial class App : Application
 		else
 		{
 			new Okno().Show();
+			Upgrader.Pilnuj();
 		}
 		string Op(string n)
 		{

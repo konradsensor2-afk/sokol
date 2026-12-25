@@ -441,7 +441,7 @@ public static class Instalacja
 				throw new Win32Exception();
 			}
 			nint val = Marshal.StringToHGlobalUni("Serwer SOKÓŁ G-Force: konta, sztaby i operacje. Przyjmuje szyfrowane połączenia telefonów i komputerów sztabu z sieci lokalnej.");
-			nint num3 = Marshal.AllocHGlobal(8);
+			nint num3 = Marshal.AllocHGlobal(IntPtr.Size);
 			Marshal.WriteIntPtr(num3, val);
 			ChangeServiceConfig2W(num2, 1u, num3);
 			nint num4 = Marshal.AllocHGlobal(24);
@@ -451,14 +451,16 @@ public static class Instalacja
 				Marshal.WriteInt32(num4, i * 8, 1);
 				Marshal.WriteInt32(num4, i * 8 + 4, array[i]);
 			}
-			nint num5 = Marshal.AllocHGlobal(40);
-			for (int j = 0; j < 40; j++)
+			// SERVICE_FAILURE_ACTIONS: pola po wskaźnikach leżą gdzie indziej w procesie 32- i 64-bitowym
+			int w = IntPtr.Size;
+			nint num5 = Marshal.AllocHGlobal(5 * w);
+			for (int j = 0; j < 5 * w; j++)
 			{
 				Marshal.WriteByte(num5, j, 0);
 			}
 			Marshal.WriteInt32(num5, 0, 86400);
-			Marshal.WriteInt32(num5, 24, 3);
-			Marshal.WriteIntPtr(num5, 32, num4);
+			Marshal.WriteInt32(num5, 3 * w, 3);
+			Marshal.WriteIntPtr(num5, 4 * w, num4);
 			ChangeServiceConfig2W(num2, 2u, num5);
 			nint num6 = Marshal.AllocHGlobal(4);
 			Marshal.WriteInt32(num6, 1);

@@ -13,6 +13,12 @@ Podstawa: `CCTVG_Upgrader_architektura.md` (24.12.2026). Tu jest tylko to, co do
 - Programy zespołu są w `%LOCALAPPDATA%\CCTVG\Programy\zespol.json`, który wgrywa instalator Sokoła. Bez tego pliku updater ich nie pokazuje. Pole `serwer` to własny adres aktualizacji (https). Dopóki go nie ma, Sokół jest w updaterze ukryty.
 - Obsługa `zespol.json` jest w kopii `cctvg/windows/aktualizator` (1.0.2). Trzeba ją przenieść do głównego kodu CCTVG Programy, inaczej następna wersja przestanie czytać ten plik.
 
+## Sokół G-Force, Windows (od 1.1.0)
+- Kod `sokol-gforce`, wpis `sokol-gforce.json` robi i usuwa sam instalator (`SokolGForce.exe`, klasa `Upgrader`). `"instalacja": "komputer"`: potrzebny administrator.
+- Woła aktualizator tak samo jak CCTVG. O trwającą operację pyta serwer na tym komputerze: `GET /api/stan`, pole `trwa` (z sieci zawsze puste).
+- Instalator: `--cicho` albo `/S` zachowuje rodzaj (główny, zapasowy, sztabowiec) i folder. Kod 0 = zrobione, inny = zmiany cofnięte. Odmawia, gdy trwa operacja.
+- CCTVG Programy leży w `program\aktualizator`. Kopiuje je na konto użytkownika sam program: minutę po starcie albo po kliknięciu „Aktualizacje”.
+
 ## Co musi umieć Upgrader
 1. **Instalować Sokoła na koncie zalogowanego użytkownika, bez administratora.** Sokół siedzi w `%LOCALAPPDATA%\Programs\SokolCCTVG` (pole `"instalacja": "uzytkownik"`). Instalator uruchomiony jako inny administrator trafiłby na jego konto.
 2. Cicha instalacja: `/S`. Kod 2 = Sokół jest uruchomiony, nic nie zmieniono. Cicha instalacja nie rusza skrótów.
@@ -27,5 +33,5 @@ Upgrader aktualizuje sztab, a w nim jest APK. Telefon widzi nowszą wersję i po
 
 ## Jeszcze nie ma
 - Moduły (`folder_modulow` jest pusty, Sokół ich nie wczytuje).
-- Telefon G-Force: czeka na serwer Upgradera (etap 5) albo na pliki sztabu G-Force. Proponowany kod: `sokol-gforce`.
+- Telefon G-Force: nie sprawdza jeszcze, czy sztab ma nowszą aplikację.
 - Dokładanie samego Upgradera do instalatora Sokoła: gdy będzie gotowy `upgrader-pakiet` (`cctvg_upgrader.nsh`).

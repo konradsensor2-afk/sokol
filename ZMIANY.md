@@ -1,5 +1,13 @@
 # Zmiany
 
+## G-Force 1.1.0 (sztab Windows)
+- Cały sztab jest 32-bitowy: program, serwer, baza, odbiór obrazu z kamer i instalator. Działa na Windows 10 i 11, 32- i 64-bitowym.
+- Instaluje się na wydaną wersję 1.0.0 (64 bity). Konta, operacje i folder zostają, przed zmianą powstaje kopia bazy, a gdy coś pójdzie źle, instalator wraca do starej wersji.
+- Nowy przycisk „Aktualizacje” na górnej belce i sprawdzanie raz na dobę przez CCTVG Programy.
+- W trakcie operacji, odliczania i przy niepotwierdzonym alarmie nie da się zaktualizować. Pilnuje tego program i sam instalator (instalator dopiero od wersji 1.1.0 w górę, bo 1.0.0 nie podaje tej informacji).
+- W środku ta sama aplikacja na Androida: 1.4.0.
+- Niesprawdzone na prawdziwym Windows: instalacja, usługa, okna, kamery.
+
 ## CCTVG 1.6.0 (sztab Windows i telefon)
 **Naprawione**
 - SOS mógł zginąć, gdy został wciśnięty w trakcie wysyłania innego zgłoszenia (w wydanej 1.5.0: 4 z 12 prób).

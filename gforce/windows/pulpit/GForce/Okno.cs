@@ -144,7 +144,7 @@ public sealed class Okno : Window
 		{
 			WindowState = ((WindowState != WindowState.Maximized) ? WindowState.Maximized : WindowState.Normal);
 		});
-		Grid grid = U.Siatka("auto,*,auto", null, U.Poziom(new Sokol(28.0).Kol("Aktywny").M(12.0, 0.0, 10.0).Srodek(), U.T("SOKÓŁ G-Force", 15.0, "Tekst", gruby: true), U.T("  Sztab Dowodzenia", 15.0, "Mut")), null, U.Poziom(B("minus", "Minimalizuj", () =>
+		Grid grid = U.Siatka("auto,*,auto", null, U.Poziom(new Sokol(28.0).Kol("Aktywny").M(12.0, 0.0, 10.0).Srodek(), U.T("SOKÓŁ G-Force", 15.0, "Tekst", gruby: true), U.T("  Sztab Dowodzenia", 15.0, "Mut")), null, U.Poziom((tresc0 != null) ? null : B("ponow", "Aktualizacje (masz wersję " + App.Wersja + ")", () => _ = Upgrader.Recznie()), B("minus", "Minimalizuj", () =>
 		{
 			WindowState = WindowState.Minimized;
 		}), maks, B("x", "Zamknij", Close)));

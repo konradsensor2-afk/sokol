@@ -851,9 +851,16 @@ public sealed class Serwer : IDisposable
 				dziennik = (zdalne ? null : Log.Plik),
 				od = Zapisy.Od,
 				zapis = zap.Ostatni,
-				proby = (zdalne ? null : siec.Proby())
+				proby = (zdalne ? null : siec.Proby()),
+				trwa = (zdalne ? null : (bool?)Trwa())
 			};
 		}
+	}
+
+	/// <summary>Trwa operacja, idzie odliczanie albo jest niepotwierdzony alarm: wtedy nie wolno aktualizować. Tylko dla tego komputera.</summary>
+	private bool Trwa()
+	{
+		return b.Jeden("SELECT 1 x FROM operacje o WHERE o.stan='trwa' OR (o.stan<>'zakończona' AND (o.odliczanie IS NOT NULL OR EXISTS(SELECT 1 FROM alarmy a WHERE a.operacja=o.id AND a.potwierdzono IS NULL AND a.odwolano IS NULL)))") != null;
 	}
 
 	private static string Klucz()

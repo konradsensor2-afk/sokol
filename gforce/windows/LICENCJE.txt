@@ -2,7 +2,7 @@ SOKÓŁ G-Force korzysta z tych składników:
 
 .NET 10, ASP.NET Core i WPF, Microsoft i współtwórcy .NET, licencja MIT (https://github.com/dotnet).
 SQLite, domena publiczna (https://sqlite.org).
-Microsoft Visual C++ Runtime (vcruntime140.dll), licencja Microsoft, składnik do dystrybucji z programem.
+Microsoft Visual C++ Runtime (vcruntime140_cor3.dll), licencja Microsoft, składnik do dystrybucji z programem.
 Black Ops One, James Grieshaber, SIL Open Font License 1.1. W programie zmieniona nazwa: SokolSzablon.
 Barlow Semi Condensed, Jeremy Tribby, SIL Open Font License 1.1. W programie zmieniona nazwa: SokolTekst.
 B612 Mono, Airbus i ENAC, SIL Open Font License 1.1. W programie zmieniona nazwa i położenie znaków przestankowych: SokolCyfry.
@@ -10,7 +10,7 @@ Spis miejscowości: GeoNames, licencja Creative Commons Attribution 4.0 (https:/
 Mapy: Główny Urząd Geodezji i Kartografii, geoportal.gov.pl. Pobierane na bieżąco, nie są częścią programu.
 FFmpeg 7.1.1 (plik SokolGForce.Obraz.exe), autorzy FFmpeg, licencja GNU LGPL 2.1 lub nowsza (https://ffmpeg.org, tekst licencji: https://www.gnu.org/licenses/old-licenses/lgpl-2.1.html).
   Osobny program, niezmieniony kod. Źródła: https://ffmpeg.org/releases/ffmpeg-7.1.1.tar.xz. Można go zastąpić własną kompilacją o tej samej nazwie.
-  Konfiguracja: ./configure --arch=x86_64 --target-os=mingw32 --cross-prefix=x86_64-w64-mingw32- --disable-everything --disable-autodetect --disable-doc --disable-debug --disable-ffplay --disable-ffprobe --enable-schannel --enable-network --enable-w32threads --enable-small --enable-decoder='h264,hevc,mjpeg,mpeg4,mpeg2video,rawvideo,h263' --enable-parser='h264,hevc,mjpeg,mpeg4video,mpegvideo,aac' --enable-encoder='mjpeg,mpeg4,mpeg2video' --enable-demuxer='flv,live_flv,rtsp,sdp,rtp,mpegts,mpjpeg,mjpeg,mov,matroska,hls,h264,hevc,image2pipe,avi' --enable-muxer='image2pipe,mjpeg,mpjpeg,flv,mpegts,rtsp,rtp,mp4,avi' --enable-protocol='file,pipe,tcp,udp,rtp,rtmp,rtmps,http,https,tls,crypto,hls,srtp' --enable-indev='dshow,gdigrab,lavfi' --enable-filter='scale,fps,format,null,testsrc,testsrc2,transpose,color,drawbox' --enable-bsf='h264_mp4toannexb,hevc_mp4toannexb,extract_extradata,mjpeg2jpeg' --extra-ldflags=-static
+  Konfiguracja: ./configure --arch=x86_32 --target-os=mingw32 --cross-prefix=i686-w64-mingw32- --disable-everything --disable-autodetect --disable-doc --disable-debug --disable-ffplay --disable-ffprobe --enable-schannel --enable-network --enable-w32threads --enable-small --enable-decoder='h264,hevc,mjpeg,mpeg4,mpeg2video,rawvideo,h263' --enable-parser='h264,hevc,mjpeg,mpeg4video,mpegvideo,aac' --enable-encoder='mjpeg,mpeg4,mpeg2video' --enable-demuxer='flv,live_flv,rtsp,sdp,rtp,mpegts,mpjpeg,mjpeg,mov,matroska,hls,h264,hevc,image2pipe,avi' --enable-muxer='image2pipe,mjpeg,mpjpeg,flv,mpegts,rtsp,rtp,mp4,avi' --enable-protocol='file,pipe,tcp,udp,rtp,rtmp,rtmps,http,https,tls,crypto,hls,srtp' --enable-indev='dshow,gdigrab,lavfi' --enable-filter='scale,fps,format,null,testsrc,testsrc2,transpose,color,drawbox' --enable-bsf='h264_mp4toannexb,hevc_mp4toannexb,extract_extradata,mjpeg2jpeg' --extra-ldflags=-static
 Instalator: NSIS, licencja zlib/libpng.
 
-Pełne teksty licencji czcionek są w kodzie źródłowym w folderze Pulpit/Zasoby.
+Pełne teksty licencji czcionek są w kodzie źródłowym w folderze pulpit/zasoby.

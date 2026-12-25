@@ -28,6 +28,6 @@
     <Compile Include="../wspolne/*.cs" LinkBase="GForce.Wspolne" />
     <EmbeddedResource Include="super.pub" LogicalName="super.pub" />
     <EmbeddedResource Include="www/*" LogicalName="www/%(Filename)%(Extension)" />
-    <PackageReference Include="System.ServiceProcess.ServiceController" Version="10.0.0" />
+    <PackageReference Include="System.ServiceProcess.ServiceController" Version="10.0.16" />
   </ItemGroup>
 </Project>

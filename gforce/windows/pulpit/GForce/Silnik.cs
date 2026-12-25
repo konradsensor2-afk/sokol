@@ -5,6 +5,7 @@ using System.IO;
 using System.Linq;
 using System.Runtime.InteropServices;
 using System.Runtime.InteropServices.ComTypes;
+using System.Text;
 using System.Threading;
 using Microsoft.Win32;
 
@@ -158,70 +159,68 @@ public sealed class Silnik(string rola, string folder, bool pulpit)
 
 	private static void Usun(string d)
 	{
-		int num = 0;
-		bool flag = false;
-		Exception ex2 = default;
-		while (true)
+		Probuj(20, delegate
+		{
+			if (Directory.Exists(d))
+			{
+				Directory.Delete(d, recursive: true);
+			}
+		});
+	}
+
+	/// <summary>Windows zwalnia pliki z opóźnieniem (antywirus, zamykany program), dlatego kilka prób co 0,4 s.</summary>
+	private static void Probuj(int razy, Action co)
+	{
+		for (int i = 0; ; i++)
 		{
 			try
 			{
-				if (Directory.Exists(d))
-				{
-					Directory.Delete(d, recursive: true);
-				}
-				break;
+				co();
+				return;
 			}
-			catch (Exception ex) when (((Func<bool>)delegate
-			{
-				// Could not convert BlockContainer to single expression
-				ex2 = ex;
-				return ((Func<bool>)(() =>
-				{
-					flag = num < 20;
-					if (flag)
-					{
-						flag = ((ex2 is IOException || ex2 is UnauthorizedAccessException) ? true : false);
-					}
-					return flag;
-				}))();
-			}).Invoke())
+			catch (Exception ex) when (i < razy && (ex is IOException || ex is UnauthorizedAccessException))
 			{
 				Thread.Sleep(400);
 			}
-			num++;
 		}
 	}
 
+
 	private static void Przenies(string a, string b)
 	{
-		int num = 0;
-		bool flag = false;
-		Exception ex2 = default;
-		while (true)
+		Probuj(25, delegate
 		{
-			try
-			{
-				Directory.Move(a, b);
-				break;
-			}
-			catch (Exception ex) when (((Func<bool>)delegate
-			{
-				// Could not convert BlockContainer to single expression
-				ex2 = ex;
-				return ((Func<bool>)(() =>
-				{
-					flag = num < 25;
-					if (flag)
-					{
-						flag = ((ex2 is IOException || ex2 is UnauthorizedAccessException) ? true : false);
-					}
-					return flag;
-				}))();
-			}).Invoke())
-			{
-				Thread.Sleep(400);
-			}
-			num++;
+			Directory.Move(a, b);
+		});
+	}
+
+
+	[DllImport("kernel32", SetLastError = true)]
+	private static extern nint OpenProcess(uint prawa, bool dziedzicz, int id);
+
+	[DllImport("kernel32", CharSet = CharSet.Unicode, SetLastError = true)]
+	private static extern bool QueryFullProcessImageNameW(nint p, uint f, StringBuilder s, ref int n);
+
+	[DllImport("kernel32")]
+	private static extern bool CloseHandle(nint h);
+
+	/// <summary>Zamiast Process.MainModule: ten w procesie 32-bitowym nie widzi programów 64-bitowych, a stara wersja 1.0.0 jest 64-bitowa.</summary>
+	private static string Sciezka(Process p)
+	{
+		nint h = OpenProcess(0x1000u, dziedzicz: false, p.Id);
+		if (h == 0)
+		{
+			return null;
+		}
+		try
+		{
+			StringBuilder s = new StringBuilder(1024);
+			int n = s.Capacity;
+			return QueryFullProcessImageNameW(h, 0u, s, ref n) ? s.ToString() : null;
+		}
+		finally
+		{
+			CloseHandle(h);
 		}
 	}
 
@@ -238,8 +237,7 @@ public sealed class Silnik(string rola, string folder, bool pulpit)
 					{
 						continue;
 					}
-					ProcessModule mainModule = process.MainModule;
-					if (mainModule != null && mainModule.FileName.StartsWith(kat, StringComparison.OrdinalIgnoreCase))
+					if (Sciezka(process)?.StartsWith(kat, StringComparison.OrdinalIgnoreCase) == true)
 					{
 						process.CloseMainWindow();
 						if (!process.WaitForExit(4000))
@@ -263,9 +261,13 @@ public sealed class Silnik(string rola, string folder, bool pulpit)
 		{
 			S(0, 0.0);
 			stara = Zainstalowana().wersja;
-			if (Environment.OSVersion.Version.Major < 10 || !Environment.Is64BitOperatingSystem)
+			if (Environment.OSVersion.Version.Major < 10)
 			{
-				throw new IOException("Program wymaga 64-bitowego Windows 10 lub 11.");
+				throw new IOException("Program wymaga Windows 10 lub 11.");
+			}
+			if (stara != null && Serwer && Upgrader.TrwaNaSerwerze() == true)
+			{
+				throw new IOException("Trwa operacja albo jest niepotwierdzony alarm. Aktualizacja zatrzymałaby serwer i odcięła telefony. Zakończ operację i spróbuj ponownie.");
 			}
 			if (stara != null && Zainstalowana().rola != rola)
 			{
@@ -345,11 +347,11 @@ public sealed class Silnik(string rola, string folder, bool pulpit)
 				Krok(exe2, "start");
 			}
 			S(++num4, 0.0);
-			Skrot(Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.CommonPrograms), "SOKÓŁ G-Force.lnk"));
+			Skrot(Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.CommonPrograms), "SOKÓŁ G-Force.lnk"), Path.Combine(Program, "SokolGForce.exe"), "Sztab dowodzenia SOKÓŁ G-Force");
 			string text3 = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.CommonDesktopDirectory), "SOKÓŁ G-Force.lnk");
 			if (pulpit)
 			{
-				Skrot(text3);
+				Skrot(text3, Path.Combine(Program, "SokolGForce.exe"), "Sztab dowodzenia SOKÓŁ G-Force");
 			}
 			else if (File.Exists(text3))
 			{
@@ -379,6 +381,7 @@ public sealed class Silnik(string rola, string folder, bool pulpit)
 				registryKey2.SetValue("NoRepair", 1, RegistryValueKind.DWord);
 				registryKey2.SetValue("EstimatedSize", (int)(num / 1024), RegistryValueKind.DWord);
 			}
+			Upgrader.Zarejestruj(folder);
 			File.Delete(Path.Combine(folder, "Odinstaluj.exe"));
 			try
 			{
@@ -468,15 +471,15 @@ public sealed class Silnik(string rola, string folder, bool pulpit)
 		}
 	}
 
-	private void Skrot(string lnk)
+	internal static void Skrot(string lnk, string exe, string opis)
 	{
 		try
 		{
 			Directory.CreateDirectory(Path.GetDirectoryName(lnk));
 			IShellLinkW shellLinkW = (IShellLinkW)new ShellLink();
-			shellLinkW.SetPath(Path.Combine(Program, "SokolGForce.exe"));
-			shellLinkW.SetWorkingDirectory(Program);
-			shellLinkW.SetDescription("Sztab dowodzenia SOKÓŁ G-Force");
+			shellLinkW.SetPath(exe);
+			shellLinkW.SetWorkingDirectory(Path.GetDirectoryName(exe));
+			shellLinkW.SetDescription(opis);
 			((IPersistFile)shellLinkW).Save(lnk, fRemember: true);
 			Marshal.ReleaseComObject(shellLinkW);
 		}
@@ -525,6 +528,7 @@ public sealed class Silnik(string rola, string folder, bool pulpit)
 		}
 		using RegistryKey registryKey = Hklm;
 		registryKey.DeleteSubKeyTree("Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\SokolGForce", throwOnMissingSubKey: false);
+		Upgrader.Wyrejestruj();
 		sprzataj = text2;
 	}
 

@@ -28,70 +28,70 @@ public sealed class Baza : IDisposable
 
 	public string Plik { get; }
 
-	[DllImport("sqlite3")]
+	[DllImport("sqlite3", CallingConvention = CallingConvention.Cdecl)]
 	private static extern int sqlite3_open_v2(byte[] f, out nint db, int flags, nint vfs);
 
-	[DllImport("sqlite3")]
+	[DllImport("sqlite3", CallingConvention = CallingConvention.Cdecl)]
 	private static extern int sqlite3_close_v2(nint db);
 
-	[DllImport("sqlite3")]
+	[DllImport("sqlite3", CallingConvention = CallingConvention.Cdecl)]
 	private static extern int sqlite3_prepare_v2(nint db, byte[] sql, int n, out nint st, out nint tail);
 
-	[DllImport("sqlite3")]
+	[DllImport("sqlite3", CallingConvention = CallingConvention.Cdecl)]
 	private static extern int sqlite3_step(nint st);
 
-	[DllImport("sqlite3")]
+	[DllImport("sqlite3", CallingConvention = CallingConvention.Cdecl)]
 	private static extern int sqlite3_finalize(nint st);
 
-	[DllImport("sqlite3")]
+	[DllImport("sqlite3", CallingConvention = CallingConvention.Cdecl)]
 	private static extern nint sqlite3_errmsg(nint db);
 
-	[DllImport("sqlite3")]
+	[DllImport("sqlite3", CallingConvention = CallingConvention.Cdecl)]
 	private static extern int sqlite3_changes(nint db);
 
-	[DllImport("sqlite3")]
+	[DllImport("sqlite3", CallingConvention = CallingConvention.Cdecl)]
 	private static extern int sqlite3_busy_timeout(nint db, int ms);
 
-	[DllImport("sqlite3")]
+	[DllImport("sqlite3", CallingConvention = CallingConvention.Cdecl)]
 	private static extern int sqlite3_bind_int64(nint st, int i, long v);
 
-	[DllImport("sqlite3")]
+	[DllImport("sqlite3", CallingConvention = CallingConvention.Cdecl)]
 	private static extern int sqlite3_bind_double(nint st, int i, double v);
 
-	[DllImport("sqlite3")]
+	[DllImport("sqlite3", CallingConvention = CallingConvention.Cdecl)]
 	private static extern int sqlite3_bind_null(nint st, int i);
 
-	[DllImport("sqlite3")]
+	[DllImport("sqlite3", CallingConvention = CallingConvention.Cdecl)]
 	private static extern int sqlite3_bind_text(nint st, int i, byte[] v, int n, nint free);
 
-	[DllImport("sqlite3")]
+	[DllImport("sqlite3", CallingConvention = CallingConvention.Cdecl)]
 	private static extern int sqlite3_bind_blob(nint st, int i, byte[] v, int n, nint free);
 
-	[DllImport("sqlite3")]
+	[DllImport("sqlite3", CallingConvention = CallingConvention.Cdecl)]
 	private static extern int sqlite3_column_count(nint st);
 
-	[DllImport("sqlite3")]
+	[DllImport("sqlite3", CallingConvention = CallingConvention.Cdecl)]
 	private static extern nint sqlite3_column_name(nint st, int i);
 
-	[DllImport("sqlite3")]
+	[DllImport("sqlite3", CallingConvention = CallingConvention.Cdecl)]
 	private static extern int sqlite3_column_type(nint st, int i);
 
-	[DllImport("sqlite3")]
+	[DllImport("sqlite3", CallingConvention = CallingConvention.Cdecl)]
 	private static extern long sqlite3_column_int64(nint st, int i);
 
-	[DllImport("sqlite3")]
+	[DllImport("sqlite3", CallingConvention = CallingConvention.Cdecl)]
 	private static extern double sqlite3_column_double(nint st, int i);
 
-	[DllImport("sqlite3")]
+	[DllImport("sqlite3", CallingConvention = CallingConvention.Cdecl)]
 	private static extern nint sqlite3_column_text(nint st, int i);
 
-	[DllImport("sqlite3")]
+	[DllImport("sqlite3", CallingConvention = CallingConvention.Cdecl)]
 	private static extern nint sqlite3_column_blob(nint st, int i);
 
-	[DllImport("sqlite3")]
+	[DllImport("sqlite3", CallingConvention = CallingConvention.Cdecl)]
 	private static extern int sqlite3_column_bytes(nint st, int i);
 
-	[DllImport("sqlite3")]
+	[DllImport("sqlite3", CallingConvention = CallingConvention.Cdecl)]
 	private static extern nint sqlite3_libversion();
 
 	static Baza()

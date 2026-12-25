@@ -2,7 +2,9 @@
 Pisz do Konrada po polsku, krótko i prosto. Najpierw pokaż wygląd, potem kod.
 
 - Kod odtworzono z wydanych plików. Dekompilator robi błędy (blokady, pętle), dlatego po zmianach w Javie porównaj APK z wydanym: `testy/porownanie/Porownaj.java`, oraz uruchom `python3 testy/blokady.py`.
-- `cctvg/android`, `gforce/android` – telefony. `cctvg/windows/{serwer,okno,web,instalator}` – sztab. Sztabu G-Force dla Windows tu nie ma.
+- `cctvg/android`, `gforce/android` – telefony. `cctvg/windows/{serwer,okno,web,instalator}` – sztab. `gforce/windows/{pulpit,usluga,wspolne,instalator}` – sztab G-Force (WPF + usługa .NET 10), odtworzony z wydania 1.0.0. `lib` = gotowe pliki 32-bitowe: sqlite3.dll 3.55.0 (NuGet SourceGear.sqlite3) i FFmpeg 7.1.1 (konfiguracja w LICENCJE.txt).
+- G-Force: `./buduj-gforce.sh [instalator]`. Zawsze 32 bity: funkcje sqlite3 muszą mieć `CallingConvention.Cdecl`, rozmiary struktur licz z `IntPtr.Size`, ścieżki obcych procesów nie z `MainModule`. Wersja w dwóch plikach `Properties/AssemblyInfo.cs`.
+- Test serwera G-Force: `dotnet build gforce/windows/usluga -p:RID=linux-x64 -o KATALOG`, potem `node testy/serwer-gforce.test.js KATALOG/SokolGForce.Usluga.dll [stary.dll]`.
 - Budowanie: `./buduj-apk.sh cctvg|gforce`, `./buduj-windows.sh` (same pliki). Instalator: `./buduj-windows.sh instalator` – TYLKO gdy Konrad da znak. Wyniki w `wynik/`.
 - Aktualizacje: Sokół sam nic nie pobiera, tylko woła CCTVG Upgradera. Umowa jest w `UPGRADER.md`. W trakcie akcji i przy niepotwierdzonym SOS żadnych aktualizacji.
 - Wirtualny telefon: cała aplikacja (Activity, usługi, SQLite) w Robolectric + ekran w Chromium, Android 9 i 16. To nie jest prawdziwy telefon. `ROBO=katalog SERWER=wynik/testy/serwer node testy/telefon.test.js zrzuty 36`, tak samo `telefon-awarie.test.js` i `telefon-gforce.test.js` (28 albo 36). `ROBO` = `lib/` z bibliotekami z `testy/telefon/pom.xml` oraz obrazy Androida dla Robolectric.
