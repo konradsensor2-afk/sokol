@@ -13,7 +13,7 @@
 - Strażnik serwera w sztabie nie uruchamia już dwóch serwerów naraz.
 
 **Nowe**
-- Stały pasek SOS na ekranie telefonu: czeka / dotarł / sztab potwierdził. Dotknięcie wybiera 112.
+- Stały pasek SOS na ekranie telefonu: czeka / dotarł / sztab potwierdził. Dotknięcie wybiera 112. Czytelny też na małym ekranie (320 px) i w poziomie.
 - SOS sam włącza wysyłanie pozycji, jeśli jest zgoda na GPS.
 - Przyciski nad mapą: Rozkazy, Służby, Pogoda, Raport.
 - Raport całej akcji, wydruk/PDF i paczka ZIP (zdjęcia, ślady GPX, tabele do Excela, sumy kontrolne).
