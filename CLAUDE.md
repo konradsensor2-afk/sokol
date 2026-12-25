@@ -7,6 +7,7 @@ Pisz do Konrada po polsku, krótko i prosto. Najpierw pokaż wygląd, potem kod.
 - Test serwera G-Force: `dotnet build gforce/windows/usluga -p:RID=linux-x64 -o KATALOG`, potem `node testy/serwer-gforce.test.js KATALOG/SokolGForce.Usluga.dll [stary.dll]`.
 - Budowanie: `./buduj-apk.sh cctvg|gforce`, `./buduj-windows.sh` (same pliki). Instalator: `./buduj-windows.sh instalator` – TYLKO gdy Konrad da znak. Wyniki w `wynik/`.
 - Aktualizacje: Sokół sam nic nie pobiera, tylko woła CCTVG Upgradera. Umowa jest w `UPGRADER.md`. W trakcie akcji i przy niepotwierdzonym SOS żadnych aktualizacji.
+- Radio MeshCore: `wspolne/MeshCore.cs` dla obu sztabów (protokół Companion). Testy z udawanym radiem: `node testy/radio.test.js`, `node testy/radio-gforce.test.js KATALOG/SokolGForce.Usluga.dll`. Kluczem kanału rządzi radio. Niczego nie potwierdzaj przez radio automatycznie: ranny ma wiedzieć, że SOS przeczytał człowiek.
 - Wirtualny telefon: cała aplikacja (Activity, usługi, SQLite) w Robolectric + ekran w Chromium, Android 9 i 16. To nie jest prawdziwy telefon. `ROBO=katalog SERWER=wynik/testy/serwer node testy/telefon.test.js zrzuty 36`, tak samo `telefon-awarie.test.js` i `telefon-gforce.test.js` (28 albo 36). `ROBO` = `lib/` z bibliotekami z `testy/telefon/pom.xml` oraz obrazy Androida dla Robolectric.
 - Serwer: odpowiedzi JSON zawsze przez `Odp.Json(...)` pod blokadą, nigdy `Results.Json/Ok(new ...)` – inaczej panel dostaje urwane dane.
 - Dwa zestawy `uruchom.sh` naraz: `PORT` co najmniej 3000 od siebie (serwer bierze też port +1000).

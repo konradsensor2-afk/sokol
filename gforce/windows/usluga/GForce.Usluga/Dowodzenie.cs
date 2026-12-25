@@ -773,6 +773,7 @@ public sealed class Dowodzenie(Rdzen r)
 					b.W("INSERT INTO odpowiedzi(rozkaz,konto,stan,czas) VALUES(?,?,?,?)", text, item.S("id"), "wysłany", T);
 				}
 			}
+			Radio.Rozkaz(k.Sztab, d, $"ROZKAZ {Kod(rodz, num)} dla: {value}. {tr}" + ((rla.HasValue && rlo.HasValue) ? FormattableString.Invariant($" [{rla.Value:0.00000}, {rlo.Value:0.00000}]") : ""));
 			r.Dz(o.S("id"), "rozkaz", $"{Kod(rodz, num)} dla: {value}. {((tr.Length > 90) ? (tr.Substring(0, 90) + "…") : tr).Replace('\n', ' ')}", k.Nazwa, rla, rlo);
 			return Ok(k, new
 			{
@@ -781,6 +782,8 @@ public sealed class Dowodzenie(Rdzen r)
 			});
 		});
 	}
+
+	public RadioSztabu Radio;
 
 	private Wiersz Rozk(Kto k, string id)
 	{
@@ -798,6 +801,7 @@ public sealed class Dowodzenie(Rdzen r)
 				throw new Blad(409, "Ten rozkaz jest już odwołany.");
 			}
 			b.W("UPDATE rozkazy SET odwolany=? WHERE id=?", T, id);
+			Radio.Rozkaz(k.Sztab, wiersz.S("dokogo"), "ODWOŁANO rozkaz " + Kod(wiersz.S("rodzaj"), wiersz.N("numer")));
 			r.Dz(wiersz.S("operacja"), "rozkaz", "Odwołano: " + Kod(wiersz.S("rodzaj"), wiersz.N("numer")), k.Nazwa);
 			return Ok(k);
 		});

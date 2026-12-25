@@ -168,7 +168,7 @@ public static class Raport
 	private static string E(string x) => WebUtility.HtmlEncode(x ?? "");
 	private static DateTime Czas(long t) => TimeZoneInfo.ConvertTime(DateTimeOffset.FromUnixTimeMilliseconds(t), TimeZoneInfo.Local).DateTime;
 	private static string Dt(long t) => t <= 0 ? "–" : Czas(t).ToString("dd.MM.yyyy HH:mm:ss", Inv);
-	private static string Hm(long t) => t <= 0 ? "–" : Czas(t).ToString("dd.MM HH:mm", Inv);
+	internal static string Hm(long t) => t <= 0 ? "–" : Czas(t).ToString("dd.MM HH:mm", Inv);
 	private static string Ile(long ms)
 	{
 		if (ms < 0) ms = 0;

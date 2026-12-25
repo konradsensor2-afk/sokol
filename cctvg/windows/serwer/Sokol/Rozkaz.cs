@@ -64,8 +64,10 @@ public static class Rozkazy
 		return ring.Clone();
 	}
 
-	public static void MapRozkazy(this IEndpointRouteBuilder app, RouteGroupBuilder admin, Store store)
+	public static void MapRozkazy(this IEndpointRouteBuilder app, RouteGroupBuilder admin, Store store, Sokol.Radio.MeshCore radio)
 	{
+		// rozkazy dla jednej osoby zostają w telefonie, bo kanał radiowy czyta cały zespół
+		bool PrzezRadio(Rozkaz r) => radio.WysylaRozkazy && (r.To == "all" || r.To.StartsWith("f:"));
 		admin.MapPost("/rozkaz", (JsonElement b) =>
 		{
 			string text = b.Str("text", 500), to = b.Str("to", 40);
@@ -78,6 +80,7 @@ public static class Rozkazy
 				var r = new Rozkaz { Id = Store.Id(), Text = text, To = to, Prio = b.Flag("prio"), Ring = Obszar(b), T = Store.Now };
 				store.Rozkazy[r.Id] = r;
 				store.Write("order", r);
+				if (PrzezRadio(r)) radio.Wyslij((r.Prio ? "PILNY ROZKAZ" : "ROZKAZ") + $" dla {store.Komu(r.To)}: {r.Text}");
 				store.Note("DOWÓDCA", "Rozkaz dla " + store.Komu(to) + ": " + text);
 				return Odp.Json(new { r.Id });
 			}
@@ -93,6 +96,7 @@ public static class Rozkazy
 					r.CancelT = Store.Now;
 					store.Write("order", r);
 					store.Note("DOWÓDCA", "Odwołano rozkaz: " + r.Text);
+					if (PrzezRadio(r)) radio.Wyslij("ODWOŁANO rozkaz: " + r.Text);
 				}
 				return Odp.Json(new { ok = true });
 			}

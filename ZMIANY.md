@@ -1,5 +1,13 @@
 # Zmiany
 
+## G-Force 1.2.0 i CCTVG 1.7.0 (sztab Windows)
+- Radio MeshCore przy komputerze sztabu (USB albo Wi-Fi): wiadomości, SOS i pozycje bez internetu i bez GSM.
+- Zespół ma radia i zwykłą aplikację MeshCore. Wchodzi na prywatny kanał SOKOL po zeskanowaniu kodu QR ze sztabu.
+- Wiadomość zaczynająca się od SOS uruchamia alarm. Odpowiedź przez radio idzie dopiero, gdy potwierdzi ją człowiek.
+- Rozkazy dla wszystkich i dla grup idą też przez radio. Rozkazy dla jednej osoby nie.
+- Aktualizacje w CCTVG Programy bez wpisywania klucza.
+- Sprawdzone na udawanym radiu, nie na prawdziwym.
+
 ## G-Force 1.1.1 (sztab Windows)
 - Aktualizacje przez internet z prywatnego repozytorium. Raz wpisuje się klucz zespołu.
 

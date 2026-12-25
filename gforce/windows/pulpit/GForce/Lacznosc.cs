@@ -309,6 +309,10 @@ public sealed class Lacznosc : Widok
 		}
 		Zap();
 		pl.Children.Clear();
+		if (Widok.D.Dowodzi)
+		{
+			pl.Children.Add(U.P("Radio bez internetu (MeshCore)", "lacznosc", RadioW.Pokaz).Poz(HorizontalAlignment.Left).M(0.0, 0.0, 0.0, 12.0));
+		}
 		Dictionary<string, string> dictionary = Widok.D.operacja?.Rozkaz;
 		(string, string)[] array = new (string, string)[5]
 		{

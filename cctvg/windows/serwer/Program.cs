@@ -329,11 +329,14 @@ public class Program
 			});
 		}));
 		// dla Upgradera: w trakcie akcji i przy niepotwierdzonym SOS nie wolno proponować aktualizacji
+		var radio = endpoints.MapRadio(store);
+		app.Lifetime.ApplicationStopping.Register(radio.Dispose);
+		radio.Start();
 		endpoints.MapGet("/trwa", (Func<IResult>)(() =>
 		{
 			lock (store.Gate)
 			{
-				return Odp.Json(new { trwa = (store.Op != null && store.Op.Status is not ("planowana" or "zakończona")) || store.Alarms.Values.Any(s => s.AckT == 0) });
+				return Odp.Json(new { trwa = (store.Op != null && store.Op.Status is not ("planowana" or "zakończona")) || store.Alarms.Values.Any(s => s.AckT == 0) || radio.NiepotwierdzoneSos().Count > 0 });
 			}
 		}));
 		endpoints.MapGet("/state", (Func<HttpContext, int?, IResult>)((HttpContext c, int? since) =>
@@ -491,7 +494,7 @@ public class Program
 		}));
 		endpoints.MapTeren(store);
 		endpoints.MapRaport(store);
-		app.MapRozkazy(endpoints, store);
+		app.MapRozkazy(endpoints, store, radio);
 		endpoints.MapPost("/op/status", (Func<JsonElement, IResult>)((JsonElement b) =>
 		{
 			string text4 = b.Str("status", 20);

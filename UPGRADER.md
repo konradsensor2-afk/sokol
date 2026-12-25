@@ -11,10 +11,11 @@ Podstawa: `CCTVG_Upgrader_architektura.md` (24.12.2026). Tu jest tylko to, co do
 - Gdy nie ma `CCTVG_Upgrader.exe`, Sokół woła `%LOCALAPPDATA%\Programs\CCTVG Programy\CCTVG Programy.exe`: w tle z `--sprawdz`, z przycisku bez parametru.
 - **Sokół to osobny projekt dla firmy, nie towar w sklepie.** Nic o nim nie trafia do bazy, magazynu ani na stronę konradszewcctvg.org.
 - Programy zespołu są w `%LOCALAPPDATA%\CCTVG\Programy\zespol.json`, który wgrywa instalator Sokoła. Bez tego pliku updater ich nie pokazuje.
-- Pole `serwer` = `https://api.github.com/repos/WŁAŚCICIEL/REPO` (prywatne repozytorium). Updater czyta `wydania/wersje.json` i stamtąd pobiera instalator. Sprawdza rozmiar i SHA-256.
-- Klucz zespołu to token GitHuba: fine-grained, tylko to repozytorium, `Contents: Read-only`. Jeden dla wszystkich programów zespołu, na komputerze zaszyfrowany (DPAPI). Nigdy w kodzie, instalatorze ani na czacie. Kto go ma, może też czytać kod, więc dla szerszego zespołu trzeba osobnego repozytorium na same instalatory.
-- Nowa wersja: `python3 narzedzia/wydaj.py sokol-gforce 1.2.0 plik.exe`, commit, push do `main`. Tylko gdy Konrad da znak.
-- Kopia updatera z programami zespołu ma numer 1.1.0 i nie aktualizuje się ze sklepu, bo wersja ze sklepu nie zna programów zespołu. Nowszą przynoszą instalatory Sokoła. Docelowo tę obsługę trzeba przenieść do głównego kodu CCTVG Programy.
+- Bez kluczy do wpisywania. Pole `serwer` = `https://raw.githubusercontent.com/WŁAŚCICIEL/aktualizacje/main` (publiczne repozytorium), a pole `klucz` = 64 bajty (AES-256 i HMAC-SHA256).
+- W publicznym repozytorium są tylko zaszyfrowane pliki: `lista.bin` i instalatory o losowych nazwach. Klucz do nich jest w `zespol.json`, czyli w instalatorze Sokoła i w prywatnym repozytorium. To świadomy wyjątek od zasady „żadnych kluczy”, za zgodą Konrada. Kto ma instalator Sokoła, może pobierać aktualizacje.
+- Nowa wersja: `python3 narzedzia/wydaj.py ../aktualizacje sokol-gforce 1.3.0 plik.exe`, commit i push w `aktualizacje`. Tylko gdy Konrad da znak.
+- Zmiana klucza odcina wszystkie zainstalowane kopie: trzeba im ręcznie dać nowy instalator.
+- Kopia updatera z programami zespołu (1.2.0) nie aktualizuje się ze sklepu, bo wersja ze sklepu nie zna programów zespołu. Nowszą przynoszą instalatory Sokoła. Docelowo tę obsługę trzeba przenieść do głównego kodu CCTVG Programy.
 
 ## Sokół G-Force, Windows (od 1.1.0)
 - Kod `sokol-gforce`, wpis `sokol-gforce.json` robi i usuwa sam instalator (`SokolGForce.exe`, klasa `Upgrader`). `"instalacja": "komputer"`: potrzebny administrator.

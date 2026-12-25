@@ -46,6 +46,8 @@ public sealed class Serwer : IDisposable
 
 	private readonly Zrodla zro;
 
+	private readonly RadioSztabu radio;
+
 	private static bool Wolny(int port)
 	{
 		try
@@ -102,6 +104,9 @@ public sealed class Serwer : IDisposable
 		zapas = new Zapas(r, siec, zap, k, dane);
 		slu = new Sluzby(r, d1, siec, dane);
 		zro = new Zrodla(r, siec);
+		radio = new RadioSztabu(r, d1, Path.Combine(dane, "klucze", "radio.json"));
+		tel.Radio = (d1.Radio = radio);
+		radio.Start();
 		Zrodla.Sprzatnij();
 		if (siec.Certyfikat != null && !Wolny(siec.U.Port))
 		{
@@ -761,6 +766,10 @@ public sealed class Serwer : IDisposable
 						return slu.Decyzja(kto, text2, text3, e);
 					}
 					throw new Blad(404, "Nieznana czynność.");
+				case "GET radio":
+					return radio.Stan(kto);
+				case "POST radio":
+					return radio.Rob(kto, text2, e);
 				case "POST zrodla":
 					return text3 switch
 					{
@@ -860,7 +869,7 @@ public sealed class Serwer : IDisposable
 	/// <summary>Trwa operacja, idzie odliczanie albo jest niepotwierdzony alarm: wtedy nie wolno aktualizować. Tylko dla tego komputera.</summary>
 	private bool Trwa()
 	{
-		return b.Jeden("SELECT 1 x FROM operacje o WHERE o.stan='trwa' OR (o.stan<>'zakończona' AND (o.odliczanie IS NOT NULL OR EXISTS(SELECT 1 FROM alarmy a WHERE a.operacja=o.id AND a.potwierdzono IS NULL AND a.odwolano IS NULL)))") != null;
+		return b.Jeden("SELECT 1 x FROM operacje o WHERE o.stan='trwa' OR (o.stan<>'zakończona' AND (o.odliczanie IS NOT NULL OR EXISTS(SELECT 1 FROM alarmy a WHERE a.operacja=o.id AND a.potwierdzono IS NULL AND a.odwolano IS NULL)))") != null || radio.Czeka;
 	}
 
 	private static string Klucz()
@@ -917,6 +926,7 @@ public sealed class Serwer : IDisposable
 	{
 		zegar.Dispose();
 		zro.Dispose();
+		radio.Dispose();
 		siec.Zamknij();
 		try
 		{

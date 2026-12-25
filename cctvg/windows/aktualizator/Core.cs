@@ -17,7 +17,7 @@ namespace Cctvg
     {
         public string Slug, Name, Desc, Mark, Color, On, Demo;
         public string[] Words;
-        public string Api; // własne miejsce aktualizacji zespołu: https://api.github.com/repos/właściciel/repozytorium; puste = sklep
+        public string Api; public byte[] Klucz; // programy zespołu: folder z zaszyfrowanymi instalatorami i klucz do ich odczytania
         public bool Team; // program zespołu: nie ma go w sklepie, widać go tylko na komputerach z plikiem zespol.json
         public string Page { get { return Slug == "cctvg" ? Net.Site + "/igi.html" : Net.Site + "/program.html?p=" + Slug; } }
     }
@@ -50,8 +50,8 @@ namespace Cctvg
                     if (!Regex.IsMatch(d["slug"], "^[a-z0-9][a-z0-9-]{0,63}$") || !Regex.IsMatch(d["kolor"], "^#[0-9a-fA-F]{6}$") || d["szukaj"].Trim().Length < 4) continue;
                     bool known = false; foreach (Prog s in Shop) known |= s.Slug == d["slug"]; foreach (Prog s in r) known |= s.Slug == d["slug"];
                     if (known) continue;
-                    Prog p = P(d["slug"], d["nazwa"], d["opis"], d["znak"], d["kolor"], "#ffffff", "", d["szukaj"].Trim().ToLowerInvariant()); p.Team = true; p.Api = d["serwer"];
-                    if (!Logic.GoodTeamApi(p.Api)) continue; // klucz zespołu wysyłamy tylko do GitHuba, nigdy do sklepu ani bez szyfrowania
+                    Prog p = P(d["slug"], d["nazwa"], d["opis"], d["znak"], d["kolor"], "#ffffff", "", d["szukaj"].Trim().ToLowerInvariant()); p.Team = true; p.Api = d["serwer"]; p.Klucz = Convert.FromBase64String(d["klucz"]);
+                    if (!Logic.GoodTeamApi(p.Api) || p.Klucz.Length != 64) continue;
                     r.Add(p);
                 }
             }
@@ -62,7 +62,7 @@ namespace Cctvg
     }
 
     public class Local { public string Key, Name, Version, Exe; public DateTime? Date; }
-    public class Server { public bool Ready, NeedKey; public string Url, Sha; public long Bytes; public string Version, Error; public double SizeMb; public DateTime Uploaded; }
+    public class Server { public bool Ready; public string Url, Sha; public long Bytes; public string Version, Error; public double SizeMb; public DateTime Uploaded; }
     public class Entry { public string klucz, wgrano, wersja, rejestr; }
     public enum Stan { Brak, Aktualny, Aktualizacja, Nieznany }
 
@@ -130,11 +130,9 @@ namespace Cctvg
                  Regex.IsMatch(u.Host, @"^[a-z0-9-]+\.private\.blob\.vercel-storage\.com$", RegexOptions.IgnoreCase));
         }
 
-        // Programy zespołu: folder „wydania” w prywatnym repozytorium na GitHubie. Klucz zespołu = token GitHuba tylko do odczytu.
-        public static bool GoodTeamApi(string api) { return Regex.IsMatch(api ?? "", @"^https://api\.github\.com/repos/[A-Za-z0-9-]+/[A-Za-z0-9._-]+$"); }
-        public static bool GoodTeamFile(string f) { return Regex.IsMatch(f ?? "", @"^[A-Za-z0-9][A-Za-z0-9_-]*(\.[A-Za-z0-9_-]+)*\.exe$"); }
-        public static string CleanTeamKey(string s) { return Regex.Replace(s ?? "", @"\s", ""); }
-        public static bool GoodTeamKey(string s) { return Regex.IsMatch(s ?? "", "^(github_pat_|ghp_)[A-Za-z0-9_]{20,250}$"); }
+        // Programy zespołu: publiczne repozytorium z zaszyfrowanymi plikami. Klucz jest w zespol.json, czyli ma go tylko ten, kto dostał instalator Sokoła. Nigdzie go nie wysyłamy.
+        public static bool GoodTeamApi(string api) { return Regex.IsMatch(api ?? "", @"^https://raw\.githubusercontent\.com/[A-Za-z0-9-]+/[A-Za-z0-9_-][A-Za-z0-9._-]*/main$"); }
+        public static bool GoodTeamFile(string f) { return Regex.IsMatch(f ?? "", "^[0-9a-f]{16,64}\\.bin$"); }
 
         public static bool IsExe(string path)
         {
@@ -175,6 +173,34 @@ namespace Cctvg
         }
     }
 
+    // Plik zespołu: IV (16) + AES-256-CBC + HMAC-SHA256 (32) z całości. Klucz: 32 bajty szyfrowania i 32 podpisu. Pisze go narzedzia/wydaj.py.
+    public static class Szyfr
+    {
+        public static bool Otworz(Stream we, Stream wy, byte[] klucz)
+        {
+            long tresc = we.Length - 48; if (tresc < 16 || tresc % 16 != 0) return false;
+            byte[] ke = new byte[32], km = new byte[32], b = new byte[131072], iv = new byte[16]; Array.Copy(klucz, 0, ke, 0, 32); Array.Copy(klucz, 32, km, 0, 32); int n;
+            using (HMACSHA256 h = new HMACSHA256(km))
+            {
+                long zost = we.Length - 32; we.Position = 0;
+                while (zost > 0 && (n = we.Read(b, 0, (int)Math.Min(zost, b.Length))) > 0) { h.TransformBlock(b, 0, n, null, 0); zost -= n; }
+                h.TransformFinalBlock(b, 0, 0); byte[] ma = new byte[32]; int g = 0; while (g < 32 && (n = we.Read(ma, g, 32 - g)) > 0) g += n;
+                int rozne = g ^ 32; for (int i = 0; i < 32; i++) rozne |= ma[i] ^ h.Hash[i]; if (rozne != 0) return false; // najpierw podpis, potem odszyfrowanie
+            }
+            we.Position = 0; int m = 0; while (m < 16 && (n = we.Read(iv, m, 16 - m)) > 0) m += n;
+            using (AesCryptoServiceProvider a = new AesCryptoServiceProvider { KeySize = 256, Mode = CipherMode.CBC, Padding = PaddingMode.PKCS7 }) using (ICryptoTransform d = a.CreateDecryptor(ke, iv))
+            {
+                byte[] o = new byte[b.Length + 16]; long zost = tresc; m = 0;
+                while (zost > 0)
+                {
+                    int chce = (int)Math.Min(zost, b.Length); m = 0; while (m < chce && (n = we.Read(b, m, chce - m)) > 0) m += n; if (m < chce) return false; zost -= m;
+                    if (zost > 0) { n = d.TransformBlock(b, 0, m, o, 0); wy.Write(o, 0, n); } else { byte[] f = d.TransformFinalBlock(b, 0, m); wy.Write(f, 0, f.Length); }
+                }
+            }
+            return true;
+        }
+    }
+
     public static class Net
     {
 #if TEST
@@ -205,7 +231,7 @@ namespace Cctvg
             if (Str(d, "file") == "apk") s.Ready = false;
             return s;
         }
-        // wydania/wersje.json: [{program, wersja, plik, bajty, sha256, data}]. Bierzemy najnowszą wersję danego programu.
+        // Odszyfrowany lista.bin: [{program, wersja, plik, bajty, sha256, data}]. Bierzemy najnowszą wersję danego programu.
         public static Server ParseTeam(string api, string slug, string json)
         {
             Server best = new Server { Error = "Nie ma jeszcze wydanej wersji" };
@@ -214,28 +240,28 @@ namespace Cctvg
                 Dictionary<string, object> d = o as Dictionary<string, object>;
                 if (d == null || Str(d, "program") != slug || !Regex.IsMatch(Str(d, "wersja"), @"^\d+(\.\d+){1,3}$") || !Logic.GoodTeamFile(Str(d, "plik")) || !Regex.IsMatch(Str(d, "sha256"), "^[0-9a-f]{64}$")) continue;
                 if (best.Ready && Ver.Compare(best.Version, Str(d, "wersja")) != -1) continue;
-                best = new Server { Ready = true, Version = Str(d, "wersja"), Url = api + "/contents/wydania/" + Str(d, "plik"), Sha = Str(d, "sha256") };
+                best = new Server { Ready = true, Version = Str(d, "wersja"), Url = api + "/" + Str(d, "plik"), Sha = Str(d, "sha256") };
                 long.TryParse(Str(d, "bajty"), NumberStyles.Integer, CultureInfo.InvariantCulture, out best.Bytes); best.SizeMb = best.Bytes / 1048576.0;
                 DateTime.TryParse(Str(d, "data"), CultureInfo.InvariantCulture, DateTimeStyles.AdjustToUniversal | DateTimeStyles.AssumeUniversal, out best.Uploaded);
             }
             return best;
         }
-        static HttpWebRequest TeamReq(string url, string key) { HttpWebRequest r = Req(url, 60000); r.Accept = "application/vnd.github.raw+json"; r.AllowAutoRedirect = false; r.Headers["Authorization"] = "Bearer " + key; r.Headers["X-GitHub-Api-Version"] = "2022-11-28"; return r; }
-        static Server CheckTeam(Prog p, string key)
+        static Server CheckTeam(Prog p)
         {
-            if (!Logic.GoodTeamKey(key)) return new Server { NeedKey = true, Error = "Wpisz klucz zespołu" };
-            try { using (WebResponse r = TeamReq(p.Api + "/contents/wydania/wersje.json", key).GetResponse()) return ParseTeam(p.Api, p.Slug, Body(r)); }
-            catch (WebException e)
+            try
             {
-                HttpWebResponse x = e.Response as HttpWebResponse; if (x == null) return new Server { Error = "Brak połączenia" };
-                int c = (int)x.StatusCode; x.Close();
-                return c == 401 || c == 404 ? new Server { NeedKey = true, Error = "Klucz zespołu wygasł albo jest zły" } : new Server { Error = "GitHub chwilowo nie odpowiada (" + c + ")" };
+                HttpWebRequest q = Req(p.Api + "/lista.bin", 20000); q.AllowAutoRedirect = false; MemoryStream m = new MemoryStream();
+                using (WebResponse r = q.GetResponse()) using (Stream s = r.GetResponseStream()) { byte[] b = new byte[8192]; int n; while ((n = s.Read(b, 0, b.Length)) > 0) { m.Write(b, 0, n); if (m.Length > 1000000) throw new IOException(); } }
+                MemoryStream o = new MemoryStream(); m.Position = 0;
+                if (!Szyfr.Otworz(m, o, p.Klucz)) return new Server { Error = "Lista wersji jest nieczytelna. Zainstaluj Sokoła z nowego instalatora." };
+                return ParseTeam(p.Api, p.Slug, Encoding.UTF8.GetString(o.ToArray()));
             }
+            catch (WebException e) { HttpWebResponse x = e.Response as HttpWebResponse; if (x == null) return new Server { Error = "Brak połączenia" }; int c = (int)x.StatusCode; x.Close(); return new Server { Error = "Serwer aktualizacji nie odpowiada (" + c + ")" }; }
             catch (Exception) { return new Server { Error = "Brak połączenia" }; }
         }
         public static Server Check(string slug)
         {
-            Prog p = Catalog.Find(slug); if (p != null && p.Team) return CheckTeam(p, Store.TeamKey());
+            Prog p = Catalog.Find(slug); if (p != null && p.Team) return CheckTeam(p);
             try { using (WebResponse r = Req(Site + "/api/download" + "?product=" + slug, 20000).GetResponse()) return ParseServer(Body(r)); }
             catch (Exception) { return new Server { Ready = false, Error = "Brak połączenia" }; }
         }
@@ -270,11 +296,16 @@ namespace Cctvg
             throw new AppError(m.Length > 0 ? m : "Sklep chwilowo nie odpowiada (" + code + ").", code == 400 || code == 403);
         }
 
-        public static void DownloadTeam(Server s, string key, string path, Func<long, long, bool> progress)
+        public static void DownloadTeam(Prog p, Server s, string path, Func<long, long, bool> progress)
         {
-            if (!Logic.GoodTeamKey(key)) throw new AppError("Wpisz klucz zespołu.", true);
-            Fetch(TeamReq(s.Url, key), path, delegate(long g, long total) { return progress(g, s.Bytes); });
-            if (new FileInfo(path).Length != s.Bytes || Logic.Sha256(path) != s.Sha) { File.Delete(path); throw new AppError("Pobrany plik jest uszkodzony. Nic nie zainstalowano.", false); }
+            string enc = path + ".bin";
+            try
+            {
+                Fetch(Req(s.Url, 60000), enc, delegate(long g, long total) { return progress(Math.Min(g, s.Bytes), s.Bytes); }); bool ok;
+                using (FileStream i = File.OpenRead(enc)) using (FileStream o = File.Create(path)) ok = Szyfr.Otworz(i, o, p.Klucz);
+                if (!ok || new FileInfo(path).Length != s.Bytes || Logic.Sha256(path) != s.Sha) { File.Delete(path); throw new AppError("Pobrany plik jest uszkodzony. Nic nie zainstalowano.", false); }
+            }
+            finally { if (File.Exists(enc)) File.Delete(enc); }
         }
         public static void Download(string url, string path, Func<long, long, bool> progress) { Fetch(Req(url, 60000), path, progress); }
         static void Fetch(HttpWebRequest r, string path, Func<long, long, bool> progress)
@@ -302,7 +333,6 @@ namespace Cctvg
                 if (File.Exists(path)) File.Delete(path);
                 File.Move(part, path);
             }
-            catch (WebException e) when (e.Response is HttpWebResponse && (int)((HttpWebResponse)e.Response).StatusCode == 401) { throw new AppError("Klucz zespołu wygasł albo jest zły.", true); }
             catch (WebException) { throw new AppError("Pobieranie zostało przerwane. Sprawdź internet i spróbuj ponownie.", false); }
             catch (IOException e) { throw new AppError("Nie udało się zapisać pliku: " + e.Message, false); }
             finally { try { if (File.Exists(part)) File.Delete(part); } catch (IOException) { } }
@@ -401,8 +431,6 @@ namespace Cctvg
             try { return J.Deserialize<Dictionary<string, Entry>>(File.ReadAllText(FilePath, Encoding.UTF8)) ?? new Dictionary<string, Entry>(); }
             catch (Exception) { return new Dictionary<string, Entry>(); }
         }
-        public const string Team = "zespol"; // jeden klucz dla wszystkich programów zespołu
-        public static string TeamKey() { Entry e; return Load().TryGetValue(Team, out e) && e != null ? Unprotect(e.klucz) : ""; }
         public static void Save(Dictionary<string, Entry> d)
         {
             Directory.CreateDirectory(Dir);

@@ -1624,8 +1624,20 @@ public sealed class Telefony(Rdzen r, Dowodzenie d, Siec siec, string dane, Kont
 		return Ok(k);
 	}
 
+	public RadioSztabu Radio;
+
 	public object Alarm(Kto k, string id, string co, JsonElement e)
 	{
+		if (id != null)
+		{
+			// SOS z radia: odpowiedź dla nadawcy, a gdy nie ma operacji, alarmu nie ma też w bazie
+			Dow(k);
+			Wiersz al = b.Jeden("SELECT a.konto FROM alarmy a JOIN operacje o ON o.id=a.operacja WHERE a.id=? AND o.sztab=?", id, k.Sztab);
+			if (Radio.Potwierdz(k.Sztab, id, al?.S("konto"), k.Nazwa) && al == null)
+			{
+				return Ok(k);
+			}
+		}
 		return b.Tx(() =>
 		{
 			Dow(k);
@@ -1675,6 +1687,7 @@ public sealed class Telefony(Rdzen r, Dowodzenie d, Siec siec, string dane, Kont
 		{
 			return dictionary2;
 		}
+		dictionary2["alarmy"] = Radio.Alarmy(k.Sztab, (dictionary["alarmy"] as List<Wiersz>) ?? new List<Wiersz>());
 		dictionary2["telefony"] = Lista(k.Sztab);
 		dictionary2["zaproszenia"] = b.Q("SELECT id,nazwa,czas,wygasa,uzyto,max,autor,odwolane FROM zaproszenia WHERE sztab=? AND odwolane IS NULL AND wygasa>? ORDER BY czas DESC", k.Sztab, T);
 		dictionary2["przeczytali"] = ((text == null) ? new List<string>() : (from x in b.Q("SELECT DISTINCT t.konto FROM zdarzenia z JOIN telefony t ON 'D:'||t.id=z.autor WHERE z.operacja=? AND z.typ='scen.ok'", text)

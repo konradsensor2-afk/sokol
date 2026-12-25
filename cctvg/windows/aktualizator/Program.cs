@@ -19,14 +19,14 @@ using Cctvg;
 [assembly: AssemblyCompany("CCTVG Konrad Szewc")]
 [assembly: AssemblyDescription("Instalowanie i aktualizowanie programów CCTVG")]
 [assembly: AssemblyCopyright("© CCTVG Konrad Szewc")]
-[assembly: AssemblyVersion("1.1.0.0")]
-[assembly: AssemblyFileVersion("1.1.0.0")]
+[assembly: AssemblyVersion("1.2.0.0")]
+[assembly: AssemblyFileVersion("1.2.0.0")]
 
 namespace Cctvg
 {
     public static class App
     {
-        public const string Version = "1.1.0", Title = "CCTVG Programy", Phone = "731 263 588";
+        public const string Version = "1.2.0", Title = "CCTVG Programy", Phone = "731 263 588";
         [STAThread]
         static int Main(string[] args)
         {
@@ -122,7 +122,6 @@ namespace Cctvg
             {
                 More.Enabled = true; bool ready = Srv != null && Srv.Ready;
                 if (St == Stan.Aktualizacja) { Act.Text = "Aktualizuj"; Act.Main = true; Act.Enabled = true; }
-                else if (Srv != null && Srv.NeedKey) { Act.Text = "Wpisz klucz"; Act.Main = true; Act.Enabled = true; }
                 else if (L != null) { Act.Text = "Uruchom"; Act.Main = false; Act.Enabled = L.Exe != null; }
                 else { Act.Text = "Zainstaluj"; Act.Main = true; Act.Enabled = ready; }
             }
@@ -163,18 +162,18 @@ namespace Cctvg
 
     class KeyDialog : Form
     {
-        readonly TextBox box = new TextBox(); readonly Label err = new Label(); readonly bool team;
-        public string Key { get { return team ? Logic.CleanTeamKey(box.Text) : Logic.CleanKey(box.Text); } }
+        readonly TextBox box = new TextBox(); readonly Label err = new Label();
+        public string Key { get { return Logic.CleanKey(box.Text); } }
         public KeyDialog(Prog p, string old, string message)
         {
-            team = p.Team; Text = p.Name + (team ? " – klucz zespołu" : " – CD KEY"); Font = Ui.F(9.75f, false); BackColor = Color.White; ForeColor = Ui.Ink; FormBorderStyle = FormBorderStyle.FixedDialog; MaximizeBox = MinimizeBox = false; ShowInTaskbar = false; StartPosition = FormStartPosition.CenterParent; ClientSize = new Size(Ui.S(460), Ui.S(214));
-            Label l = new Label { Text = p.Team ? "Wpisz klucz zespołu" : "Wpisz CD KEY z e-maila po zakupie", Font = Ui.F(12f, true), Location = new Point(Ui.S(24), Ui.S(20)), AutoSize = true };
-            Label h = new Label { Text = (team ? "Wystarczy raz dla wszystkich programów Sokół." : "Wystarczy raz.") + " Klucz zostanie na tym komputerze, zaszyfrowany.", ForeColor = Ui.Muted, Location = new Point(Ui.S(24), Ui.S(48)), AutoSize = true };
-            box.Font = new Font("Consolas", 12f); box.Location = new Point(Ui.S(24), Ui.S(78)); box.Width = Ui.S(412); if (team) box.UseSystemPasswordChar = true; else box.CharacterCasing = CharacterCasing.Upper; box.MaxLength = 300; box.Text = old; box.AccessibleName = team ? "Klucz zespołu" : "CD KEY";
+            Text = p.Name + " – CD KEY"; Font = Ui.F(9.75f, false); BackColor = Color.White; ForeColor = Ui.Ink; FormBorderStyle = FormBorderStyle.FixedDialog; MaximizeBox = MinimizeBox = false; ShowInTaskbar = false; StartPosition = FormStartPosition.CenterParent; ClientSize = new Size(Ui.S(460), Ui.S(214));
+            Label l = new Label { Text = "Wpisz CD KEY z e-maila po zakupie", Font = Ui.F(12f, true), Location = new Point(Ui.S(24), Ui.S(20)), AutoSize = true };
+            Label h = new Label { Text = "Wystarczy raz. Klucz zostanie na tym komputerze, zaszyfrowany.", ForeColor = Ui.Muted, Location = new Point(Ui.S(24), Ui.S(48)), AutoSize = true };
+            box.Font = new Font("Consolas", 12f); box.Location = new Point(Ui.S(24), Ui.S(78)); box.Width = Ui.S(412); box.CharacterCasing = CharacterCasing.Upper; box.MaxLength = 300; box.Text = old; box.AccessibleName = "CD KEY";
             err.ForeColor = Ui.Bad; err.Location = new Point(Ui.S(24), Ui.S(112)); err.Size = new Size(Ui.S(412), Ui.S(36)); err.Text = message ?? "";
-            LinkLabel buy = new LinkLabel { Text = "Nie mam klucza, chcę kupić", LinkColor = Ui.Green, Location = new Point(Ui.S(24), Ui.S(169)), AutoSize = true }; buy.Visible = !p.Team; buy.LinkClicked += delegate { App.Open(p.Page); };
+            LinkLabel buy = new LinkLabel { Text = "Nie mam klucza, chcę kupić", LinkColor = Ui.Green, Location = new Point(Ui.S(24), Ui.S(169)), AutoSize = true }; buy.LinkClicked += delegate { App.Open(p.Page); };
             Btn ok = new Btn("Dalej", true) { Location = new Point(Ui.S(336), Ui.S(158)), Width = Ui.S(100) }, no = new Btn("Anuluj", false) { Location = new Point(Ui.S(228), Ui.S(158)), Width = Ui.S(100), DialogResult = DialogResult.Cancel };
-            ok.Click += delegate { if (team ? Logic.GoodTeamKey(Key) : Logic.GoodKey(Key)) DialogResult = DialogResult.OK; else { err.Text = team ? "To nie wygląda na klucz zespołu. Zaczyna się od github_pat_. Skopiuj go w całości." : "To nie wygląda na CD KEY. Skopiuj go w całości z e-maila."; box.Focus(); } };
+            ok.Click += delegate { if (Logic.GoodKey(Key)) DialogResult = DialogResult.OK; else { err.Text = "To nie wygląda na CD KEY. Skopiuj go w całości z e-maila."; box.Focus(); } };
             Controls.AddRange(new Control[] { l, h, box, err, buy, no, ok }); AcceptButton = ok; CancelButton = no;
         }
     }
@@ -281,7 +280,6 @@ namespace Cctvg
         {
             if (r.Busy) { r.Cancel = true; r.Msg = "Przerywam…"; r.Show_(); return; }
             if (r.St == Stan.Aktualizacja) Install(r, null);
-            else if (r.Srv != null && r.Srv.NeedKey) TeamKey(r);
             else if (r.L != null) Launch(r);
             else Install(r, null);
         }
@@ -295,22 +293,18 @@ namespace Cctvg
             menu.Items.Clear(); menu.Font = Ui.F(9.75f, false); bool ready = r.Srv != null && r.Srv.Ready;
             if (r.L != null && r.L.Exe != null && r.St == Stan.Aktualizacja) menu.Items.Add("Uruchom", null, delegate { Launch(r); });
             if (r.L != null) menu.Items.Add("Zainstaluj ponownie", null, delegate { Install(r, null); }).Enabled = ready;
-            if (r.L != null && r.L.Exe != null && r.Srv != null && r.Srv.NeedKey) menu.Items.Add("Uruchom", null, delegate { Launch(r); });
-            string kn = r.P.Team ? "klucz zespołu" : "CD KEY";
-            menu.Items.Add((Key(r) == "" ? "Wpisz " : "Zmień ") + kn, null, delegate { if (r.P.Team) TeamKey(r); else AskKey(r, null); });
+            if (!r.P.Team) menu.Items.Add(Key(r) == "" ? "Wpisz CD KEY" : "Zmień CD KEY", null, delegate { AskKey(r, null); });
             if (r.P.Demo != "") menu.Items.Add("Otwórz demo", null, delegate { App.Open(Net.Site + r.P.Demo); });
             if (!r.P.Team) menu.Items.Add("Opis i zakup licencji", null, delegate { App.Open(r.P.Page); });
             menu.Show(r.More, new Point(0, r.More.Height));
         }
-        void TeamKey(Row r) { if (AskKey(r, null) != null) CheckAll(); }
-        string Key(Row r) { Entry t; if (r.P.Team) return state.TryGetValue(Store.Team, out t) && t != null ? Store.Unprotect(t.klucz) : ""; return r.E == null ? "" : Store.Unprotect(r.E.klucz); }
+        string Key(Row r) { return r.E == null ? "" : Store.Unprotect(r.E.klucz); }
         string AskKey(Row r, string message)
         {
             using (KeyDialog d = new KeyDialog(r.P, Key(r), message))
             {
                 if (d.ShowDialog(this) != DialogResult.OK) return null;
-                if (r.P.Team) { state[Store.Team] = new Entry { klucz = Store.Protect(d.Key) }; try { Store.Save(state); } catch (Exception x) { r.Msg = "Nie zapisano klucza: " + x.Message; r.MsgBad = true; } }
-                else SaveEntry(r, delegate(Entry e) { e.klucz = Store.Protect(d.Key); });
+                SaveEntry(r, delegate(Entry e) { e.klucz = Store.Protect(d.Key); });
                 return d.Key;
             }
         }
@@ -329,10 +323,10 @@ namespace Cctvg
         void Install(Row r, MethodInvoker done)
         {
             if (working || checking || r.Srv == null || !r.Srv.Ready) return;
-            string key = Key(r); if (key == "") key = AskKey(r, null);
+            string key = Key(r); if (key == "" && !r.P.Team) key = AskKey(r, null);
             if (key == null) { if (done != null) done(); return; }
             bool update = r.L != null; Server srv = r.Srv;
-            working = true; r.Busy = true; r.Cancel = false; r.Percent = -1; r.MsgBad = false; r.Msg = "Sprawdzam klucz…"; Lock(); r.Show_();
+            working = true; r.Busy = true; r.Cancel = false; r.Percent = -1; r.MsgBad = false; r.Msg = r.P.Team ? "Zaczynam pobieranie…" : "Sprawdzam klucz…"; Lock(); r.Show_();
             List<Local> before = Reg.Installed();
             Thread t = new Thread(delegate()
             {
@@ -346,7 +340,7 @@ namespace Cctvg
                         if (pc != last) { last = pc; string s = "Pobieranie " + pc + "%  ·  " + (g / 1048576.0).ToString("0") + " z " + (total / 1048576.0).ToString("0") + " MB"; Ui_(delegate { if (!r.Cancel) { r.Percent = pc; r.Msg = s; r.Show_(); } }); }
                         return !r.Cancel;
                     };
-                    if (r.P.Team) Net.DownloadTeam(srv, key, file, step); else Net.Download(Net.Link(r.P.Slug, key), file, step);
+                    if (r.P.Team) Net.DownloadTeam(r.P, srv, file, step); else Net.Download(Net.Link(r.P.Slug, key), file, step);
                     if (!Logic.IsExe(file)) throw new AppError("Pobrany plik nie jest instalatorem Windows. Zadzwoń: " + App.Phone, false);
                     Ui_(delegate { r.Percent = -1; r.Msg = "Instaluję. Postępuj zgodnie z oknem instalatora."; r.Show_(); });
                     int code;

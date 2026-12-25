@@ -9,6 +9,8 @@ mkdir -p $P; find $P -type f -delete; find $P -mindepth 1 -type d -empty -delete
 dotnet build $W/serwer -c Release -p:UseAppHost=false -p:DebugType=none -o wynik/windows/serwer 2>&1 | grep -E ' error |rror\(s\)' | sort -u
 dotnet build $W/okno -c Release -o wynik/windows/okno 2>&1 | grep -E ' error |rror\(s\)' | sort -u
 mkdir -p $P/server; cp wynik/windows/serwer/Sokol.Server.{dll,deps.json,runtimeconfig.json} $P/server/; cp "$APK" $P/server/sokol.apk
+# port COM radia MeshCore: potrzebna jest odmiana dla Windows
+cp wynik/windows/serwer/System.IO.Ports.dll $P/server/; mkdir -p $P/server/runtimes/win/lib/net10.0; cp wynik/windows/serwer/runtimes/win/lib/net10.0/System.IO.Ports.dll $P/server/runtimes/win/lib/net10.0/
 SDK=${ANDROID_HOME:-/opt/android-sdk}; "$(ls -d $SDK/build-tools/* | tail -1)/aapt2" dump badging "$APK" | sed -n "s/.*versionName='\([^']*\)'.*/\1/p" | head -1 > $P/server/sokol-wersja.txt
 cp wynik/windows/okno/Sokol.exe wynik/windows/okno/Sokol.exe.config $W/lib/* $P/; mkdir -p $P/web; cp -r $W/web/. $P/web/
 dotnet build $W/aktualizator -c Release -o wynik/windows/aktualizator 2>&1 | grep -E ' error |rror\(s\)' | sort -u
