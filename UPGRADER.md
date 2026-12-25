@@ -9,8 +9,9 @@ Podstawa: `CCTVG_Upgrader_architektura.md` (24.12.2026). Tu jest tylko to, co do
 
 ## CCTVG Programy (działający aktualizator, 25.12.2026)
 - Gdy nie ma `CCTVG_Upgrader.exe`, Sokół woła `%LOCALAPPDATA%\Programs\CCTVG Programy\CCTVG Programy.exe`: w tle z `--sprawdz`, z przycisku bez parametru.
-- Instalator Sokoła wgrywa tam wersję 1.0.1, jeśli na komputerze jest starsza albo żadna. 1.0.1 to wersja 1.0.0 z Sokołem dopisanym do listy (jedna linia w `Core.cs`). **Tę linię trzeba przenieść do głównego kodu CCTVG Programy**, inaczej następna wersja zgubi Sokoła.
-- W sklepie potrzebny jest program `sokol-cctvg` z `installer_path = 'blob:sokol-cctvg'` i CD KEY. Instalatory wgrywa się w CCTVG Studio → Instalatory jako `sokol-cctvg`.
+- **Sokół to osobny projekt dla firmy, nie towar w sklepie.** Nic o nim nie trafia do bazy, magazynu ani na stronę konradszewcctvg.org.
+- Programy zespołu są w `%LOCALAPPDATA%\CCTVG\Programy\zespol.json`, który wgrywa instalator Sokoła. Bez tego pliku updater ich nie pokazuje. Pole `serwer` to własny adres aktualizacji (https). Dopóki go nie ma, Sokół jest w updaterze ukryty.
+- Obsługa `zespol.json` jest w kopii `cctvg/windows/aktualizator` (1.0.2). Trzeba ją przenieść do głównego kodu CCTVG Programy, inaczej następna wersja przestanie czytać ten plik.
 
 ## Co musi umieć Upgrader
 1. **Instalować Sokoła na koncie zalogowanego użytkownika, bez administratora.** Sokół siedzi w `%LOCALAPPDATA%\Programs\SokolCCTVG` (pole `"instalacja": "uzytkownik"`). Instalator uruchomiony jako inny administrator trafiłby na jego konto.

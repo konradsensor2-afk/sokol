@@ -17,6 +17,8 @@ namespace Cctvg
     {
         public string Slug, Name, Desc, Mark, Color, On, Demo;
         public string[] Words;
+        public string Api; // własny serwer aktualizacji zespołu; puste = sklep
+        public bool Team; // program zespołu: nie ma go w sklepie, widać go tylko na komputerach z plikiem zespol.json
         public string Page { get { return Slug == "cctvg" ? Net.Site + "/igi.html" : Net.Site + "/program.html?p=" + Slug; } }
     }
 
@@ -24,9 +26,8 @@ namespace Cctvg
     {
         static Prog P(string slug, string name, string desc, string mark, string color, string on, string demo, params string[] words)
         { return new Prog { Slug = slug, Name = name, Desc = desc, Mark = mark, Color = color, On = on, Demo = demo, Words = words }; }
-        public static readonly Prog[] All = {
+        static readonly Prog[] Shop = {
             P("cctvg-spawacz", "Spawacz CAD", "Bramy, balustrady, lista cięcia i wycena", "Sp", "#cf420d", "#ffffff", "/spawacz/demo.html", "spawacz"),
-            P("sokol-cctvg", "Sokół CCTVG", "Centrum dowodzenia akcją poszukiwawczą", "So", "#4b5d2f", "#ffffff", "", "sokół cctvg"),
             P("cctvg-stolarz", "Stolarz 3D CAD", "Meble na wymiar, formatki i rozkrój płyt", "St", "#e8b160", "#0f2a1e", "/stolarz/demo.html", "stolarz"),
             P("cctvg-elektryk", "Elektryk PRO", "Instalacje na rzucie, zlecenia i wyceny", "El", "#ffd52e", "#0f2a1e", "/demos/elektryk-demo.html", "elektryk"),
             P("cctvg-hydraulik-windows", "Hydraulik PRO", "Wyceny, materiały i dokumentacja zleceń", "Hy", "#1d69c6", "#ffffff", "", "hydraulik"),
@@ -35,6 +36,28 @@ namespace Cctvg
             P("cctvg1", "Moduł Rekrutacja", "Kandydaci, ogłoszenia i rozmowy", "Re", "#77399a", "#ffffff", "/rekrutacja/demo.html", "rekrutacja"),
             P("modul-dla-firmy", "Moduł dla Firmy", "Awizacje, przepustki i ruch na terenie firmy", "Fi", "#077374", "#ffffff", "/demos/Modul_dla_Firmy_DEMO.html", "moduł dla firmy", "modul dla firmy", "modul firmowy", "moduł firmowy")
         };
+        // Sklep + programy zespołu z %LOCALAPPDATA%\CCTVG\Programy\zespol.json (wgrywa go instalator danego programu).
+        public static readonly Prog[] All = Join(Team(System.IO.Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "CCTVG", "Programy", "zespol.json")));
+        static Prog[] Join(List<Prog> team) { team.AddRange(Shop); return team.ToArray(); }
+        public static List<Prog> Team(string file)
+        {
+            List<Prog> r = new List<Prog>();
+            try
+            {
+                if (!File.Exists(file)) return r;
+                foreach (Dictionary<string, string> d in new JavaScriptSerializer().Deserialize<List<Dictionary<string, string>>>(File.ReadAllText(file, Encoding.UTF8)))
+                {
+                    if (!Regex.IsMatch(d["slug"], "^[a-z0-9][a-z0-9-]{0,63}$") || !Regex.IsMatch(d["kolor"], "^#[0-9a-fA-F]{6}$") || d["szukaj"].Trim().Length < 4) continue;
+                    bool known = false; foreach (Prog s in Shop) known |= s.Slug == d["slug"]; foreach (Prog s in r) known |= s.Slug == d["slug"];
+                    if (known) continue;
+                    Prog p = P(d["slug"], d["nazwa"], d["opis"], d["znak"], d["kolor"], "#ffffff", "", d["szukaj"].Trim().ToLowerInvariant()); p.Team = true; p.Api = d["serwer"];
+                    Uri a; if (!Uri.TryCreate(p.Api, UriKind.Absolute, out a) || a.Scheme != "https" || !a.IsDefaultPort || a.UserInfo != "" || a.Query != "") continue; // nigdy nie wysyłamy klucza zespołu do sklepu ani bez szyfrowania
+                    r.Add(p);
+                }
+            }
+            catch (Exception) { r.Clear(); } // uszkodzony plik nie może zatrzymać programu
+            return r;
+        }
         public static Prog Find(string slug) { foreach (Prog p in All) if (p.Slug == slug) return p; return null; }
     }
 
@@ -107,6 +130,13 @@ namespace Cctvg
                  Regex.IsMatch(u.Host, @"^[a-z0-9-]+\.private\.blob\.vercel-storage\.com$", RegexOptions.IgnoreCase));
         }
 
+        // Program zespołu pobieramy tylko z jego własnego serwera.
+        public static bool GoodTeamUrl(string api, string url)
+        {
+            Uri u, a;
+            return Uri.TryCreate(url, UriKind.Absolute, out u) && Uri.TryCreate(api, UriKind.Absolute, out a) && u.Scheme == "https" && u.IsDefaultPort && u.UserInfo == "" && u.Host == a.Host;
+        }
+
         public static bool IsExe(string path)
         {
             using (FileStream f = File.OpenRead(path))
@@ -176,16 +206,17 @@ namespace Cctvg
             if (Str(d, "file") == "apk") s.Ready = false;
             return s;
         }
+        static string Api(string slug) { Prog p = Catalog.Find(slug); return p != null && p.Team ? p.Api : Site + "/api/download"; }
         public static Server Check(string slug)
         {
-            try { using (WebResponse r = Req(Site + "/api/download?product=" + slug, 20000).GetResponse()) return ParseServer(Body(r)); }
+            try { using (WebResponse r = Req(Api(slug) + "?product=" + slug, 20000).GetResponse()) return ParseServer(Body(r)); }
             catch (Exception) { return new Server { Ready = false, Error = "Brak połączenia" }; }
         }
 
         // Klucz -> podpisany link ważny 15 minut. Rzuca wyjątek z komunikatem dla użytkownika.
         public static string Link(string slug, string key)
         {
-            HttpWebRequest r = Req(Site + "/api/download", 30000);
+            HttpWebRequest r = Req(Api(slug), 30000);
             r.Method = "POST"; r.ContentType = "application/json";
             byte[] b = Encoding.UTF8.GetBytes(J.Serialize(new Dictionary<string, string> { { "product", slug }, { "key", key } }));
             string body; int code;
@@ -205,7 +236,8 @@ namespace Cctvg
             if (code == 200 && Str(d, "ok") == "True")
             {
                 string url = Str(d, "url");
-                if (!Logic.GoodDownloadUrl(url)) throw new AppError("Sklep podał nieznany adres pliku. Nic nie pobrano.", false);
+                Prog team = Catalog.Find(slug);
+                if (team != null && team.Team ? !Logic.GoodTeamUrl(team.Api, url) : !Logic.GoodDownloadUrl(url)) throw new AppError("Sklep podał nieznany adres pliku. Nic nie pobrano.", false);
                 return url;
             }
             string m = Str(d, "error");

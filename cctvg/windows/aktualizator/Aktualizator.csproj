@@ -1,5 +1,5 @@
 <Project Sdk="Microsoft.NET.Sdk">
-  <!-- Kopia CCTVG Programy (repozytorium KonradSzewCTVG, gałąź claude/cctvg-programy) z dopisanym Sokołem. Zmiany: jedna linia w Core.cs i numer wersji. -->
+  <!-- Kopia CCTVG Programy (repozytorium KonradSzewCTVG, gałąź claude/cctvg-programy) z obsługą programów zespołu. Dodane: programy zespołu z zespol.json (Prog.Team). -->
   <PropertyGroup>
     <AssemblyName>CCTVG Programy</AssemblyName>
     <TargetFramework>net472</TargetFramework>

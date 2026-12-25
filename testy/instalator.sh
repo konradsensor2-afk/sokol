@@ -9,7 +9,7 @@ L=$(ls -d "$HOME/.wine"/drive_c/users/*/AppData/Local | grep -v Public | head -1
 ver(){ wine reg query "$K" /v DisplayVersion 2>/dev/null | tr -d '\r' | awk '/DisplayVersion/{print $3}'; }
 timeout 60 $X wine "$1" /S; wineserver -w; spr '[ -f "$P/Sokol.exe" ]' "stara wersja zainstalowana: $(ver)"
 mkdir -p "$L/SokolCCTVG/dane"; echo akcja > "$L/SokolCCTVG/dane/dziennik.txt"
-timeout 60 $X wine "$2" /S; wineserver -w; spr '[ "$(ver)" = 1.6.0 ]' "aktualizacja w tym samym miejscu, wersja: $(ver)"
+timeout 60 $X wine "$2" /S; wineserver -w; spr '[ "$(ver)" = 1.6.1 ]' "aktualizacja w tym samym miejscu, wersja: $(ver)"
 spr '[ -f "$P/web/dodatki.js" ] && cmp -s "$P/server/Sokol.Server.dll" wynik/windows/pliki/server/Sokol.Server.dll && cmp -s "$P/Sokol.exe" wynik/windows/pliki/Sokol.exe' "nowe pliki na miejscu"
 spr '[ -z "$(diff <(cd "$P"; find . -type f | grep -v Odinstaluj | sort) <(cd wynik/windows/pliki; find . -type f | sort))" ]' "nie ma śmieci po starej wersji"
 spr '[ -f "$L/SokolCCTVG/dane/dziennik.txt" ]' "dane akcji przetrwały aktualizację"

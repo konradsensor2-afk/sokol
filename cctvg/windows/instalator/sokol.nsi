@@ -108,16 +108,24 @@ Section "Zdalne aktualizacje (CCTVG Programy)" S4
   ${If} ${FileExists} "${PROGRAMY}\CCTVG Programy.exe"
     ${GetFileVersion} "${PROGRAMY}\CCTVG Programy.exe" $1
   ${EndIf}
+  SetOutPath "$LOCALAPPDATA\CCTVG\Programy"
+  File "..\aktualizator\zespol.json" ; dzięki temu Sokoła widać w CCTVG Programy tylko u zespołu
   ${VersionCompare} "${WERSJA_PROGRAMOW}" "$1" $0
   ${If} $0 = 1
     SetOutPath "${PROGRAMY}"
     SetOverwrite try
+    wgraj:
     File "${AKTUALIZATOR}"
+    ${GetFileVersion} "${PROGRAMY}\CCTVG Programy.exe" $1
+    ${If} $1 != "${WERSJA_PROGRAMOW}"
+      MessageBox MB_RETRYCANCEL|MB_ICONEXCLAMATION "Zamknij program CCTVG Programy (także jego ikonę przy zegarze) i naciśnij Ponów próbę. Inaczej Sokół nie dostanie zdalnych aktualizacji." /SD IDCANCEL IDRETRY wgraj
+    ${EndIf}
     SetOverwrite on
     CreateDirectory "$SMPROGRAMS\CCTVG"
     CreateShortCut "$SMPROGRAMS\CCTVG\CCTVG Programy.lnk" "${PROGRAMY}\CCTVG Programy.exe"
     SetOutPath "$INSTDIR"
   ${EndIf}
+  SetOutPath "$INSTDIR"
 SectionEnd
 
 Section "Dostęp dla telefonów w zaporze" S2

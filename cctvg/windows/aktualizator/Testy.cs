@@ -11,6 +11,13 @@ static class Testy
     static int Main()
     {
         Is("wersja z kropka", Ver.Compare("1.0.", "1.0.0"), 0); Is("nowsza", Ver.Compare("1.0.0", "1.4.0"), -1); Is("1.10>1.9", Ver.Compare("1.10", "1.9"), 1); Is("pusta", Ver.Compare("", "1.0"), null);
+        string tz = System.IO.Path.GetTempFileName();
+        Is("zespol brak pliku", Catalog.Team(tz + ".nie").Count, 0);
+        System.IO.File.WriteAllText(tz, "[{zly"); Is("zespol uszkodzony plik", Catalog.Team(tz).Count, 0);
+        System.IO.File.WriteAllText(tz, "[{\"slug\":\"cctvg\",\"nazwa\":\"a\",\"opis\":\"b\",\"znak\":\"c\",\"kolor\":\"#112233\",\"szukaj\":\"abcd\",\"serwer\":\"https://a.pl/f\"},{\"slug\":\"test-zespol\",\"nazwa\":\"Żaba\",\"opis\":\"b\",\"znak\":\"c\",\"kolor\":\"#112233\",\"szukaj\":\"Żaba PRO\",\"serwer\":\"https://a.pl/f\"},{\"slug\":\"bez-szyfrowania\",\"nazwa\":\"x\",\"opis\":\"b\",\"znak\":\"c\",\"kolor\":\"#112233\",\"szukaj\":\"inny program\",\"serwer\":\"http://a.pl/f\"}]");
+        { System.Collections.Generic.List<Prog> t2 = Catalog.Team(tz); Is("zespol bez podmiany sklepu", t2.Count, 1); Is("zespol rozpoznanie", Logic.Matches(t2[0], "ŻABA PRO"), true); Is("zespol oznaczenie", t2[0].Team, true); }
+        Is("zespol pobieranie ze swojego serwera", Logic.GoodTeamUrl("https://a.pl/f", "https://a.pl/plik?t=1"), true); Is("zespol obcy serwer", Logic.GoodTeamUrl("https://a.pl/f", "https://zly.pl/plik"), false);
+        System.IO.File.Delete(tz);
         Server s = Net.ParseServer("{\"ready\":true,\"version\":\"1.0.\",\"size_mb\":2.15,\"uploaded_at\":\"2026-12-17T06:58:30.405Z\",\"file\":\"exe\"}");
         Is("json ready", s.Ready, true); Is("json wersja", s.Version, "1.0"); Is("json mb", s.SizeMb, 2.15); Is("json data", s.Uploaded, new DateTime(2026, 12, 17, 6, 58, 30, 405, DateTimeKind.Utc));
         Is("apk pomijany", Net.ParseServer("{\"ready\":true,\"file\":\"apk\"}").Ready, false); Is("brak", Net.ParseServer("{\"ready\":false}").Ready, false);

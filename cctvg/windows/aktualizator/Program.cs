@@ -19,14 +19,14 @@ using Cctvg;
 [assembly: AssemblyCompany("CCTVG Konrad Szewc")]
 [assembly: AssemblyDescription("Instalowanie i aktualizowanie programów CCTVG")]
 [assembly: AssemblyCopyright("© CCTVG Konrad Szewc")]
-[assembly: AssemblyVersion("1.0.1.0")]
-[assembly: AssemblyFileVersion("1.0.1.0")]
+[assembly: AssemblyVersion("1.0.2.0")]
+[assembly: AssemblyFileVersion("1.0.2.0")]
 
 namespace Cctvg
 {
     public static class App
     {
-        public const string Version = "1.0.1", Title = "CCTVG Programy", Phone = "731 263 588";
+        public const string Version = "1.0.2", Title = "CCTVG Programy", Phone = "731 263 588";
         [STAThread]
         static int Main(string[] args)
         {
@@ -167,11 +167,11 @@ namespace Cctvg
         public KeyDialog(Prog p, string old, string message)
         {
             Text = p.Name + " – CD KEY"; Font = Ui.F(9.75f, false); BackColor = Color.White; ForeColor = Ui.Ink; FormBorderStyle = FormBorderStyle.FixedDialog; MaximizeBox = MinimizeBox = false; ShowInTaskbar = false; StartPosition = FormStartPosition.CenterParent; ClientSize = new Size(Ui.S(460), Ui.S(214));
-            Label l = new Label { Text = "Wpisz CD KEY z e-maila po zakupie", Font = Ui.F(12f, true), Location = new Point(Ui.S(24), Ui.S(20)), AutoSize = true };
+            Label l = new Label { Text = p.Team ? "Wpisz klucz zespołu" : "Wpisz CD KEY z e-maila po zakupie", Font = Ui.F(12f, true), Location = new Point(Ui.S(24), Ui.S(20)), AutoSize = true };
             Label h = new Label { Text = "Wystarczy raz. Klucz zostanie na tym komputerze, zaszyfrowany.", ForeColor = Ui.Muted, Location = new Point(Ui.S(24), Ui.S(48)), AutoSize = true };
             box.Font = new Font("Consolas", 12f); box.Location = new Point(Ui.S(24), Ui.S(78)); box.Width = Ui.S(412); box.CharacterCasing = CharacterCasing.Upper; box.MaxLength = 200; box.Text = old; box.AccessibleName = "CD KEY";
             err.ForeColor = Ui.Bad; err.Location = new Point(Ui.S(24), Ui.S(112)); err.Size = new Size(Ui.S(412), Ui.S(36)); err.Text = message ?? "";
-            LinkLabel buy = new LinkLabel { Text = "Nie mam klucza, chcę kupić", LinkColor = Ui.Green, Location = new Point(Ui.S(24), Ui.S(169)), AutoSize = true }; buy.LinkClicked += delegate { App.Open(p.Page); };
+            LinkLabel buy = new LinkLabel { Text = "Nie mam klucza, chcę kupić", LinkColor = Ui.Green, Location = new Point(Ui.S(24), Ui.S(169)), AutoSize = true }; buy.Visible = !p.Team; buy.LinkClicked += delegate { App.Open(p.Page); };
             Btn ok = new Btn("Dalej", true) { Location = new Point(Ui.S(336), Ui.S(158)), Width = Ui.S(100) }, no = new Btn("Anuluj", false) { Location = new Point(Ui.S(228), Ui.S(158)), Width = Ui.S(100), DialogResult = DialogResult.Cancel };
             ok.Click += delegate { if (Logic.GoodKey(Key)) DialogResult = DialogResult.OK; else { err.Text = "To nie wygląda na CD KEY. Skopiuj go w całości z e-maila."; box.Focus(); } };
             Controls.AddRange(new Control[] { l, h, box, err, buy, no, ok }); AcceptButton = ok; CancelButton = no;
@@ -190,7 +190,7 @@ namespace Cctvg
             Rectangle wa = Screen.PrimaryScreen.WorkingArea; ClientSize = new Size(Math.Min(Ui.S(820), wa.Width - 40), Math.Min(Ui.S(812), wa.Height - 60)); MinimumSize = new Size(Ui.S(640), Ui.S(420));
             try { Icon = Icon.ExtractAssociatedIcon(Application.ExecutablePath); } catch (Exception) { }
             Panel head = new Panel { Dock = DockStyle.Top, Height = Ui.S(92), BackColor = Color.White }, bottom = new Panel { Dock = DockStyle.Bottom, Height = Ui.S(40), BackColor = Ui.Soft };
-            title.Text = "Twoje programy CCTVG"; title.Font = Ui.F(17f, true); title.AutoSize = true; title.Location = new Point(Ui.S(24), Ui.S(16));
+            title.Text = "Programy CCTVG"; title.Font = Ui.F(17f, true); title.AutoSize = true; title.Location = new Point(Ui.S(24), Ui.S(16));
             sub.Text = "Sprawdzam aktualizacje…"; sub.ForeColor = Ui.Muted; sub.AutoSize = true; sub.Location = new Point(Ui.S(27), Ui.S(52));
             refresh.Width = Ui.S(150); all.Width = Ui.S(170); all.Visible = false;
             head.Controls.AddRange(new Control[] { title, sub, refresh, all });
@@ -254,6 +254,9 @@ namespace Cctvg
                 Ui_(delegate
                 {
                     self = u; if (working) return;
+#if TEST
+                    if (Array.IndexOf(Environment.GetCommandLineArgs(), "--self") < 0)
+#endif
                     if (MessageBox.Show(this, "Jest nowa wersja CCTVG Programy (" + u[0] + "). Zaktualizować teraz?", App.Title, MessageBoxButtons.YesNo, MessageBoxIcon.Information) != DialogResult.Yes) return;
                     working = true; Lock(); sub.Text = "Pobieram nową wersję CCTVG Programy…";
                     ThreadPool.QueueUserWorkItem(delegate
@@ -292,7 +295,7 @@ namespace Cctvg
             if (r.L != null) menu.Items.Add("Zainstaluj ponownie", null, delegate { Install(r, null); }).Enabled = ready;
             menu.Items.Add(Key(r) == "" ? "Wpisz CD KEY" : "Zmień CD KEY", null, delegate { AskKey(r, null); });
             if (r.P.Demo != "") menu.Items.Add("Otwórz demo", null, delegate { App.Open(Net.Site + r.P.Demo); });
-            menu.Items.Add("Opis i zakup licencji", null, delegate { App.Open(r.P.Page); });
+            if (!r.P.Team) menu.Items.Add("Opis i zakup licencji", null, delegate { App.Open(r.P.Page); });
             menu.Show(r.More, new Point(0, r.More.Height));
         }
         string Key(Row r) { return r.E == null ? "" : Store.Unprotect(r.E.klucz); }
@@ -347,7 +350,7 @@ namespace Cctvg
                         List<Local> after = Reg.Installed();
                         got = Reg.For(r.P, r.E, after);
                         if (got == null) foreach (Local l in after) if (!before.Exists(delegate(Local b) { return b.Key == l.Key; }) && l.Name.ToLowerInvariant().IndexOf("demo") < 0) { got = l; break; }
-                        bad = false; msg = got != null ? null : "Instalator zakończył pracę. Program znajdziesz w menu Start.";
+                        bad = false; msg = got != null ? null : "Plik uruchomiony, ale Windows nie widzi zainstalowanego programu. Pomoc: " + App.Phone;
                     }
                 }
                 catch (OperationCanceledException) { msg = "Pobieranie przerwane."; bad = false; badKey = false; got = null; Ui_(delegate { Finish(r, "Pobieranie przerwane.", false, null, false, srv, done, false); }); return; }
@@ -381,7 +384,11 @@ namespace Cctvg
     {
         public static void Run()
         {
+#if TEST
+            Thread.Sleep(500);
+#else
             Thread.Sleep(20000);
+#endif
             Dictionary<string, Entry> st = Store.Load(); List<Local> inst = Reg.Installed(); List<string> up = new List<string>();
             foreach (Prog p in Catalog.All)
             {
