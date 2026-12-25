@@ -48,6 +48,18 @@ public static class Upgrader
 	/// <summary>Minutę po starcie i potem raz na dobę. Gdy trwa operacja albo nie wiadomo, pyta znowu za pół godziny.</summary>
 	public static void Pilnuj()
 	{
+		// od razu, żeby Sokół był widoczny w CCTVG Programy zaraz po pierwszym uruchomieniu
+		_ = Task.Run(() =>
+		{
+			try
+			{
+				Dolacz();
+			}
+			catch (Exception x)
+			{
+				App.Zapisz(x);
+			}
+		});
 		zegar = new Timer(async _ =>
 		{
 			bool zrobione = false;

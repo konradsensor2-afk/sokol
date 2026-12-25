@@ -17,7 +17,7 @@ namespace Cctvg
     {
         public string Slug, Name, Desc, Mark, Color, On, Demo;
         public string[] Words;
-        public string Api; // własny serwer aktualizacji zespołu; puste = sklep
+        public string Api; // własne miejsce aktualizacji zespołu: https://api.github.com/repos/właściciel/repozytorium; puste = sklep
         public bool Team; // program zespołu: nie ma go w sklepie, widać go tylko na komputerach z plikiem zespol.json
         public string Page { get { return Slug == "cctvg" ? Net.Site + "/igi.html" : Net.Site + "/program.html?p=" + Slug; } }
     }
@@ -51,7 +51,7 @@ namespace Cctvg
                     bool known = false; foreach (Prog s in Shop) known |= s.Slug == d["slug"]; foreach (Prog s in r) known |= s.Slug == d["slug"];
                     if (known) continue;
                     Prog p = P(d["slug"], d["nazwa"], d["opis"], d["znak"], d["kolor"], "#ffffff", "", d["szukaj"].Trim().ToLowerInvariant()); p.Team = true; p.Api = d["serwer"];
-                    Uri a; if (!Uri.TryCreate(p.Api, UriKind.Absolute, out a) || a.Scheme != "https" || !a.IsDefaultPort || a.UserInfo != "" || a.Query != "") continue; // nigdy nie wysyłamy klucza zespołu do sklepu ani bez szyfrowania
+                    if (!Logic.GoodTeamApi(p.Api)) continue; // klucz zespołu wysyłamy tylko do GitHuba, nigdy do sklepu ani bez szyfrowania
                     r.Add(p);
                 }
             }
@@ -62,7 +62,7 @@ namespace Cctvg
     }
 
     public class Local { public string Key, Name, Version, Exe; public DateTime? Date; }
-    public class Server { public bool Ready; public string Version, Error; public double SizeMb; public DateTime Uploaded; }
+    public class Server { public bool Ready, NeedKey; public string Url, Sha; public long Bytes; public string Version, Error; public double SizeMb; public DateTime Uploaded; }
     public class Entry { public string klucz, wgrano, wersja, rejestr; }
     public enum Stan { Brak, Aktualny, Aktualizacja, Nieznany }
 
@@ -130,12 +130,11 @@ namespace Cctvg
                  Regex.IsMatch(u.Host, @"^[a-z0-9-]+\.private\.blob\.vercel-storage\.com$", RegexOptions.IgnoreCase));
         }
 
-        // Program zespołu pobieramy tylko z jego własnego serwera.
-        public static bool GoodTeamUrl(string api, string url)
-        {
-            Uri u, a;
-            return Uri.TryCreate(url, UriKind.Absolute, out u) && Uri.TryCreate(api, UriKind.Absolute, out a) && u.Scheme == "https" && u.IsDefaultPort && u.UserInfo == "" && u.Host == a.Host;
-        }
+        // Programy zespołu: folder „wydania” w prywatnym repozytorium na GitHubie. Klucz zespołu = token GitHuba tylko do odczytu.
+        public static bool GoodTeamApi(string api) { return Regex.IsMatch(api ?? "", @"^https://api\.github\.com/repos/[A-Za-z0-9-]+/[A-Za-z0-9._-]+$"); }
+        public static bool GoodTeamFile(string f) { return Regex.IsMatch(f ?? "", @"^[A-Za-z0-9][A-Za-z0-9_-]*(\.[A-Za-z0-9_-]+)*\.exe$"); }
+        public static string CleanTeamKey(string s) { return Regex.Replace(s ?? "", @"\s", ""); }
+        public static bool GoodTeamKey(string s) { return Regex.IsMatch(s ?? "", "^(github_pat_|ghp_)[A-Za-z0-9_]{20,250}$"); }
 
         public static bool IsExe(string path)
         {
@@ -206,17 +205,45 @@ namespace Cctvg
             if (Str(d, "file") == "apk") s.Ready = false;
             return s;
         }
-        static string Api(string slug) { Prog p = Catalog.Find(slug); return p != null && p.Team ? p.Api : Site + "/api/download"; }
+        // wydania/wersje.json: [{program, wersja, plik, bajty, sha256, data}]. Bierzemy najnowszą wersję danego programu.
+        public static Server ParseTeam(string api, string slug, string json)
+        {
+            Server best = new Server { Error = "Nie ma jeszcze wydanej wersji" };
+            foreach (object o in J.DeserializeObject(json) as object[] ?? new object[0])
+            {
+                Dictionary<string, object> d = o as Dictionary<string, object>;
+                if (d == null || Str(d, "program") != slug || !Regex.IsMatch(Str(d, "wersja"), @"^\d+(\.\d+){1,3}$") || !Logic.GoodTeamFile(Str(d, "plik")) || !Regex.IsMatch(Str(d, "sha256"), "^[0-9a-f]{64}$")) continue;
+                if (best.Ready && Ver.Compare(best.Version, Str(d, "wersja")) != -1) continue;
+                best = new Server { Ready = true, Version = Str(d, "wersja"), Url = api + "/contents/wydania/" + Str(d, "plik"), Sha = Str(d, "sha256") };
+                long.TryParse(Str(d, "bajty"), NumberStyles.Integer, CultureInfo.InvariantCulture, out best.Bytes); best.SizeMb = best.Bytes / 1048576.0;
+                DateTime.TryParse(Str(d, "data"), CultureInfo.InvariantCulture, DateTimeStyles.AdjustToUniversal | DateTimeStyles.AssumeUniversal, out best.Uploaded);
+            }
+            return best;
+        }
+        static HttpWebRequest TeamReq(string url, string key) { HttpWebRequest r = Req(url, 60000); r.Accept = "application/vnd.github.raw+json"; r.AllowAutoRedirect = false; r.Headers["Authorization"] = "Bearer " + key; r.Headers["X-GitHub-Api-Version"] = "2022-11-28"; return r; }
+        static Server CheckTeam(Prog p, string key)
+        {
+            if (!Logic.GoodTeamKey(key)) return new Server { NeedKey = true, Error = "Wpisz klucz zespołu" };
+            try { using (WebResponse r = TeamReq(p.Api + "/contents/wydania/wersje.json", key).GetResponse()) return ParseTeam(p.Api, p.Slug, Body(r)); }
+            catch (WebException e)
+            {
+                HttpWebResponse x = e.Response as HttpWebResponse; if (x == null) return new Server { Error = "Brak połączenia" };
+                int c = (int)x.StatusCode; x.Close();
+                return c == 401 || c == 404 ? new Server { NeedKey = true, Error = "Klucz zespołu wygasł albo jest zły" } : new Server { Error = "GitHub chwilowo nie odpowiada (" + c + ")" };
+            }
+            catch (Exception) { return new Server { Error = "Brak połączenia" }; }
+        }
         public static Server Check(string slug)
         {
-            try { using (WebResponse r = Req(Api(slug) + "?product=" + slug, 20000).GetResponse()) return ParseServer(Body(r)); }
+            Prog p = Catalog.Find(slug); if (p != null && p.Team) return CheckTeam(p, Store.TeamKey());
+            try { using (WebResponse r = Req(Site + "/api/download" + "?product=" + slug, 20000).GetResponse()) return ParseServer(Body(r)); }
             catch (Exception) { return new Server { Ready = false, Error = "Brak połączenia" }; }
         }
 
         // Klucz -> podpisany link ważny 15 minut. Rzuca wyjątek z komunikatem dla użytkownika.
         public static string Link(string slug, string key)
         {
-            HttpWebRequest r = Req(Api(slug), 30000);
+            HttpWebRequest r = Req(Site + "/api/download", 30000);
             r.Method = "POST"; r.ContentType = "application/json";
             byte[] b = Encoding.UTF8.GetBytes(J.Serialize(new Dictionary<string, string> { { "product", slug }, { "key", key } }));
             string body; int code;
@@ -236,19 +263,25 @@ namespace Cctvg
             if (code == 200 && Str(d, "ok") == "True")
             {
                 string url = Str(d, "url");
-                Prog team = Catalog.Find(slug);
-                if (team != null && team.Team ? !Logic.GoodTeamUrl(team.Api, url) : !Logic.GoodDownloadUrl(url)) throw new AppError("Sklep podał nieznany adres pliku. Nic nie pobrano.", false);
+                if (!Logic.GoodDownloadUrl(url)) throw new AppError("Sklep podał nieznany adres pliku. Nic nie pobrano.", false);
                 return url;
             }
             string m = Str(d, "error");
             throw new AppError(m.Length > 0 ? m : "Sklep chwilowo nie odpowiada (" + code + ").", code == 400 || code == 403);
         }
 
-        public static void Download(string url, string path, Func<long, long, bool> progress)
+        public static void DownloadTeam(Server s, string key, string path, Func<long, long, bool> progress)
+        {
+            if (!Logic.GoodTeamKey(key)) throw new AppError("Wpisz klucz zespołu.", true);
+            Fetch(TeamReq(s.Url, key), path, delegate(long g, long total) { return progress(g, s.Bytes); });
+            if (new FileInfo(path).Length != s.Bytes || Logic.Sha256(path) != s.Sha) { File.Delete(path); throw new AppError("Pobrany plik jest uszkodzony. Nic nie zainstalowano.", false); }
+        }
+        public static void Download(string url, string path, Func<long, long, bool> progress) { Fetch(Req(url, 60000), path, progress); }
+        static void Fetch(HttpWebRequest r, string path, Func<long, long, bool> progress)
         {
             string part = path + ".part";
             Directory.CreateDirectory(Path.GetDirectoryName(path));
-            HttpWebRequest r = Req(url, 60000); r.AllowAutoRedirect = false;
+            r.AllowAutoRedirect = false;
             try
             {
                 using (HttpWebResponse x = (HttpWebResponse)r.GetResponse())
@@ -269,14 +302,17 @@ namespace Cctvg
                 if (File.Exists(path)) File.Delete(path);
                 File.Move(part, path);
             }
+            catch (WebException e) when (e.Response is HttpWebResponse && (int)((HttpWebResponse)e.Response).StatusCode == 401) { throw new AppError("Klucz zespołu wygasł albo jest zły.", true); }
             catch (WebException) { throw new AppError("Pobieranie zostało przerwane. Sprawdź internet i spróbuj ponownie.", false); }
             catch (IOException e) { throw new AppError("Nie udało się zapisać pliku: " + e.Message, false); }
             finally { try { if (File.Exists(part)) File.Delete(part); } catch (IOException) { } }
         }
 
         // Nowa wersja samego „CCTVG Programy”: /programy/wersja.json {wersja, plik, sha256}
+        // U zespołu nie: wersja ze sklepu nie zna programów zespołu i by je ukryła. Nowszą kopię przynoszą instalatory Sokoła.
         public static string[] SelfUpdate()
         {
+            foreach (Prog p in Catalog.All) if (p.Team) return null;
             try
             {
                 using (WebResponse r = Req(Site + "/programy/wersja.json", 15000).GetResponse())
@@ -365,6 +401,8 @@ namespace Cctvg
             try { return J.Deserialize<Dictionary<string, Entry>>(File.ReadAllText(FilePath, Encoding.UTF8)) ?? new Dictionary<string, Entry>(); }
             catch (Exception) { return new Dictionary<string, Entry>(); }
         }
+        public const string Team = "zespol"; // jeden klucz dla wszystkich programów zespołu
+        public static string TeamKey() { Entry e; return Load().TryGetValue(Team, out e) && e != null ? Unprotect(e.klucz) : ""; }
         public static void Save(Dictionary<string, Entry> d)
         {
             Directory.CreateDirectory(Dir);

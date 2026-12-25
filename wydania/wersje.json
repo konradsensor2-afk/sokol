@@ -1,0 +1,18 @@
+[
+ {
+  "program": "sokol-cctvg",
+  "wersja": "1.6.1",
+  "plik": "SOKOL-CCTVG-Instalator-1.6.1.exe",
+  "bajty": 1258980,
+  "sha256": "dda921b7e1f6d73f757cb7f51fb02ba0e623725742e971937ad3fe011851b0cd",
+  "data": "2026-12-25T14:11:44Z"
+ },
+ {
+  "program": "sokol-gforce",
+  "wersja": "1.1.1",
+  "plik": "SOKOL-GForce-Instalator-1.1.1.exe",
+  "bajty": 52635958,
+  "sha256": "c08b3117588babdb288985ec4feb346e16ea27981574c1856eeb35981deff8e6",
+  "data": "2026-12-25T14:11:44Z"
+ }
+]

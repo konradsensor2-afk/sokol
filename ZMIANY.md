@@ -1,5 +1,8 @@
 # Zmiany
 
+## G-Force 1.1.1 (sztab Windows)
+- Aktualizacje przez internet z prywatnego repozytorium. Raz wpisuje się klucz zespołu.
+
 ## G-Force 1.1.0 (sztab Windows)
 - Cały sztab jest 32-bitowy: program, serwer, baza, odbiór obrazu z kamer i instalator. Działa na Windows 10 i 11, 32- i 64-bitowym.
 - Instaluje się na wydaną wersję 1.0.0 (64 bity). Konta, operacje i folder zostają, przed zmianą powstaje kopia bazy, a gdy coś pójdzie źle, instalator wraca do starej wersji.

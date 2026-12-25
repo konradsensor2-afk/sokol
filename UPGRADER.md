@@ -10,8 +10,11 @@ Podstawa: `CCTVG_Upgrader_architektura.md` (24.12.2026). Tu jest tylko to, co do
 ## CCTVG Programy (działający aktualizator, 25.12.2026)
 - Gdy nie ma `CCTVG_Upgrader.exe`, Sokół woła `%LOCALAPPDATA%\Programs\CCTVG Programy\CCTVG Programy.exe`: w tle z `--sprawdz`, z przycisku bez parametru.
 - **Sokół to osobny projekt dla firmy, nie towar w sklepie.** Nic o nim nie trafia do bazy, magazynu ani na stronę konradszewcctvg.org.
-- Programy zespołu są w `%LOCALAPPDATA%\CCTVG\Programy\zespol.json`, który wgrywa instalator Sokoła. Bez tego pliku updater ich nie pokazuje. Pole `serwer` to własny adres aktualizacji (https). Dopóki go nie ma, Sokół jest w updaterze ukryty.
-- Obsługa `zespol.json` jest w kopii `cctvg/windows/aktualizator` (1.0.2). Trzeba ją przenieść do głównego kodu CCTVG Programy, inaczej następna wersja przestanie czytać ten plik.
+- Programy zespołu są w `%LOCALAPPDATA%\CCTVG\Programy\zespol.json`, który wgrywa instalator Sokoła. Bez tego pliku updater ich nie pokazuje.
+- Pole `serwer` = `https://api.github.com/repos/WŁAŚCICIEL/REPO` (prywatne repozytorium). Updater czyta `wydania/wersje.json` i stamtąd pobiera instalator. Sprawdza rozmiar i SHA-256.
+- Klucz zespołu to token GitHuba: fine-grained, tylko to repozytorium, `Contents: Read-only`. Jeden dla wszystkich programów zespołu, na komputerze zaszyfrowany (DPAPI). Nigdy w kodzie, instalatorze ani na czacie. Kto go ma, może też czytać kod, więc dla szerszego zespołu trzeba osobnego repozytorium na same instalatory.
+- Nowa wersja: `python3 narzedzia/wydaj.py sokol-gforce 1.2.0 plik.exe`, commit, push do `main`. Tylko gdy Konrad da znak.
+- Kopia updatera z programami zespołu ma numer 1.1.0 i nie aktualizuje się ze sklepu, bo wersja ze sklepu nie zna programów zespołu. Nowszą przynoszą instalatory Sokoła. Docelowo tę obsługę trzeba przenieść do głównego kodu CCTVG Programy.
 
 ## Sokół G-Force, Windows (od 1.1.0)
 - Kod `sokol-gforce`, wpis `sokol-gforce.json` robi i usuwa sam instalator (`SokolGForce.exe`, klasa `Upgrader`). `"instalacja": "komputer"`: potrzebny administrator.
