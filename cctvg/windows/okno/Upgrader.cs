@@ -41,7 +41,9 @@ internal static class Upgrader
 					return p;
 				}
 			}
-			return null;
+			// CCTVG Programy: instaluje je u siebie każdy użytkownik (także instalator Sokoła), bez praw administratora
+			string u = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Programs", "CCTVG Programy", "CCTVG Programy.exe");
+			return File.Exists(u) ? u : null;
 		}
 	}
 
@@ -53,7 +55,7 @@ internal static class Upgrader
 			bool zrobione = false;
 			try
 			{
-				zrobione = Program_ == null || (Trwa() == false && Uruchom(Program_));
+				zrobione = Program_ == null || (Trwa() == false && Uruchom(Program_, recznie: false));
 			}
 			catch (Exception)
 			{
@@ -74,7 +76,7 @@ internal static class Upgrader
 		string p = Program_;
 		if (p == null)
 		{
-			return "Masz SOKÓŁ CCTVG " + Wersja + ".\n\nNa tym komputerze nie ma programu CCTVG Upgrader, więc nowe wersje trzeba instalować ręcznie.";
+			return "Masz SOKÓŁ CCTVG " + Wersja + ".\n\nNa tym komputerze nie ma programu CCTVG Programy, więc nowe wersje trzeba instalować ręcznie.";
 		}
 		bool? trwa = Trwa();
 		if (trwa == true)
@@ -85,14 +87,16 @@ internal static class Upgrader
 		{
 			return "Nie mogę sprawdzić, czy trwa akcja, bo serwer nie odpowiada. Spróbuj za chwilę.";
 		}
-		return Uruchom(p) ? null : "Nie udało się uruchomić CCTVG Upgradera.";
+		return Uruchom(p, recznie: true) ? null : "Nie udało się uruchomić programu do aktualizacji.";
 	}
 
-	private static bool Uruchom(string p)
+	private static bool Uruchom(string p, bool recznie)
 	{
+		// CCTVG Programy: bez parametru otwiera okno, z „--sprawdz” pokazuje dymek tylko wtedy, gdy jest nowa wersja
+		string arg = Path.GetFileName(p) == "CCTVG_Upgrader.exe" ? "--program " + Kod : recznie ? "" : "--sprawdz";
 		try
 		{
-			using (Process.Start(new ProcessStartInfo(p, "--program " + Kod) { UseShellExecute = false }))
+			using (Process.Start(new ProcessStartInfo(p, arg) { UseShellExecute = false }))
 			{
 				return true;
 			}

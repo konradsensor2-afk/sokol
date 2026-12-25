@@ -15,15 +15,14 @@ internal static class NetRuntime
 
 	public static string TrustedHost = "builds.dotnet.microsoft.com";
 
-	public static string Arch = (Environment.Is64BitOperatingSystem ? "x64" : "x86");
+	public static string Arch = "x86" /* cały Sokół jest 32-bitowy, także na 64-bitowym Windows */;
 
 	public static string Find(string own)
 	{
-		string environmentVariable = Environment.GetEnvironmentVariable("ProgramW6432");
 		string[] array = new string[2]
 		{
 			own,
-			Path.Combine(string.IsNullOrEmpty(environmentVariable) ? Environment.GetFolderPath(Environment.SpecialFolder.ProgramFiles) : environmentVariable, "dotnet")
+			Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ProgramFiles), "dotnet")
 		};
 		foreach (string text in array)
 		{
@@ -37,11 +36,31 @@ internal static class NetRuntime
 
 	public static bool Complete(string root)
 	{
-		if (File.Exists(Path.Combine(root, "dotnet.exe")) && Has(root, "Microsoft.AspNetCore.App"))
+		if (File.Exists(Path.Combine(root, "dotnet.exe")) && !Is64(Path.Combine(root, "dotnet.exe")) && Has(root, "Microsoft.AspNetCore.App"))
 		{
 			return Has(root, "Microsoft.NETCore.App");
 		}
 		return false;
+	}
+
+	/// <summary>Program Windows na inny procesor niż 32-bitowy (np. składnik x64 pobrany przez 1.4.2).</summary>
+	private static bool Is64(string plik)
+	{
+		using (BinaryReader r = new BinaryReader(File.Open(plik, FileMode.Open, FileAccess.Read, FileShare.ReadWrite)))
+		{
+			if (r.BaseStream.Length < 64 || r.ReadUInt16() != 0x5A4D)
+			{
+				return false;
+			}
+			r.BaseStream.Position = 60;
+			int pe = r.ReadInt32();
+			if (pe < 0 || pe > r.BaseStream.Length - 6)
+			{
+				return false;
+			}
+			r.BaseStream.Position = pe + 4;
+			return r.ReadUInt16() != 0x14C;
+		}
 	}
 
 	private static bool Has(string root, string name)

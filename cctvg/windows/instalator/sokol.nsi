@@ -7,6 +7,9 @@ RequestExecutionLevel user
 !include LogicLib.nsh
 !include WinVer.nsh
 !include Sections.nsh
+!include FileFunc.nsh
+!include WordFunc.nsh
+!define PROGRAMY "$LOCALAPPDATA\Programs\CCTVG Programy"
 !define KLUCZ "Software\Microsoft\Windows\CurrentVersion\Uninstall\SokolCCTVG"
 Name "SOKÓŁ CCTVG ${WERSJA}"
 OutFile "${WYNIK}"
@@ -99,6 +102,24 @@ Section "SOKÓŁ CCTVG (wymagane)" S1
   WriteRegDWORD HKCU "${KLUCZ}" "EstimatedSize" $0
 SectionEnd
 
+; Wspólny program do aktualizacji. Nowszej kopii nie ruszamy; jego własny instalator trafia w to samo miejsce.
+Section "Zdalne aktualizacje (CCTVG Programy)" S4
+  StrCpy $1 "0.0.0.0"
+  ${If} ${FileExists} "${PROGRAMY}\CCTVG Programy.exe"
+    ${GetFileVersion} "${PROGRAMY}\CCTVG Programy.exe" $1
+  ${EndIf}
+  ${VersionCompare} "${WERSJA_PROGRAMOW}" "$1" $0
+  ${If} $0 = 1
+    SetOutPath "${PROGRAMY}"
+    SetOverwrite try
+    File "${AKTUALIZATOR}"
+    SetOverwrite on
+    CreateDirectory "$SMPROGRAMS\CCTVG"
+    CreateShortCut "$SMPROGRAMS\CCTVG\CCTVG Programy.lnk" "${PROGRAMY}\CCTVG Programy.exe"
+    SetOutPath "$INSTDIR"
+  ${EndIf}
+SectionEnd
+
 Section "Dostęp dla telefonów w zaporze" S2
 SectionEnd
 
@@ -128,6 +149,7 @@ SectionEnd
 !insertmacro MUI_FUNCTION_DESCRIPTION_BEGIN
   !insertmacro MUI_DESCRIPTION_TEXT ${S1} "Centrum dowodzenia, serwer dla telefonów i aplikacja Android."
   !insertmacro MUI_DESCRIPTION_TEXT ${S2} "Zalecane: telefony połączą się z tym komputerem. Windows zapyta o zgodę."
+  !insertmacro MUI_DESCRIPTION_TEXT ${S4} "Program, który sprawdza, pobiera i instaluje nowe wersje Sokoła."
   !insertmacro MUI_DESCRIPTION_TEXT ${S3} "Ikona na pulpicie."
 !insertmacro MUI_FUNCTION_DESCRIPTION_END
 
@@ -149,6 +171,7 @@ Section "Uninstall"
   Delete "$INSTDIR\Odinstaluj.exe"
   RMDir "$INSTDIR"
   Delete "$SMPROGRAMS\Sokół CCTVG.lnk"
+  ; CCTVG Programy zostaje, bo mogą z niego korzystać inne programy CCTVG
   Delete "$DESKTOP\SOKÓŁ CCTVG.lnk"
   DeleteRegKey HKCU "${KLUCZ}"
 SectionEnd

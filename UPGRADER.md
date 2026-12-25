@@ -7,6 +7,11 @@ Podstawa: `CCTVG_Upgrader_architektura.md` (24.12.2026). Tu jest tylko to, co do
 - Sokół woła `<Program Files (x86)>\CCTVG\Upgrader\CCTVG_Upgrader.exe --program sokol-cctvg` minutę po starcie i co 24 h oraz po kliknięciu „Aktualizacje”.
 - Nie woła, gdy trwa lub jest wstrzymana akcja, gdy jest niepotwierdzony SOS albo gdy nie wiadomo (serwer nie odpowiada).
 
+## CCTVG Programy (działający aktualizator, 25.12.2026)
+- Gdy nie ma `CCTVG_Upgrader.exe`, Sokół woła `%LOCALAPPDATA%\Programs\CCTVG Programy\CCTVG Programy.exe`: w tle z `--sprawdz`, z przycisku bez parametru.
+- Instalator Sokoła wgrywa tam wersję 1.0.1, jeśli na komputerze jest starsza albo żadna. 1.0.1 to wersja 1.0.0 z Sokołem dopisanym do listy (jedna linia w `Core.cs`). **Tę linię trzeba przenieść do głównego kodu CCTVG Programy**, inaczej następna wersja zgubi Sokoła.
+- W sklepie potrzebny jest program `sokol-cctvg` z `installer_path = 'blob:sokol-cctvg'` i CD KEY. Instalatory wgrywa się w CCTVG Studio → Instalatory jako `sokol-cctvg`.
+
 ## Co musi umieć Upgrader
 1. **Instalować Sokoła na koncie zalogowanego użytkownika, bez administratora.** Sokół siedzi w `%LOCALAPPDATA%\Programs\SokolCCTVG` (pole `"instalacja": "uzytkownik"`). Instalator uruchomiony jako inny administrator trafiłby na jego konto.
 2. Cicha instalacja: `/S`. Kod 2 = Sokół jest uruchomiony, nic nie zmieniono. Cicha instalacja nie rusza skrótów.

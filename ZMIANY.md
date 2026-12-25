@@ -15,6 +15,7 @@
 **Nowe**
 - Stały pasek SOS na ekranie telefonu: czeka / dotarł / sztab potwierdził. Dotknięcie wybiera 112. Czytelny też na małym ekranie (320 px) i w poziomie.
 - SOS sam włącza wysyłanie pozycji, jeśli jest zgoda na GPS.
+- Wszystko na Windows jest 32-bitowe, także pobierany składnik .NET. Instalator dołącza CCTVG Programy do zdalnych aktualizacji.
 - Aktualizacje przez CCTVG Upgrader (Windows): program woła go po starcie i raz na dobę, jest też przycisk „Aktualizacje”. Nigdy w trakcie akcji.
 - Telefon po akcji pokazuje „Jest nowa wersja”, gdy sztab ma nowszą aplikację, i otwiera stronę pobierania.
 - SOS jest na ekranie także w poziomie i na małych telefonach (wcześniej nie dało się do niego przewinąć).
