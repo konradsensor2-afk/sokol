@@ -1,0 +1,3022 @@
+Abramów|51.4565|22.3152|lubelskie|lubartowski
+Adamowizna|52.0762|20.6225|mazowieckie|grodziski
+Adamów|51.7433|22.2641|lubelskie|łukowski
+Adamówka|50.2586|22.6959|podkarpackie|przeworski
+Albigowa|50.0142|22.2241|podkarpackie|łańcucki
+Aleksandrowice|49.8112|19.0133|śląskie|Bielsko-Biała
+Aleksandrów|50.4663|22.8923|lubelskie|biłgorajski
+Aleksandrów|51.2713|19.9901|łódzkie|piotrkowski
+Aleksandrów Kujawski|52.8766|18.6934|kujawsko-pomorskie|aleksandrowski
+Aleksandrów Łódzki|51.8197|19.3038|łódzkie|zgierski
+Alwernia|50.0606|19.5395|małopolskie|chrzanowski
+Andrespol|51.7278|19.6417|łódzkie|łódzki wschodni
+Andrychów|49.8550|19.3383|małopolskie|wadowicki
+Aniołki|54.3593|18.6334|pomorskie|Gdańsk
+Annopol|50.8855|21.8568|lubelskie|kraśnicki
+Augustów|53.8432|22.9798|podlaskie|augustowski
+Augustówka|51.9860|21.4961|mazowieckie|otwocki
+Babiak|52.3453|18.6666|wielkopolskie|kolski
+Babica|49.9348|21.8703|podkarpackie|strzyżowski
+Babice|50.0556|19.1995|małopolskie|oświęcimski
+Babice|50.0688|19.4491|małopolskie|chrzanowski
+Babimost|52.1649|15.8277|lubuskie|zielonogórski
+Baborów|50.1576|17.9851|opolskie|głubczycki
+Baboszewo|52.6807|20.2553|mazowieckie|płoński
+Bachowice|49.9581|19.4937|małopolskie|wadowicki
+Balice|50.0880|19.7946|małopolskie|krakowski
+Baligród|49.3309|22.2857|podkarpackie|leski
+Balin|50.1680|19.3834|małopolskie|chrzanowski
+Banie|53.1003|14.6623|zachodniopomorskie|gryfiński
+Banie Mazurskie|54.2466|22.0362|warmińsko-mazurskie|gołdapski
+Banino|54.3922|18.4062|pomorskie|kartuski
+Baniocha|52.0165|21.1398|mazowieckie|piaseczyński
+Baranowo|52.4353|16.7863|wielkopolskie|poznański
+Baranowo|53.1755|21.2980|mazowieckie|ostrołęcki
+Baranów|51.2634|18.0047|wielkopolskie|kępiński
+Baranów|51.5579|22.1363|lubelskie|puławski
+Baranów Sandomierski|50.4991|21.5420|podkarpackie|tarnobrzeski
+Barciany|54.2199|21.3535|warmińsko-mazurskie|kętrzyński
+Barcin|52.8661|17.9462|kujawsko-pomorskie|żniński
+Barczewo|53.8306|20.6911|warmińsko-mazurskie|olsztyński
+Bardo|50.5059|16.7399|dolnośląskie|ząbkowicki
+Barlinek|52.9946|15.2186|zachodniopomorskie|myśliborski
+Bartniczka|53.2478|19.6043|kujawsko-pomorskie|brodnicki
+Bartoszyce|54.2535|20.8082|warmińsko-mazurskie|bartoszycki
+Baruchowo|52.4941|19.2650|kujawsko-pomorskie|włocławski
+Barwałd Górny|49.8621|19.6175|małopolskie|wadowicki
+Barwałd Średni|49.8663|19.5936|małopolskie|wadowicki
+Barwice|53.7449|16.3553|zachodniopomorskie|szczecinecki
+Batorz|50.8505|22.4931|lubelskie|janowski
+Baćkowice|50.7919|21.2321|świętokrzyskie|opatowski
+Bałtów|51.0185|21.5438|świętokrzyskie|ostrowiecki
+Bażanowice|49.7379|18.7035|śląskie|cieszyński
+Bedlno|52.2083|19.5759|łódzkie|kutnowski
+Bejsce|50.2390|20.5983|świętokrzyskie|kazimierski
+Belsk Duży|51.8256|20.8085|mazowieckie|grójecki
+Bemowo|52.2546|20.9084|mazowieckie|Warszawa
+Beskidzkie|49.8081|19.0231|śląskie|Bielsko-Biała
+Besko|49.5876|21.9529|podkarpackie|sanocki
+Bestwina|49.8971|19.0578|śląskie|Bielski
+Bestwinka|49.9327|19.0669|śląskie|Bielski
+Bełchatów|51.3688|19.3567|łódzkie|bełchatowski
+Bełk|50.1305|18.7167|śląskie|rybnicki
+Bełsznica|49.9781|18.3631|śląskie|wodzisławski
+Bełżec|50.3845|23.4384|lubelskie|tomaszowski
+Bełżyce|51.1741|22.2803|lubelskie|lubelski
+Biała|50.3859|17.6604|opolskie|prudnicki
+Biała|52.6052|19.6496|mazowieckie|płocki
+Biała Krakowska|49.8237|19.0512|śląskie|Bielsko-Biała
+Biała Piska|53.6119|22.0632|warmińsko-mazurskie|piski
+Biała Podlaska|52.0324|23.1165|lubelskie|
+Biała Północ|49.8410|19.0567|śląskie|Bielsko-Biała
+Biała Rawska|51.8078|20.4726|łódzkie|rawski
+Biała Róża|51.2616|19.5457|łódzkie|piotrkowski
+Biała Wschód|49.8336|19.0574|śląskie|Bielsko-Biała
+Biała Śródmieście|49.8221|19.0527|śląskie|Bielsko-Biała
+Białaczów|51.2981|20.2972|łódzkie|opoczyński
+Białe Błota|53.0952|17.9162|kujawsko-pomorskie|bydgoski
+Białka|49.6931|19.6703|małopolskie|suski
+Białka Tatrzańska|49.3897|20.1051|małopolskie|tatrzański
+Białobrzegi|50.1025|22.3191|podkarpackie|łańcucki
+Białobrzegi|51.6469|20.9504|mazowieckie|białobrzeski
+Białobrzegi|52.4420|21.0526|mazowieckie|legionowski
+Białogard|54.0070|15.9875|zachodniopomorskie|białogardzki
+Białowieża|52.7000|23.8667|podlaskie|hajnowski
+Białołeka|52.3213|20.9720|mazowieckie|Warszawa
+Białośliwie|53.1046|17.1253|wielkopolskie|pilski
+Biały Bór|53.8967|16.8354|zachodniopomorskie|szczecinecki
+Biały Dunajec|49.3738|20.0090|małopolskie|tatrzański
+Białystok|53.1333|23.1643|podlaskie|Białystok
+Biecz|49.7360|21.2630|małopolskie|gorlicki
+Bielany|52.2924|20.9353|mazowieckie|Warszawa
+Bielany|52.3417|22.2493|mazowieckie|sokołowski
+Bielany Wrocławskie|51.0361|16.9677|dolnośląskie|wrocławski
+Bielawa|50.6908|16.6230|dolnośląskie|dzierżoniowski
+Bielawy|52.0754|19.6556|łódzkie|
+Bielice|53.2002|14.7276|zachodniopomorskie|pyrzycki
+Bieliny|50.4424|22.3048|podkarpackie|niżański
+Bieliny|50.8495|20.9415|świętokrzyskie|kielecki
+Bielsk|52.6718|19.8050|mazowieckie|płocki
+Bielsk Podlaski|52.7651|23.1865|podlaskie|bielski
+Bielsko Południe|49.8064|19.0350|śląskie|Bielsko-Biała
+Bielsko-Biala|49.8225|19.0469|śląskie|Bielsko-Biała
+Bieniewice|52.1827|20.5631|mazowieckie|warszawski zachodni
+Bierawa|50.2811|18.2418|opolskie|kędzierzyńsko-kozielski
+Bierdzany|50.8185|18.1581|opolskie|opolski
+Bierutów|51.1244|17.5461|dolnośląskie|oleśnicki
+Bieruń|50.0900|19.0929|śląskie|bieruńsko-lędziński
+Bieruń Nowy|50.0730|19.1819|śląskie|bieruńsko-lędziński
+Bierzwnik|53.0357|15.6650|zachodniopomorskie|choszczeński
+Bieńczyce|50.0881|20.0279|małopolskie|Kraków
+Bieńkówka|49.7760|19.7718|małopolskie|suski
+Bieżuń|52.9611|19.8898|mazowieckie|żuromiński
+Binarowa|49.7562|21.2282|małopolskie|gorlicki
+Bircza|49.6917|22.4785|podkarpackie|przemyski
+Biskupice Radłowskie|50.1207|20.8594|małopolskie|tarnowski
+Biskupiec|53.5006|19.3506|warmińsko-mazurskie|nowomiejski
+Biskupiec|53.8647|20.9569|warmińsko-mazurskie|olsztyński
+Biskupin|51.1010|17.1044|dolnośląskie|Wrocław
+Biskupin-Sępolno-Dąbie-Bartoszowice|51.1083|17.0913|dolnośląskie|Wrocław
+Biszcza|50.4015|22.6506|lubelskie|biłgorajski
+Bisztynek|54.0863|20.9019|warmińsko-mazurskie|bartoszycki
+Biłgoraj|50.5411|22.7220|lubelskie|biłgorajski
+Blachownia|50.7801|18.9639|śląskie|częstochowski
+Bledzew|52.5171|15.4138|lubuskie|międzyrzecki
+Blizanów|51.9037|18.0100|wielkopolskie|kaliski
+Blizne|49.7533|21.9735|podkarpackie|brzozowski
+Bliżyn|51.1078|20.7594|świętokrzyskie|skarżyski
+Bobolice|53.9551|16.5889|zachodniopomorskie|koszaliński
+Bobowa|49.7087|20.9477|małopolskie|gorlicki
+Bobowo|53.8838|18.5568|pomorskie|starogardzki
+Bobrowice|51.9485|15.0906|lubuskie|krośnieński
+Bobrowniki|50.3798|18.9866|śląskie|będziński
+Bobrowniki|52.0644|20.0195|łódzkie|
+Bobrowniki|52.7809|18.9603|kujawsko-pomorskie|lipnowski
+Bobrowo|53.2855|19.2705|kujawsko-pomorskie|brodnicki
+Bochnia|49.9691|20.4303|małopolskie|bocheński
+Bodzanów|52.4999|20.0295|mazowieckie|płocki
+Bodzechów|50.9072|21.4371|świętokrzyskie|ostrowiecki
+Bodzentyn|50.9412|20.9572|świętokrzyskie|kielecki
+Bogatynia|50.9075|14.9563|dolnośląskie|zgorzelecki
+Bogdaniec|52.6890|15.0713|lubuskie|gorzowski
+Bogoria|50.6517|21.2600|świętokrzyskie|staszowski
+Boguchwała|49.9847|21.9453|podkarpackie|rzeszowski
+Boguszów-Gorce|50.7551|16.2049|dolnośląskie|wałbrzyski
+Boguty-Pianki|52.7168|22.4155|mazowieckie|ostrowski
+Bojadła|51.9532|15.8104|lubuskie|zielonogórski
+Bojano|54.4712|18.3841|pomorskie|wejherowski
+Bojanowo|51.7075|16.7483|wielkopolskie|rawicki
+Bojanowo Stare|51.9930|16.5837|wielkopolskie|kościański
+Bojanów|50.4253|21.9511|podkarpackie|stalowowolski
+Bojszowy|50.0578|19.1014|śląskie|bieruńsko-lędziński
+Bojszowy Nowe|50.0528|19.0501|śląskie|bieruńsko-lędziński
+Bolechowice|50.1483|19.7927|małopolskie|krakowski
+Boleszkowice|52.7249|14.5690|zachodniopomorskie|myśliborski
+Bolesław|50.2973|19.4807|małopolskie|olkuski
+Bolesławiec|51.1987|18.1915|łódzkie|wieruszowski
+Bolesławiec|51.2642|15.5697|dolnośląskie|bolesławiecki
+Bolimów|52.0767|20.1635|łódzkie|skierniewicki
+Bolków|50.9220|16.1011|dolnośląskie|jaworski
+Bolszewo|54.6180|18.1759|pomorskie|wejherowski
+Bolęcin|50.1175|19.4812|małopolskie|chrzanowski
+Boniewo|52.4653|18.8912|kujawsko-pomorskie|włocławski
+Borek|50.0178|20.5309|małopolskie|bocheński
+Borek|51.0843|17.0095|dolnośląskie|Wrocław
+Borek Wielkopolski|51.9167|17.2413|wielkopolskie|gostyński
+Borki|51.7216|22.5213|lubelskie|radzyński
+Borkowice|51.3203|20.6834|mazowieckie|przysuski
+Borne Sulinowo|53.5766|16.5340|zachodniopomorskie|szczecinecki
+Boronów|50.6746|18.9068|śląskie|lubliniecki
+Borowa|50.3855|21.3515|podkarpackie|mielecki
+Borowie|51.9491|21.7658|mazowieckie|garwoliński
+Borowno|50.9325|19.2738|śląskie|częstochowski
+Borucin|50.0076|18.1575|śląskie|raciborski
+Borzechów|51.0926|22.2841|lubelskie|lubelski
+Borzytuchom|54.2002|17.3680|pomorskie|bytowski
+Borzęcin|50.0654|20.7110|małopolskie|brzeski
+Borzęta|49.8623|19.9792|małopolskie|myślenicki
+Bozkow|50.5132|16.5753|dolnośląskie|kłodzki
+Boćki|52.6516|23.0449|podlaskie|bielski
+Bralin|51.2858|17.9032|wielkopolskie|kępiński
+Branice|50.0511|17.7940|opolskie|głubczycki
+Braniewo|54.3797|19.8196|warmińsko-mazurskie|braniewski
+Brańsk|52.7444|22.8377|podlaskie|bielski
+Brańszczyk|52.6293|21.5875|mazowieckie|wyszkowski
+Brdów|52.3539|18.7298|wielkopolskie|kolski
+Brenna|49.7258|18.9025|śląskie|cieszyński
+Brenno|51.9226|16.2149|wielkopolskie|leszczyński
+Brochów|52.3195|20.2626|mazowieckie|sochaczewski
+Brodnica|52.1412|16.8910|wielkopolskie|śremski
+Brodnica|53.2597|19.3965|kujawsko-pomorskie|brodnicki
+Brody|49.8674|19.6975|małopolskie|wadowicki
+Brody|51.0247|21.2215|świętokrzyskie|starachowicki
+Brody|51.7905|14.7734|lubuskie|żarski
+Brody-Parcele|52.4780|20.7497|mazowieckie|nowodworski
+Brodła|50.0433|19.5888|małopolskie|chrzanowski
+Brojce|53.9571|15.3598|zachodniopomorskie|gryficki
+Brok|52.6995|21.8570|mazowieckie|ostrowski
+Broniszewice|51.9670|17.8165|wielkopolskie|pleszewski
+Bronów|49.8778|18.9210|śląskie|Bielski
+Brudzew|52.0995|18.6043|wielkopolskie|turecki
+Brudzeń Duży|52.6688|19.5040|mazowieckie|płocki
+Brusy|53.8845|17.7179|pomorskie|chojnicki
+Brwinów|52.1427|20.7170|mazowieckie|pruszkowski
+Brzeg|50.8608|17.4674|opolskie|brzeski
+Brzeg Dolny|51.2730|16.7081|dolnośląskie|wołowski
+Brzesko|49.9691|20.6061|małopolskie|brzeski
+Brzeszcze|49.9820|19.1516|małopolskie|oświęcimski
+Brzezinka|50.0424|19.1902|małopolskie|oświęcimski
+Brzeziny|50.7727|20.5732|świętokrzyskie|kielecki
+Brzeziny|51.8002|19.7514|łódzkie|brzeziński
+Brzeziny Śląskie|50.3544|18.9813|śląskie|
+Brześć Kujawski|52.6053|18.9017|kujawsko-pomorskie|włocławski
+Brzeźnica|49.9576|20.4914|małopolskie|bocheński
+Brzeźnica|49.9650|19.6195|małopolskie|wadowicki
+Brzeźnica|50.1007|21.4803|podkarpackie|dębicki
+Brzeźnio|51.4940|18.6223|łódzkie|sieradzki
+Brzeźno Gdańskie|54.4036|18.6314|pomorskie|Gdańsk
+Brzostek|49.8795|21.4110|podkarpackie|dębicki
+Brzozie|53.3255|19.6048|kujawsko-pomorskie|brodnicki
+Brzozów|49.6950|22.0193|podkarpackie|brzozowski
+Brzuze|53.0546|19.2619|kujawsko-pomorskie|rypiński
+Brzyska|49.8223|21.3900|podkarpackie|jasielski
+Brzóza Królewska|50.2391|22.3256|podkarpackie|leżajski
+Brzóza Stadnicka|50.1996|22.2823|podkarpackie|łańcucki
+Brzączowice|49.8748|20.0371|małopolskie|myślenicki
+Brójce|51.6644|19.6480|łódzkie|łódzki wschodni
+Brójce|52.3175|15.6741|lubuskie|międzyrzecki
+Brąszewice|51.4990|18.4498|łódzkie|sieradzki
+Brętowo|54.3701|18.5710|pomorskie|Gdańsk
+Buczek|51.5023|19.1642|łódzkie|łaski
+Buczkowice|49.7286|19.0691|śląskie|Bielski
+Budziszewice|51.6674|19.9358|łódzkie|tomaszowski
+Budzyń|52.8895|16.9881|wielkopolskie|chodzieski
+Budzów|49.7762|19.6727|małopolskie|suski
+Budzów|50.5934|16.7104|dolnośląskie|ząbkowicki
+Bujaków|49.8518|19.1943|śląskie|Bielski
+Buk|52.3553|16.5196|wielkopolskie|poznański
+Bukowiec|53.4338|18.2405|kujawsko-pomorskie|świecki
+Bukowina Tatrzańska|49.3430|20.1081|małopolskie|tatrzański
+Bukowno|50.2647|19.4596|małopolskie|olkuski
+Bukowsko|49.4804|22.0633|podkarpackie|sanocki
+Bulkowo|52.5409|20.1189|mazowieckie|płocki
+Bulowice|49.8765|19.2887|małopolskie|oświęcimski
+Burzenin|51.4608|18.8323|łódzkie|sieradzki
+Busko-Zdrój|50.4708|20.7188|świętokrzyskie|buski
+Bychawa|51.0161|22.5330|lubelskie|lubelski
+Byczyna|51.1139|18.2141|opolskie|kluczborski
+Bydgoszcz|53.1235|18.0076|kujawsko-pomorskie|Bydgoszcz
+Bystra|49.6480|19.7799|małopolskie|suski
+Bystra|49.6624|21.0863|małopolskie|gorlicki
+Bystra|49.7604|19.0597|śląskie|Bielski
+Bystrzyca|50.9605|17.3970|dolnośląskie|oławski
+Bystrzyca Kłodzka|50.3018|16.6423|dolnośląskie|kłodzki
+Bytnica|52.1507|15.1695|lubuskie|krośnieński
+Bytom|50.3480|18.9328|śląskie|Bytom
+Bytom Odrzański|51.7306|15.8236|lubuskie|nowosolski
+Bytoń|52.5576|18.5952|kujawsko-pomorskie|radziejowski
+Bytów|54.1706|17.4919|pomorskie|bytowski
+Bąków|49.8934|18.7150|śląskie|cieszyński
+Bębło|50.1805|19.7874|małopolskie|krakowski
+Bęczarka|49.8779|19.8672|małopolskie|myślenicki
+Będków|51.5876|19.7496|łódzkie|tomaszowski
+Będzin|50.3261|19.1257|śląskie|będziński
+Błaszki|51.6516|18.4347|łódzkie|sieradzki
+Błażowa|49.8852|22.1004|podkarpackie|rzeszowski
+Błonie|52.1985|20.6171|mazowieckie|warszawski zachodni
+Błędów|51.7777|20.6980|mazowieckie|grójecki
+Cedry Wielkie|54.2471|18.8457|pomorskie|gdański
+Cedynia|52.8793|14.2025|zachodniopomorskie|gryfiński
+Cegłów|52.1478|21.7374|mazowieckie|miński
+Cekcyn|53.5729|18.0112|kujawsko-pomorskie|tucholski
+Celestynów|52.0609|21.3911|mazowieckie|otwocki
+Ceranów|52.6308|22.2283|mazowieckie|sokołowski
+Cerkwica|54.0078|15.1090|zachodniopomorskie|gryficki
+Cewice|54.4355|17.7349|pomorskie|lęborski
+Chałupki|49.9256|18.3173|śląskie|raciborski
+Chełm|51.1431|23.4716|lubelskie|Chełm
+Chełm|54.3405|18.6193|pomorskie|Gdańsk
+Chełm Śląski|50.1082|19.1955|śląskie|bieruńsko-lędziński
+Chełmek|50.1016|19.2480|małopolskie|oświęcimski
+Chełmiec|49.6305|20.6642|małopolskie|nowosądecki
+Chełmno|53.3486|18.4251|kujawsko-pomorskie|chełmiński
+Chełmża|53.1846|18.6047|kujawsko-pomorskie|Toruński
+Chlewiska|51.2438|20.7687|mazowieckie|szydłowiecki
+Chmielnik|49.9739|22.1454|podkarpackie|rzeszowski
+Chmielnik|50.6144|20.7521|świętokrzyskie|kielecki
+Chmielno|54.3254|18.0986|pomorskie|kartuski
+Chmielowice|50.6496|17.8667|opolskie|opolski
+Choceń|52.4862|19.0134|kujawsko-pomorskie|włocławski
+Chocianów|51.4187|15.9017|dolnośląskie|polkowicki
+Chociwel|53.4670|15.3334|zachodniopomorskie|stargardzki
+Chocz|51.9764|17.8699|wielkopolskie|pleszewski
+Choczewo|54.7399|17.8917|pomorskie|wejherowski
+Chocznia|49.8742|19.4544|małopolskie|wadowicki
+Chodecz|52.4051|19.0276|kujawsko-pomorskie|włocławski
+Chodel|51.1118|22.1327|lubelskie|opolski
+Chodzież|52.9950|16.9198|wielkopolskie|chodzieski
+Chodów|52.2496|19.0122|wielkopolskie|kolski
+Chojna|52.9639|14.4280|zachodniopomorskie|gryfiński
+Chojnice|53.6955|17.5570|pomorskie|chojnicki
+Chojnów|51.2737|15.9366|dolnośląskie|legnicki
+Chorkówka|49.6467|21.6716|podkarpackie|krośnieński
+Choroszcz|53.1433|22.9889|podlaskie|białostocki
+Choroń|50.6818|19.2606|śląskie|myszkowski
+Chorzele|53.2608|20.8973|mazowieckie|przasnyski
+Chorzów|50.3058|18.9742|śląskie|Chorzów
+Choszczno|53.1690|15.4205|zachodniopomorskie|choszczeński
+Chotcza|51.2404|21.7766|mazowieckie|lipski
+Chrostkowo|52.9438|19.2533|kujawsko-pomorskie|lipnowski
+Chrościna|50.6658|17.8176|opolskie|opolski
+Chruszczobród|50.4147|19.3272|śląskie|zawierciański
+Chrzanów|50.1355|19.4020|małopolskie|chrzanowski
+Chrzanów|50.7726|22.6035|lubelskie|janowski
+Chrzypsko Wielkie|52.6282|16.2285|wielkopolskie|międzychodzki
+Chrząstowice|50.6662|18.0729|opolskie|opolski
+Chróścice|50.7808|17.8123|opolskie|opolski
+Chróścina|50.6231|17.3686|opolskie|nyski
+Chwaszczyno|54.4438|18.4187|pomorskie|kartuski
+Chwałowice|50.7666|21.8868|podkarpackie|stalowowolski
+Chybie|49.9025|18.8276|śląskie|cieszyński
+Chynów|51.9042|21.0821|mazowieckie|grójecki
+Chyżne|49.4267|19.6696|małopolskie|nowotarski
+Chąśno|52.1953|19.9426|łódzkie|
+Chęciny|50.8002|20.4623|świętokrzyskie|kielecki
+Chłapowo|54.8036|18.3735|pomorskie|pucki
+Ciasna|50.7543|18.6084|śląskie|lubliniecki
+Ciechanowiec|52.6783|22.4981|podlaskie|wysokomazowiecki
+Ciechanów|52.8814|20.6200|mazowieckie|ciechanowski
+Ciechocin|53.0558|18.9263|kujawsko-pomorskie|golubsko-dobrzyński
+Ciechocinek|52.8791|18.7950|kujawsko-pomorskie|aleksandrowski
+Ciechów|51.1322|16.5677|dolnośląskie|średzki
+Ciecierzyn|51.3201|22.6070|lubelskie|lubelski
+Cielmice|50.0883|19.0190|śląskie|Tychy
+Cielądz|51.7158|20.3443|łódzkie|rawski
+Ciepielów|51.2484|21.5748|mazowieckie|lipski
+Cieplice Śląskie Zdrój|50.8655|15.6837|dolnośląskie|
+Ciepłowody|50.6748|16.9087|dolnośląskie|ząbkowicki
+Cieszanów|50.2456|23.1316|podkarpackie|lubaczowski
+Cieszków|51.6310|17.3573|dolnośląskie|milicki
+Cieszyn|49.7513|18.6321|śląskie|cieszyński
+Cisek|50.2823|18.1999|opolskie|kędzierzyńsko-kozielski
+Cisiec|49.5921|19.1054|śląskie|żywiecki
+Cisna|49.2133|22.3280|podkarpackie|leski
+Cisownica|49.7228|18.7621|śląskie|cieszyński
+Cięcina|49.6022|19.1410|śląskie|żywiecki
+Ciężkowice|49.7858|20.9732|małopolskie|tarnowski
+Cmolas|50.2953|21.7442|podkarpackie|kolbuszowski
+Cybinka|52.1945|14.7957|lubuskie|słubicki
+Cyców|51.2993|23.1412|lubelskie|łęczyński
+Cynków|50.5620|19.1196|śląskie|myszkowski
+Czajków|51.4920|18.3273|wielkopolskie|ostrzeszowski
+Czaniec|49.8507|19.2535|śląskie|Bielski
+Czaplinek|53.5577|16.2333|zachodniopomorskie|drawski
+Czapury|52.3172|16.9127|wielkopolskie|poznański
+Czarków|50.0183|18.9068|śląskie|pszczyński
+Czarna|49.3312|22.6590|podkarpackie|bieszczadzki
+Czarna|50.0672|21.2561|podkarpackie|dębicki
+Czarna|50.1098|22.1817|podkarpackie|łańcucki
+Czarna Białostocka|53.3051|23.2815|podlaskie|białostocki
+Czarna Dąbrówka|54.3563|17.5646|pomorskie|bytowski
+Czarna Góra|49.3766|20.1305|małopolskie|tatrzański
+Czarna Woda|53.8446|18.1001|pomorskie|starogardzki
+Czarne|53.6842|16.9383|pomorskie|człuchowski
+Czarnia|53.3561|21.1952|mazowieckie|ostrołęcki
+Czarnków|52.9021|16.5641|wielkopolskie|czarnkowsko-trzcianecki
+Czarnochowice|50.0047|20.0679|małopolskie|wielicki
+Czarnocin|50.3408|20.5162|świętokrzyskie|kazimierski
+Czarnocin|51.5914|19.6816|łódzkie|piotrkowski
+Czarnowąsy|50.7286|17.8982|opolskie|opolski
+Czarnożyły|51.2853|18.5611|łódzkie|wieluński
+Czarny Bór|50.7708|16.1305|dolnośląskie|wałbrzyski
+Czarny Dunajec|49.4366|19.8516|małopolskie|nowotarski
+Czastary|51.2587|18.3195|łódzkie|wieruszowski
+Czaszyn|49.4485|22.2165|podkarpackie|sanocki
+Czchów|49.8373|20.6806|małopolskie|brzeski
+Czechowice-Dziedzice|49.9134|19.0048|śląskie|Bielski
+Czeladź|50.3154|19.0782|śląskie|będziński
+Czemierniki|51.6730|22.6389|lubelskie|radzyński
+Czempiń|52.1440|16.7641|wielkopolskie|kościański
+Czeremcha|52.5167|23.3500|podlaskie|hajnowski
+Czermin|50.3391|21.3336|podkarpackie|mielecki
+Czermin|51.9501|17.7496|wielkopolskie|pleszewski
+Czernica|50.0839|18.4007|śląskie|rybnicki
+Czernica|51.0461|17.2451|dolnośląskie|wrocławski
+Czernice Borowe|53.0320|20.7194|mazowieckie|przasnyski
+Czernichów|49.7544|19.2095|śląskie|żywiecki
+Czernichów|49.9892|19.6811|małopolskie|krakowski
+Czerniejewo|52.4264|17.4892|wielkopolskie|gnieźnieński
+Czerniewice|51.6542|20.1555|łódzkie|tomaszowski
+Czerniewice|52.5116|19.0869|kujawsko-pomorskie|włocławski
+Czernikowo|52.9469|18.9380|kujawsko-pomorskie|Toruński
+Czersk|53.7959|17.9765|pomorskie|chojnicki
+Czerwieńsk|52.0129|15.4232|lubuskie|zielonogórski
+Czerwin|52.9490|21.7584|mazowieckie|ostrołęcki
+Czerwionka-Leszczyny|50.1501|18.6776|śląskie|rybnicki
+Czerwińsk Nad Wisłą|52.3983|20.3096|mazowieckie|płoński
+Czerwonak|52.4646|16.9817|wielkopolskie|poznański
+Czerwonka|52.8925|21.2149|mazowieckie|makowski
+Czerwonka|53.9163|20.8969|warmińsko-mazurskie|olsztyński
+Czudec|49.9449|21.8413|podkarpackie|strzyżowski
+Czułów|50.0596|19.7011|małopolskie|krakowski
+Czyżew|52.7977|22.3124|podlaskie|wysokomazowiecki
+Czyżowice|49.9849|18.4043|śląskie|wodzisławski
+Częstochowa|50.7965|19.1241|śląskie|Częstochowa
+Człopa|53.0886|16.1210|zachodniopomorskie|wałecki
+Człuchów|53.6672|17.3588|pomorskie|człuchowski
+Dalachów|51.0773|18.5784|opolskie|oleski
+Daleszyce|50.8023|20.8079|świętokrzyskie|kielecki
+Dalików|51.8848|19.1190|łódzkie|poddębicki
+Damasławek|52.8398|17.5006|wielkopolskie|wągrowiecki
+Damnica|54.5003|17.2715|pomorskie|słupski
+Darłowo|54.4209|16.4107|zachodniopomorskie|sławieński
+Darłówko|54.4352|16.3773|zachodniopomorskie|sławieński
+Daszewice|52.3000|16.9572|wielkopolskie|poznański
+Daszyna|52.1550|19.1815|łódzkie|łęczycki
+Debrzno|53.5382|17.2364|pomorskie|człuchowski
+Deszczno|52.6699|15.3198|lubuskie|gorzowski
+Dmosin|51.9244|19.7593|łódzkie|brzeziński
+Dobczyce|49.8811|20.0894|małopolskie|myślenicki
+Dobiegniew|52.9695|15.7536|lubuskie|strzelecko-drezdenecki
+Dobieszowice|50.3970|19.0130|śląskie|będziński
+Dobra|49.7179|20.2535|małopolskie|limanowski
+Dobra|51.9166|18.6156|wielkopolskie|turecki
+Dobra|53.4883|14.3862|zachodniopomorskie|policki
+Dobra|53.5862|15.3098|zachodniopomorskie|łobeski
+Dobre|52.3210|21.6788|mazowieckie|miński
+Dobre|52.6840|18.5776|kujawsko-pomorskie|radziejowski
+Dobre Miasto|53.9867|20.3975|warmińsko-mazurskie|olsztyński
+Dobrodzień|50.7287|18.4450|opolskie|oleski
+Dobroszyce|51.2678|17.3421|dolnośląskie|oleśnicki
+Dobroń|51.6388|19.2454|łódzkie|pabianicki
+Dobrzany|53.3591|15.4289|zachodniopomorskie|stargardzki
+Dobrzeń Wielki|50.7684|17.8465|opolskie|opolski
+Dobrzyca|51.8666|17.6034|wielkopolskie|pleszewski
+Dobrzyniewo Duże|53.2002|23.0113|podlaskie|białostocki
+Dobrzyń nad Wisłą|52.6381|19.3188|kujawsko-pomorskie|lipnowski
+Dolice|53.1908|15.2027|zachodniopomorskie|stargardzki
+Dolne Przedmieście|49.8326|19.0412|śląskie|Bielsko-Biała
+Dolsk|51.9818|17.0627|wielkopolskie|śremski
+Domanice|52.0374|22.1764|mazowieckie|siedlecki
+Domaniewice|52.0062|19.8029|łódzkie|
+Domaradz|49.7867|21.9457|podkarpackie|brzozowski
+Domaszowice|50.8749|20.6829|świętokrzyskie|kielecki
+Domaszowice|51.0429|17.8888|opolskie|namysłowski
+Domecko|50.6174|17.8622|opolskie|opolski
+Dominowo|52.2916|17.3575|wielkopolskie|średzki
+Dopiewo|52.3573|16.6756|wielkopolskie|poznański
+Dorohusk|51.1547|23.8032|lubelskie|chełmski
+Doruchów|51.4172|18.0770|wielkopolskie|ostrzeszowski
+Dołhobyczów|50.5859|24.0359|lubelskie|hrubieszowski
+Drawno|53.2199|15.7595|zachodniopomorskie|choszczeński
+Drawsko|52.8542|16.0312|wielkopolskie|czarnkowsko-trzcianecki
+Drawsko Pomorskie|53.5306|15.8097|zachodniopomorskie|drawski
+Drelów|51.9122|22.8716|lubelskie|bialski
+Drezdenko|52.8383|15.8308|lubuskie|strzelecko-drezdenecki
+Drobin|52.7377|19.9893|mazowieckie|płocki
+Drogomyśl|49.8696|18.7573|śląskie|cieszyński
+Drohiczyn|52.4001|22.6585|podlaskie|siemiatycki
+Drużbice|51.4637|19.3940|łódzkie|bełchatowski
+Drzetowo-Grabowo|53.4489|14.5792|zachodniopomorskie|Szczecin
+Drzewica|51.4509|20.4770|łódzkie|opoczyński
+Drzycim|53.5052|18.3094|kujawsko-pomorskie|świecki
+Dubiecko|49.8261|22.3912|podkarpackie|przemyski
+Dubienka|51.0486|23.8925|lubelskie|chełmski
+Duczki|52.3627|21.2905|mazowieckie|wołomiński
+Dukla|49.5555|21.6832|podkarpackie|krośnieński
+Duszniki|52.4469|16.4060|wielkopolskie|szamotulski
+Duszniki-Zdrój|50.4033|16.3909|dolnośląskie|kłodzki
+Dwikozy|50.7361|21.7886|świętokrzyskie|sandomierski
+Dydnia|49.6864|22.1720|podkarpackie|brzozowski
+Dygowo|54.1303|15.7199|zachodniopomorskie|kołobrzeski
+Dynów|49.8151|22.2339|podkarpackie|rzeszowski
+Dys|51.3159|22.5851|lubelskie|lubelski
+Dywity|53.8376|20.4782|warmińsko-mazurskie|olsztyński
+Dziadkowice|52.5638|22.9169|podlaskie|siemiatycki
+Dziadowa Kłoda|51.2354|17.7092|dolnośląskie|oleśnicki
+Działdowo|53.2396|20.1700|warmińsko-mazurskie|działdowski
+Działoszyce|50.3653|20.3523|świętokrzyskie|pińczowski
+Działoszyn|51.1170|18.8652|łódzkie|pajęczański
+Dziekanów Leśny|52.3524|20.8512|mazowieckie|warszawski zachodni
+Dziemiany|54.0064|17.7675|pomorskie|kościerski
+Dziergowice|50.2425|18.2861|opolskie|kędzierzyńsko-kozielski
+Dzierzgowo|53.1528|20.6632|mazowieckie|mławski
+Dzierzgoń|53.9220|19.3470|pomorskie|sztumski
+Dzierzkowice|50.9602|22.0664|lubelskie|kraśnicki
+Dzierzążnia|52.6281|20.2336|mazowieckie|płoński
+Dzierżoniów|50.7282|16.6514|dolnośląskie|dzierżoniowski
+Dziewin|50.0755|20.4549|małopolskie|bocheński
+Dziećmorowice|50.7695|16.3521|dolnośląskie|wałbrzyski
+Dzikowiec|50.2729|21.8437|podkarpackie|kolbuszowski
+Dzików Stary|50.2470|22.9298|podkarpackie|lubaczowski
+Dziwnów|54.0282|14.7669|zachodniopomorskie|kamieński
+Dzięgielów|49.7226|18.7049|śląskie|cieszyński
+Dzwola|50.6966|22.5673|lubelskie|janowski
+Dąbie|51.1057|17.0811|dolnośląskie|Wrocław
+Dąbie|52.0106|15.1522|lubuskie|krośnieński
+Dąbie|52.0867|18.8225|wielkopolskie|kolski
+Dąbie|53.4003|14.6764|zachodniopomorskie|Szczecin
+Dąbrowa|50.6835|17.7496|opolskie|opolski
+Dąbrowa|52.7467|17.9434|kujawsko-pomorskie|mogileński
+Dąbrowa Białostocka|53.6536|23.3479|podlaskie|sokólski
+Dąbrowa Chełmińska|53.1752|18.3054|kujawsko-pomorskie|bydgoski
+Dąbrowa Górnicza|50.3339|19.2048|śląskie|
+Dąbrowa Tarnowska|50.1746|20.9863|małopolskie|dąbrowski
+Dąbrowa Zielona|50.8439|19.5565|śląskie|częstochowski
+Dąbrowice|52.3114|19.0844|łódzkie|kutnowski
+Dąbrówka|52.4839|21.2979|mazowieckie|wołomiński
+Dąbrówno|53.4341|20.0353|warmińsko-mazurskie|ostródzki
+Dębe Wielkie|52.1996|21.4433|mazowieckie|miński
+Dębica|50.0515|21.4114|podkarpackie|dębicki
+Dęblin|51.5591|21.8483|lubelskie|rycki
+Dębnica Kaszubska|54.3783|17.1612|pomorskie|słupski
+Dębno|49.9670|20.7198|małopolskie|brzeski
+Dębno|50.1981|22.5184|podkarpackie|leżajski
+Dębno|52.7390|14.6980|zachodniopomorskie|myśliborski
+Dębowa Kłoda|51.5945|23.0064|lubelskie|parczewski
+Dębowa Łąka|53.2554|19.0959|kujawsko-pomorskie|wąbrzeski
+Dębowiec|49.6837|21.4607|podkarpackie|jasielski
+Dębowiec|49.8141|18.7206|śląskie|cieszyński
+Dębów|50.0449|22.4361|podkarpackie|przeworski
+Długie|49.5787|22.0434|podkarpackie|sanocki
+Długomiłowice|50.2830|18.1487|opolskie|kędzierzyńsko-kozielski
+Długosiodło|52.7600|21.5918|mazowieckie|wyszkowski
+Długołęka|51.1790|17.1914|dolnośląskie|wrocławski
+Dłutów|51.5594|19.3920|łódzkie|pabianicki
+Dźwierzuty|53.7049|20.9604|warmińsko-mazurskie|szczycieński
+Elbląg|54.1522|19.4088|warmińsko-mazurskie|Elbląg
+Elizówka|51.2952|22.5798|lubelskie|lubelski
+Ełk|53.8282|22.3647|warmińsko-mazurskie|ełcki
+Fabianki|52.7193|19.1094|kujawsko-pomorskie|włocławski
+Fajsławice|51.0959|22.9632|lubelskie|krasnostawski
+Fałków|51.1361|20.1061|świętokrzyskie|konecki
+Filipowice|50.1557|19.5658|małopolskie|krakowski
+Filipów|54.1804|22.6208|podlaskie|suwalski
+Firlej|51.5588|22.5084|lubelskie|lubartowski
+Fordon|53.1482|18.1704|kujawsko-pomorskie|Bydgoszcz
+Frampol|50.6716|22.6706|lubelskie|biłgorajski
+Fredropol|49.6958|22.7462|podkarpackie|przemyski
+Frombork|54.3577|19.6803|warmińsko-mazurskie|braniewski
+Frydek|49.9963|19.0728|śląskie|pszczyński
+Frydman|49.4493|20.2296|małopolskie|nowotarski
+Frydrychowice|49.9048|19.4194|małopolskie|wadowicki
+Frysztak|49.8416|21.6094|podkarpackie|strzyżowski
+Gaj|51.0801|17.0402|dolnośląskie|Wrocław
+Gajowice|51.0963|17.0020|dolnośląskie|Wrocław
+Galewice|51.3447|18.2576|łódzkie|wieruszowski
+Garbatka-Letnisko|51.4832|21.6108|mazowieckie|kozienicki
+Garbów|51.3552|22.3294|lubelskie|lubelski
+Garcz|54.3476|18.1017|pomorskie|kartuski
+Gardawice|50.1167|18.8000|śląskie|mikołowski
+Gardeja|53.6112|18.9469|pomorskie|kwidzyński
+Garwolin|51.8975|21.6147|mazowieckie|garwoliński
+Gaszowice|50.1086|18.4304|śląskie|rybnicki
+Gaworzyce|51.6277|15.8820|dolnośląskie|polkowicki
+Gać|50.0269|22.3590|podkarpackie|przeworski
+Gałków Mały|51.7255|19.7136|łódzkie|łódzki wschodni
+Gdańsk|54.3523|18.6491|pomorskie|Gdańsk
+Gdynia|54.5189|18.5319|pomorskie|Gdynia
+Gdów|49.9082|20.1988|małopolskie|wielicki
+Gidle|50.9620|19.4718|łódzkie|radomszczański
+Giebułtów|50.1456|19.8786|małopolskie|krakowski
+Giedlarowa|50.2269|22.4059|podkarpackie|leżajski
+Gielniów|51.4008|20.4813|mazowieckie|przysuski
+Gierałtowice|49.9443|19.3907|małopolskie|wadowicki
+Gierałtowice|50.2249|18.7338|śląskie|gliwicki
+Gierzwałd|53.5413|20.0887|warmińsko-mazurskie|ostródzki
+Gierłoż|54.0813|21.4955|warmińsko-mazurskie|kętrzyński
+Gietrzwałd|53.7462|20.2374|warmińsko-mazurskie|olsztyński
+Gilowice|49.7128|19.3104|śląskie|żywiecki
+Gilowice|49.9950|19.0961|śląskie|pszczyński
+Gizałki|52.0427|17.7694|wielkopolskie|pleszewski
+Giżycko|54.0381|21.7644|warmińsko-mazurskie|giżycki
+Glinojeck|52.8198|20.2920|mazowieckie|ciechanowski
+Gliwice|50.2976|18.6766|śląskie|Gliwice
+Gniazdów|50.5962|19.1113|śląskie|myszkowski
+Gniechowice|50.9880|16.8336|dolnośląskie|wrocławski
+Gniew|53.8360|18.8231|pomorskie|tczewski
+Gniewino|54.7171|18.0166|pomorskie|wejherowski
+Gniewkowo|52.8946|18.4078|kujawsko-pomorskie|inowrocławski
+Gniezno|52.5348|17.5826|wielkopolskie|gnieźnieński
+Gnieżdżewo|54.7474|18.3794|pomorskie|pucki
+Gnojnik|49.8940|20.6086|małopolskie|brzeski
+Gnojno|50.6026|20.8491|świętokrzyskie|buski
+Goczałkowice Zdrój|49.9445|18.9693|śląskie|pszczyński
+Godzianów|51.8969|20.0359|łódzkie|skierniewicki
+Godziszka|49.7129|19.0759|śląskie|Bielski
+Godziszów|50.7489|22.4979|lubelskie|janowski
+Godziszów Pierwszy|50.7575|22.4839|lubelskie|janowski
+Godów|49.9248|18.4783|śląskie|wodzisławski
+Gogolin|50.4922|18.0199|opolskie|krapkowicki
+Golcowa|49.7716|22.0250|podkarpackie|brzozowski
+Golczewo|53.8243|14.9785|zachodniopomorskie|kamieński
+Goleniów|53.5639|14.8285|zachodniopomorskie|goleniowski
+Goleszów|49.7358|18.7368|śląskie|cieszyński
+Golina|51.9149|17.4827|wielkopolskie|jarociński
+Golina|52.2431|18.0927|wielkopolskie|Koniński
+Golub-Dobrzyń|53.1109|19.0538|kujawsko-pomorskie|golubsko-dobrzyński
+Gomunice|51.1689|19.4933|łódzkie|radomszczański
+Goniądz|53.4895|22.7358|podlaskie|moniecki
+Goraj|50.7218|22.6665|lubelskie|biłgorajski
+Gorenice|50.2080|19.6204|małopolskie|olkuski
+Gorlice|49.6556|21.1604|małopolskie|gorlicki
+Gorliczyna|50.0922|22.4876|podkarpackie|przeworski
+Gorzkowice|51.2153|19.5963|łódzkie|piotrkowski
+Gorzków|50.9478|23.0127|lubelskie|krasnostawski
+Gorzyce|49.9594|18.3988|śląskie|wodzisławski
+Gorzyce|50.1284|22.5793|podkarpackie|przeworski
+Gorzyce|50.6672|21.8401|podkarpackie|tarnobrzeski
+Gorzyce Wielkie|51.6373|17.7295|wielkopolskie|ostrowski
+Gorzyczki|49.9491|18.4033|śląskie|wodzisławski
+Gorzów Wielkopolski|52.7337|15.2250|lubuskie|
+Gorzów Śląski|51.0287|18.4230|opolskie|oleski
+Gostycyn|53.4901|17.8098|kujawsko-pomorskie|tucholski
+Gostynin|52.4294|19.4619|mazowieckie|gostyniński
+Gostyń|50.1053|18.8824|śląskie|mikołowski
+Gostyń|51.8825|17.0123|wielkopolskie|gostyński
+Goszczanów|51.7916|18.5057|łódzkie|sieradzki
+Goszczyn|51.7319|20.8515|mazowieckie|grójecki
+Gowarczów|51.2784|20.4383|świętokrzyskie|konecki
+Goworowo|52.9008|21.5558|mazowieckie|ostrołęcki
+Gozdnica|51.4363|15.0986|lubuskie|żagański
+Gozdowo|52.7246|19.6850|mazowieckie|sierpecki
+Gołańcz|52.9433|17.2999|wielkopolskie|wągrowiecki
+Gołdap|54.3063|22.3036|warmińsko-mazurskie|gołdapski
+Gołkowice|49.9142|18.5142|śląskie|wodzisławski
+Gołuchów|51.8504|17.9314|wielkopolskie|pleszewski
+Gołymin-Ośrodek|52.8080|20.8732|mazowieckie|ciechanowski
+Gościcino|54.6046|18.1549|pomorskie|wejherowski
+Gościeradów|50.8686|22.0054|lubelskie|kraśnicki
+Gościno|54.0512|15.6526|zachodniopomorskie|kołobrzeski
+Grabica|51.4799|19.5314|łódzkie|piotrkowski
+Grabiszyn|51.0937|16.9782|dolnośląskie|Wrocław
+Grabiszyn-Grabiszynek|51.0935|16.9815|dolnośląskie|Wrocław
+Grabiszynek|51.0870|16.9863|dolnośląskie|Wrocław
+Grabowiec|50.8209|23.5506|lubelskie|zamojski
+Grabownica Starzeńska|49.6590|22.0775|podkarpackie|brzozowski
+Grabowo Kościerskie|54.1682|18.1469|pomorskie|kościerski
+Grabów|52.1272|19.0026|łódzkie|łęczycki
+Grabów nad Prosną|51.5060|18.1193|wielkopolskie|ostrzeszowski
+Grajewo|53.6473|22.4554|podlaskie|grajewski
+Granica|52.1336|20.8031|mazowieckie|pruszkowski
+Granowo|52.2224|16.5286|wielkopolskie|grodziski
+Grodków|50.6984|17.3845|opolskie|brzeski
+Grodziec|49.8031|18.8687|śląskie|Bielski
+Grodziec|52.0386|18.0597|wielkopolskie|Koniński
+Grodzisk Mazowiecki|52.1039|20.6337|mazowieckie|grodziski
+Grodzisk Wielkopolski|52.2276|16.3653|wielkopolskie|grodziski
+Grodzisko Dolne|50.1624|22.4629|podkarpackie|leżajski
+Grodzisko Górne|50.1869|22.4379|podkarpackie|leżajski
+Grojec|49.9815|19.2379|małopolskie|oświęcimski
+Grojec|50.0898|19.5570|małopolskie|chrzanowski
+Gromadka|51.3606|15.7645|dolnośląskie|bolesławiecki
+Gromnik|49.8384|20.9612|małopolskie|tarnowski
+Gronowo Elbląskie|54.0859|19.3060|warmińsko-mazurskie|elbląski
+Gronowo Górne|54.1386|19.4599|warmińsko-mazurskie|elbląski
+Grudki|53.0949|23.6685|podlaskie|białostocki
+Grudusk|53.0585|20.6249|mazowieckie|ciechanowski
+Grudziądz|53.4841|18.7537|kujawsko-pomorskie|Grudziądz
+Grunwaldzkie|49.8157|19.0556|śląskie|Bielsko-Biała
+Gruszów Wielki|50.1916|21.0314|małopolskie|dąbrowski
+Gruta|53.4532|18.9570|kujawsko-pomorskie|grudziądzki
+Grybów|49.6244|20.9480|małopolskie|nowosądecki
+Gryfice|53.9165|15.2003|zachodniopomorskie|gryficki
+Gryfino|53.2524|14.4883|zachodniopomorskie|gryfiński
+Gryfów Śląski|51.0308|15.4202|dolnośląskie|lwówecki
+Grzechynia|49.7136|19.6456|małopolskie|suski
+Grzegorzew|52.2018|18.7341|wielkopolskie|kolski
+Grzegórzki|50.0642|19.9676|małopolskie|Kraków
+Grzmiąca|53.8373|16.4351|zachodniopomorskie|szczecinecki
+Grzybowa Góra|51.1333|20.9617|świętokrzyskie|skarżyski
+Grzybowo|54.1589|15.4856|zachodniopomorskie|kołobrzeski
+Grzęska|50.0830|22.4540|podkarpackie|przeworski
+Gródek|53.5027|18.3564|kujawsko-pomorskie|świecki
+Grójec|51.8625|20.8676|mazowieckie|grójecki
+Grębków|52.2693|21.9097|mazowieckie|węgrowski
+Grębocice|51.5991|16.1674|dolnośląskie|polkowicki
+Gręboszów|50.2450|20.7767|małopolskie|dąbrowski
+Grębów|50.5654|21.8740|podkarpackie|tarnobrzeski
+Gubin|51.9496|14.7284|lubuskie|krośnieński
+Guzów|52.1163|20.3367|mazowieckie|żyrardowski
+Gwoźnica Górna|49.8279|21.9977|podkarpackie|strzyżowski
+Gzy|52.7405|20.9437|mazowieckie|pułtuski
+Góra|49.9797|19.1047|śląskie|pszczyński
+Góra|51.6664|16.5349|dolnośląskie|górowski
+Góra Kalwaria|51.9765|21.2154|mazowieckie|piaseczyński
+Góra Świętej Małgorzaty|52.0571|19.3200|łódzkie|łęczycki
+Górażdże|50.5290|18.0100|opolskie|krapkowicki
+Górki|49.6439|22.0430|podkarpackie|brzozowski
+Górki Wielkie|49.7797|18.8312|śląskie|cieszyński
+Górne Przedmieście|49.8202|19.0298|śląskie|Bielsko-Biała
+Górno|50.2824|22.1450|podkarpackie|rzeszowski
+Górno|50.8477|20.8250|świętokrzyskie|kielecki
+Górowo Iławeckie|54.2856|20.4889|warmińsko-mazurskie|bartoszycki
+Górzno|51.8468|21.7093|mazowieckie|garwoliński
+Górzno|53.1978|19.6432|kujawsko-pomorskie|brodnicki
+Górzyca|52.4945|14.6550|lubuskie|słubicki
+Gózd|51.3783|21.3791|mazowieckie|Radomski
+Gąbin|52.3985|19.7351|mazowieckie|płocki
+Gądów Mały|51.1185|16.9860|dolnośląskie|Wrocław
+Gądów-Popowice Południowe|51.1272|16.9703|dolnośląskie|Wrocław
+Gąsawa|52.7676|17.7558|kujawsko-pomorskie|żniński
+Gąsocin|52.7375|20.7118|mazowieckie|ciechanowski
+Głogoczów|49.8945|19.8741|małopolskie|myślenicki
+Głogów|51.6636|16.0845|dolnośląskie|głogowski
+Głogów Małopolski|50.1512|21.9629|podkarpackie|rzeszowski
+Głogówek|50.3535|17.8640|opolskie|prudnicki
+Głowno|51.9646|19.7157|łódzkie|zgierski
+Głubczyce|50.2009|17.8286|opolskie|głubczycki
+Głuchołazy|50.3150|17.3835|opolskie|nyski
+Głuchów|50.0817|22.2714|podkarpackie|łańcucki
+Głuchów|51.7795|20.0767|łódzkie|skierniewicki
+Głuszyca|50.6874|16.3717|dolnośląskie|wałbrzyski
+Głuszyca Górna|50.6661|16.3758|dolnośląskie|wałbrzyski
+Główczyce|54.6193|17.3723|pomorskie|słupski
+Haczów|49.6615|21.8979|podkarpackie|brzozowski
+Hajnówka|52.7433|23.5812|podlaskie|hajnowski
+Halinów|52.2288|21.3551|mazowieckie|miński
+Handzlówka|49.9953|22.2231|podkarpackie|łańcucki
+Harasiuki|50.4751|22.4729|podkarpackie|niżański
+Harbutowice|49.8124|19.7804|małopolskie|myślenicki
+Hałcnów|49.8500|19.1000|śląskie|Bielsko-Biała
+Hańsk|51.4129|23.3994|lubelskie|włodawski
+Hażlach|49.8071|18.6518|śląskie|cieszyński
+Hel|54.6038|18.8035|pomorskie|pucki
+Henryków|50.6533|17.0103|dolnośląskie|ząbkowicki
+Herby|50.7532|18.8876|śląskie|lubliniecki
+Hornówek|52.2864|20.8079|mazowieckie|warszawski zachodni
+Horodło|50.8946|24.0372|lubelskie|hrubieszowski
+Horyniec-Zdrój|50.1915|23.3628|podkarpackie|lubaczowski
+Hrubieszów|50.8050|23.8925|lubelskie|hrubieszowski
+Huby|51.0893|17.0411|dolnośląskie|Wrocław
+Humniska|49.6751|22.0537|podkarpackie|brzozowski
+Husów|49.9797|22.2864|podkarpackie|łańcucki
+Huta Stara B|50.7379|19.1330|śląskie|częstochowski
+Hyżne|49.9177|22.1813|podkarpackie|rzeszowski
+Imielin|50.1453|19.1860|śląskie|bieruńsko-lędziński
+Imielno|50.5857|20.4481|świętokrzyskie|jędrzejowski
+Inowrocław|52.7989|18.2639|kujawsko-pomorskie|inowrocławski
+Inowłódz|51.5272|20.2230|łódzkie|tomaszowski
+Inwałd|49.8635|19.3928|małopolskie|wadowicki
+Istebna|49.5632|18.9057|śląskie|cieszyński
+Iwaniska|50.7315|21.2806|świętokrzyskie|opatowski
+Iwierzyce|50.0296|21.7540|podkarpackie|ropczycko-sędziszowski
+Iwkowa|49.8172|20.5902|małopolskie|brzeski
+Iwonicz-Zdrój|49.5632|21.7899|podkarpackie|krośnieński
+Izabelin|52.2999|20.8173|mazowieckie|warszawski zachodni
+Izabelin C|52.2993|20.8038|mazowieckie|warszawski zachodni
+Izbica|50.8873|23.1525|lubelskie|krasnostawski
+Izbica Kujawska|52.4207|18.7627|kujawsko-pomorskie|włocławski
+Izbicko|50.5716|18.1559|opolskie|strzelecki
+Izdebnik|49.8722|19.7680|małopolskie|wadowicki
+Iława|53.5960|19.5685|warmińsko-mazurskie|iławski
+Iłowa|51.5006|15.1998|lubuskie|żagański
+Iłowo -Osada|53.1681|20.2930|warmińsko-mazurskie|działdowski
+Iłów|52.3395|20.0273|mazowieckie|sochaczewski
+Iłża|51.1631|21.2398|mazowieckie|Radomski
+Ińsko|53.4361|15.5502|zachodniopomorskie|stargardzki
+Jabłonica Polska|49.6978|21.8996|podkarpackie|brzozowski
+Jabłonka|49.4797|19.6937|małopolskie|nowotarski
+Jabłonka|49.6942|22.1156|podkarpackie|brzozowski
+Jabłonna|51.0887|22.5936|lubelskie|lubelski
+Jabłonna|52.2060|16.2074|wielkopolskie|grodziski
+Jabłonna|52.3788|20.9174|mazowieckie|legionowski
+Jabłonna Lacka|52.4766|22.4423|mazowieckie|sokołowski
+Jabłonowo Pomorskie|53.3914|19.1551|kujawsko-pomorskie|brodnicki
+Jabłoń|51.7250|23.0874|lubelskie|parczewski
+Jabłoń Dąbrowa|52.9104|22.6967|podlaskie|wysokomazowiecki
+Jadowniki|49.9588|20.6443|małopolskie|brzeski
+Jadowniki Mokre|50.1655|20.7284|małopolskie|tarnowski
+Jadów|52.4785|21.6320|mazowieckie|wołomiński
+Jagiełła|50.0946|22.5726|podkarpackie|przeworski
+Jagodno|51.0516|17.0587|dolnośląskie|Wrocław
+Jakubowice Murowane|51.2699|22.6342|lubelskie|lubelski
+Jakubów|52.2197|21.6803|mazowieckie|miński
+Janikowo|52.7533|18.1133|kujawsko-pomorskie|inowrocławski
+Jankowice|50.0009|18.9890|śląskie|pszczyński
+Jankowice Rybnickie|50.0448|18.5471|śląskie|rybnicki
+Janków Przygodzki|51.5981|17.7882|wielkopolskie|ostrowski
+Janowice|49.8850|19.0938|śląskie|Bielski
+Janowice|49.8915|20.8608|małopolskie|tarnowski
+Janowice Wielkie|50.8757|15.9232|dolnośląskie|jeleniogórski
+Janowiec|51.3236|21.8894|lubelskie|puławski
+Janowiec Wielkopolski|52.7558|17.4898|kujawsko-pomorskie|żniński
+Januszkowice|50.3919|18.1368|opolskie|krapkowicki
+Janów|53.4675|23.2305|podlaskie|sokólski
+Janów Lubelski|50.7069|22.4104|lubelskie|janowski
+Janów Podlaski|52.1940|23.2122|lubelskie|bialski
+Jaraczewo|51.9685|17.2971|wielkopolskie|jarociński
+Jarczów|50.4244|23.5858|lubelskie|tomaszowski
+Jarnołtów-Jerzmanowo|51.1216|16.8662|dolnośląskie|Wrocław
+Jarocin|50.5646|22.3212|podkarpackie|niżański
+Jarocin|51.9727|17.5026|wielkopolskie|jarociński
+Jaroszowice|49.8627|19.5196|małopolskie|wadowicki
+Jaroszowiec|50.3363|19.6021|małopolskie|olkuski
+Jarosław|50.0162|22.6778|podkarpackie|jarosławski
+Jasienica|49.8131|18.9215|śląskie|Bielski
+Jasienica|49.8228|19.8419|małopolskie|myślenicki
+Jasienica|52.4141|21.4115|mazowieckie|wołomiński
+Jasienica|53.5920|14.5417|zachodniopomorskie|policki
+Jasienica Rosielna|49.7514|21.9418|podkarpackie|brzozowski
+Jasieniec|51.8210|20.9410|mazowieckie|grójecki
+Jasień|49.9699|20.5719|małopolskie|brzeski
+Jasień|51.7514|15.0142|lubuskie|żarski
+Jasionów|49.6584|21.9768|podkarpackie|brzozowski
+Jastarnia|54.6983|18.6773|pomorskie|pucki
+Jastków|51.3041|22.4355|lubelskie|lubelski
+Jastrowie|53.4205|16.8176|wielkopolskie|złotowski
+Jastrząb|50.6702|19.1817|śląskie|myszkowski
+Jastrząb|51.2473|20.9476|mazowieckie|szydłowiecki
+Jastrzębia|49.7973|20.8809|małopolskie|tarnowski
+Jastrzębia|51.4974|21.2371|mazowieckie|Radomski
+Jastrzębia Góra|54.8314|18.3130|pomorskie|pucki
+Jastrzębie Zdrój|49.9554|18.5748|śląskie|Jastrzębie-Zdrój
+Jasło|49.7451|21.4725|podkarpackie|jasielski
+Jawor|51.0513|16.1935|dolnośląskie|jaworski
+Jawornik|49.8464|21.8940|podkarpackie|strzyżowski
+Jawornik|49.8558|19.8931|małopolskie|myślenicki
+Jawornik Polski|49.8908|22.2887|podkarpackie|przeworski
+Jaworze|49.7935|18.9479|śląskie|Bielski
+Jaworzno|50.2053|19.2750|śląskie|Jaworzno
+Jaworzyna Śląska|50.9134|16.4324|dolnośląskie|świdnicki
+Jaworzynka|49.5402|18.8700|śląskie|cieszyński
+Jaśliska|49.4423|21.8080|podkarpackie|krośnieński
+Jedlicze|49.7175|21.6489|podkarpackie|krośnieński
+Jedlina-Zdrój|50.7201|16.3465|dolnośląskie|wałbrzyski
+Jedlińsk|51.5140|21.1158|mazowieckie|Radomski
+Jedlnia-Letnisko|51.4307|21.3354|mazowieckie|Radomski
+Jednorożec|53.1412|21.0516|mazowieckie|przasnyski
+Jedwabne|53.2855|22.3035|podlaskie|Łomżyński
+Jedwabno|53.5299|20.7266|warmińsko-mazurskie|szczycieński
+Jejkowice|50.1081|18.4677|śląskie|rybnicki
+Jelcz|51.0210|17.3209|dolnośląskie|oławski
+Jelcz Laskowice|51.0213|17.3165|dolnośląskie|oławski
+Jelenia Góra|50.8997|15.7290|dolnośląskie|
+Jeleśnia|49.6425|19.3270|śląskie|żywiecki
+Jemielnica|50.5457|18.3781|opolskie|strzelecki
+Jemielno|51.5243|16.5433|dolnośląskie|górowski
+Jenin|52.6965|15.0980|lubuskie|gorzowski
+Jerzmanowice|50.2127|19.7467|małopolskie|krakowski
+Jerzmanowo-Jarnołtów-Strachowice-Osiniec|51.1228|16.8635|dolnośląskie|Wrocław
+Jeziora Wielkie|52.5304|18.2680|kujawsko-pomorskie|mogileński
+Jeziorany|53.9758|20.7464|warmińsko-mazurskie|olsztyński
+Jeziorzany|51.6024|22.2767|lubelskie|lubartowski
+Jeżewo|53.5106|18.4944|kujawsko-pomorskie|świecki
+Jeżowe|50.3749|22.1275|podkarpackie|niżański
+Jeżów|51.8138|19.9688|łódzkie|brzeziński
+Jeżów Sudecki|50.9351|15.7431|dolnośląskie|jeleniogórski
+Jodłowa|49.8723|21.2790|podkarpackie|dębicki
+Jodłówka|49.8943|22.4665|podkarpackie|jarosławski
+Jodłówka|49.9930|20.5482|małopolskie|bocheński
+Jodłówka-Wałki|50.0499|21.1333|małopolskie|tarnowski
+Joniec|52.6013|20.5818|mazowieckie|płoński
+Jonkowo|53.8282|20.3105|warmińsko-mazurskie|olsztyński
+Jordanów|49.6493|19.8298|małopolskie|suski
+Jordanów Śląski|50.8642|16.8687|dolnośląskie|wrocławski
+Jugów|50.6276|16.5181|dolnośląskie|kłodzki
+Juszczyn|49.6929|19.6913|małopolskie|suski
+Juszczyna|49.6298|19.2203|śląskie|żywiecki
+Jutrosin|51.6501|17.1696|wielkopolskie|rawicki
+Józefosław|52.1005|21.0463|mazowieckie|piaseczyński
+Józefów|50.4812|23.0540|lubelskie|biłgorajski
+Józefów|52.1371|21.2359|mazowieckie|otwocki
+Józefów|52.1945|20.6959|mazowieckie|warszawski zachodni
+Józefów nad Wisłą|51.0418|21.8302|lubelskie|opolski
+Jędrzejów|50.6394|20.3045|świętokrzyskie|jędrzejowski
+Kabaty|52.1301|21.0815|mazowieckie|Warszawa
+Kaczory|53.1035|16.8817|wielkopolskie|pilski
+Kaczyce|49.8275|18.5916|śląskie|cieszyński
+Kadzidło|53.2343|21.4645|mazowieckie|ostrołęcki
+Kalej|50.8366|18.9843|śląskie|kłobucki
+Kalety|50.5627|18.8926|śląskie|tarnogórski
+Kaliska|53.9053|18.2188|pomorskie|starogardzki
+Kalisz|51.7611|18.0910|wielkopolskie|Kalisz
+Kalisz Pomorski|53.2991|15.9063|zachodniopomorskie|drawski
+Kalwaria Zebrzydowska|49.8676|19.6772|małopolskie|wadowicki
+Kamesznica|49.5647|19.0212|śląskie|żywiecki
+Kamienica|49.5753|20.3451|małopolskie|limanowski
+Kamienica|49.7960|19.0169|śląskie|Bielsko-Biała
+Kamienica|50.4501|16.9540|opolskie|nyski
+Kamienica Polska|50.6709|19.1227|śląskie|częstochowski
+Kamieniec|52.1661|16.4616|wielkopolskie|grodziski
+Kamieniec Wrocławski|51.0718|17.1819|dolnośląskie|wrocławski
+Kamieniec Ząbkowicki|50.5254|16.8792|dolnośląskie|ząbkowicki
+Kamienna Góra|50.7831|16.0304|dolnośląskie|kamiennogórski
+Kamiennik|50.5703|17.1498|opolskie|nyski
+Kamień|50.0121|19.5854|małopolskie|krakowski
+Kamień|50.3406|22.1354|podkarpackie|rzeszowski
+Kamień Krajeński|53.5335|17.5202|kujawsko-pomorskie|sępoleński
+Kamień Pomorski|53.9685|14.7726|zachodniopomorskie|kamieński
+Kamieńsk|51.2024|19.4966|łódzkie|radomszczański
+Kamionka|51.4716|22.4627|lubelskie|lubartowski
+Kamionka Wielka|49.5685|20.8236|małopolskie|nowosądecki
+Kampinos|52.2684|20.4631|mazowieckie|warszawski zachodni
+Kamyk|50.9018|19.0287|śląskie|kłobucki
+Kaniów|49.9432|19.0510|śląskie|Bielski
+Kaniów|50.9858|20.6639|świętokrzyskie|kielecki
+Karczew|52.0765|21.2496|mazowieckie|otwocki
+Karczmiska|51.2295|21.9816|lubelskie|opolski
+Kargowa|52.0714|15.8614|lubuskie|zielonogórski
+Karlino|54.0352|15.8774|zachodniopomorskie|białogardzki
+Karnice|54.0300|15.0550|zachodniopomorskie|gryficki
+Karniewo|52.8370|20.9889|mazowieckie|makowski
+Karpackie|49.8028|19.0295|śląskie|Bielsko-Biała
+Karpacz|50.7767|15.7559|dolnośląskie|jeleniogórski
+Karsin|53.9077|17.9209|pomorskie|kościerski
+Kartuzy|54.3342|18.1974|pomorskie|kartuski
+Karłowice|51.1413|17.0521|dolnośląskie|Wrocław
+Karłowice-Różanka|51.1367|17.0432|dolnośląskie|Wrocław
+Kasina Wielka|49.7297|20.1355|małopolskie|limanowski
+Kaszów|50.0388|19.7193|małopolskie|krakowski
+Katowice|50.2597|19.0217|śląskie|Katowice
+Kawęczyn|51.9092|18.5310|wielkopolskie|turecki
+Kawęczyn Nowy|51.8860|20.2470|łódzkie|skierniewicki
+Kazanów|51.2759|21.4674|mazowieckie|zwoleński
+Kazimierz Biskupi|52.3110|18.1658|wielkopolskie|Koniński
+Kazimierz Dolny|51.3191|21.9550|lubelskie|puławski
+Kazimierza Wielka|50.2656|20.4936|świętokrzyskie|kazimierski
+Kałuszyn|52.2067|21.8084|mazowieckie|miński
+Kańczuga|49.9835|22.4117|podkarpackie|przeworski
+Kaźmierz|52.5131|16.5840|wielkopolskie|szamotulski
+Kcynia|52.9919|17.4883|kujawsko-pomorskie|nakielski
+Kielanówka|50.0262|21.9291|podkarpackie|rzeszowski
+Kielce|50.8703|20.6275|świętokrzyskie|Kielce
+Kiernozia|52.2686|19.8709|łódzkie|
+Kietrz|50.0804|18.0043|opolskie|głubczycki
+Kiełczów|51.1400|17.1780|dolnośląskie|wrocławski
+Kiełpin|52.3580|20.8621|mazowieckie|warszawski zachodni
+Kije|50.6072|20.5712|świętokrzyskie|pińczowski
+Kikół|52.9099|19.1202|kujawsko-pomorskie|lipnowski
+Kisielice|53.6086|19.2635|warmińsko-mazurskie|iławski
+Kiszkowo|52.5887|17.2663|wielkopolskie|gnieźnieński
+Klecza Dolna|49.8829|19.5376|małopolskie|wadowicki
+Kleczew|52.3706|18.1771|wielkopolskie|Koniński
+Kleczków|51.1282|17.0279|dolnośląskie|Wrocław
+Klembów|52.4065|21.3318|mazowieckie|wołomiński
+Klenica|51.9922|15.7839|lubuskie|zielonogórski
+Kleszczele|52.5731|23.3254|podlaskie|hajnowski
+Kleszczewo|52.3338|17.1716|wielkopolskie|poznański
+Kleszczów|51.2236|19.3042|łódzkie|bełchatowski
+Klikuszowa|49.5193|19.9849|małopolskie|nowotarski
+Klimontów|50.2284|20.3199|małopolskie|proszowicki
+Klimontów|50.6559|21.4559|świętokrzyskie|sandomierski
+Klonowa|51.4193|18.4182|łódzkie|sieradzki
+Kluczbork|50.9728|18.2182|opolskie|kluczborski
+Klucze|50.3357|19.5624|małopolskie|olkuski
+Kluki|51.3419|19.2394|łódzkie|bełchatowski
+Kluszkowce|49.4510|20.3018|małopolskie|nowotarski
+Klwów|51.5345|20.6364|mazowieckie|przysuski
+Knurów|50.2197|18.6507|śląskie|gliwicki
+Knyszyn|53.3141|22.9196|podlaskie|moniecki
+Kobiernice|49.8550|19.2165|śląskie|Bielski
+Kobierzyce|50.9705|16.9351|dolnośląskie|wrocławski
+Kobiór|50.0609|18.9347|śląskie|pszczyński
+Kobyla Góra|51.3792|17.8381|wielkopolskie|ostrzeszowski
+Kobylanka|49.6689|21.2229|małopolskie|gorlicki
+Kobylanka|53.3449|14.8714|zachodniopomorskie|stargardzki
+Kobylin|51.7165|17.2268|wielkopolskie|krotoszyński
+Kobylnica|52.4460|17.0764|wielkopolskie|poznański
+Kobylnica|54.4397|16.9978|pomorskie|słupski
+Kobyłka|52.3395|21.1959|mazowieckie|wołomiński
+Kochanowice|50.7055|18.7491|śląskie|lubliniecki
+Kocierzew Południowy|52.2173|20.0181|łódzkie|
+Kock|51.6400|22.4439|lubelskie|lubartowski
+Koczała|53.9045|17.0653|pomorskie|człuchowski
+Kodeń|51.9117|23.6030|lubelskie|bialski
+Kokoszki|54.3556|18.4910|pomorskie|Gdańsk
+Kokotów|50.0125|20.0783|małopolskie|wielicki
+Kolbudy|54.2699|18.4664|pomorskie|gdański
+Kolbuszowa|50.2441|21.7761|podkarpackie|kolbuszowski
+Koleczkowo|54.4863|18.3437|pomorskie|wejherowski
+Kolno|53.4115|21.9291|podlaskie|kolneński
+Kolonia Opacz|52.1792|20.9010|mazowieckie|pruszkowski
+Kolonowskie|50.6534|18.3849|opolskie|strzelecki
+Kolsko|51.9615|15.9599|lubuskie|nowosolski
+Koluszki|51.7387|19.8199|łódzkie|łódzki wschodni
+Komarów-Osada|50.6289|23.4774|lubelskie|zamojski
+Komarówka Podlaska|51.8032|22.9439|lubelskie|radzyński
+Komańcza|49.3392|22.0617|podkarpackie|sanocki
+Komorniki|52.3387|16.8106|wielkopolskie|poznański
+Komorowice Krakowskie|49.8677|19.0507|śląskie|Bielsko-Biała
+Komorowice Śląskie|49.8494|19.0266|śląskie|Bielsko-Biała
+Komorów|52.1456|20.8157|mazowieckie|pruszkowski
+Komprachcice|50.6368|17.8264|opolskie|opolski
+Konary|51.6569|17.0419|wielkopolskie|rawicki
+Koniaków|49.5507|18.9491|śląskie|cieszyński
+Koniecpol|50.7747|19.6890|śląskie|częstochowski
+Konieczkowa|49.8421|21.9282|podkarpackie|strzyżowski
+Konin|52.2234|18.2512|wielkopolskie|Konin
+Konopiska|50.7270|19.0078|śląskie|częstochowski
+Konotop|51.9316|15.9039|lubuskie|nowosolski
+Konstancin-Jeziorna|52.0938|21.1176|mazowieckie|piaseczyński
+Konstantynów|52.2075|23.0853|lubelskie|bialski
+Konstantynów Łódzki|51.7478|19.3256|łódzkie|pabianicki
+Kopernika|49.8176|19.0139|śląskie|Bielsko-Biała
+Koprzywnica|50.5934|21.5838|świętokrzyskie|sandomierski
+Korbielów|49.5682|19.3500|śląskie|żywiecki
+Korczew|52.3533|22.6134|mazowieckie|siedlecki
+Korczyna|49.7156|21.8094|podkarpackie|krośnieński
+Korfantów|50.4889|17.5990|opolskie|nyski
+Kornowac|50.0718|18.3285|śląskie|raciborski
+Koronowo|53.3137|17.9370|kujawsko-pomorskie|bydgoski
+Korsze|54.1700|21.1392|warmińsko-mazurskie|kętrzyński
+Kortowo|53.7573|20.4562|warmińsko-mazurskie|Olsztyn
+Korytnica|52.4144|21.8495|mazowieckie|węgrowski
+Korzenna|49.6863|20.8436|małopolskie|nowosądecki
+Kosakowo|54.5893|18.4848|pomorskie|pucki
+Kosina|50.0721|22.3290|podkarpackie|łańcucki
+Kostomłoty Drugie|50.9268|20.5653|świętokrzyskie|kielecki
+Kostomłoty Pierwsze|50.9232|20.5949|świętokrzyskie|kielecki
+Kostrzyn|52.3985|17.2281|wielkopolskie|poznański
+Kostrzyn nad Odrą|52.5871|14.6495|lubuskie|gorzowski
+Koszalin|54.1944|16.1722|zachodniopomorskie|Koszalin
+Koszarawa|49.6446|19.4008|śląskie|żywiecki
+Koszyce|49.9723|20.9417|małopolskie|tarnowski
+Koszyce Wielkie|49.9808|20.9455|małopolskie|tarnowski
+Koszęcin|50.6341|18.8413|śląskie|lubliniecki
+Kosów Lacki|52.5954|22.1471|mazowieckie|sokołowski
+Kotla|51.7454|16.0358|dolnośląskie|głogowski
+Kotlin|51.9191|17.6483|wielkopolskie|jarociński
+Kotuń|52.1764|22.0682|mazowieckie|siedlecki
+Kowal|52.5302|19.1477|kujawsko-pomorskie|włocławski
+Kowala|51.3250|21.0697|mazowieckie|Radomski
+Kowale|51.1320|17.1013|dolnośląskie|Wrocław
+Kowale|54.3098|18.5615|pomorskie|gdański
+Kowale Oleckie|54.1635|22.4167|warmińsko-mazurskie|olecki
+Kowale-Popiele|51.1309|17.1017|dolnośląskie|Wrocław
+Kowalewo Pomorskie|53.1543|18.8987|kujawsko-pomorskie|golubsko-dobrzyński
+Kowary|50.7931|15.8356|dolnośląskie|jeleniogórski
+Kowiesy|51.8894|20.4193|łódzkie|skierniewicki
+Kozanów|51.1445|16.9694|dolnośląskie|Wrocław
+Koziegłowy|50.6003|19.1630|śląskie|myszkowski
+Kozielice|53.1068|14.8224|zachodniopomorskie|pyrzycki
+Kozienice|51.5829|21.5478|mazowieckie|kozienicki
+Kozubszczyzna|51.2232|22.4275|lubelskie|lubelski
+Kozy|49.8476|19.1489|śląskie|Bielski
+Kozłowo|53.3065|20.2910|warmińsko-mazurskie|nidzicki
+Kozłów|50.4839|20.0246|małopolskie|miechowski
+Kołaczkowo|52.2174|17.6241|wielkopolskie|wrzesiński
+Kołaczyce|49.8074|21.4341|podkarpackie|jasielski
+Kołbaskowo|53.3364|14.4383|zachodniopomorskie|policki
+Kołbiel|52.0643|21.4815|mazowieckie|otwocki
+Kołczygłowy|54.2390|17.2315|pomorskie|bytowski
+Koło|52.2002|18.6386|wielkopolskie|kolski
+Kołobrzeg|54.1756|15.5834|zachodniopomorskie|kołobrzeski
+Kończyce|50.4258|22.1538|podkarpackie|niżański
+Kończyce Małe|49.8582|18.6296|śląskie|cieszyński
+Kończyce Wielkie|49.8351|18.6447|śląskie|cieszyński
+Końskie|51.1917|20.4061|świętokrzyskie|konecki
+Końskowola|51.4092|22.0517|lubelskie|puławski
+Kościan|52.0883|16.6487|wielkopolskie|kościański
+Kościelec|50.8971|19.2156|śląskie|częstochowski
+Kościelec|52.1743|18.5707|wielkopolskie|kolski
+Kościelisko|49.2907|19.8893|małopolskie|tatrzański
+Kościerzyna|54.1223|17.9812|pomorskie|kościerski
+Koźle|50.3356|18.1433|opolskie|kędzierzyńsko-kozielski
+Koźmin Wielkopolski|51.8271|17.4539|wielkopolskie|krotoszyński
+Koźminek|51.7987|18.3389|wielkopolskie|kaliski
+Kożuchów|51.7456|15.5949|lubuskie|nowosolski
+Kraczkowa|50.0380|22.1680|podkarpackie|łańcucki
+Krajenka|53.2976|16.9908|wielkopolskie|złotowski
+Krakowiec-Górki Zachodnie|54.3615|18.7506|pomorskie|Gdańsk
+Kraków|50.0614|19.9366|małopolskie|Kraków
+Kramarzówka|49.8603|22.5014|podkarpackie|jarosławski
+Kramsk|52.2647|18.4241|wielkopolskie|Koniński
+Krapkowice|50.4751|17.9654|opolskie|krapkowicki
+Krasiczyn|49.7764|22.6525|podkarpackie|przemyski
+Krasne|50.0563|22.0864|podkarpackie|rzeszowski
+Krasne|52.9240|20.9673|mazowieckie|przasnyski
+Krasnobród|50.5455|23.2131|lubelskie|zamojski
+Krasnopol|54.1161|23.2048|podlaskie|sejneński
+Krasnosielc|53.0338|21.1574|mazowieckie|makowski
+Krasnystaw|50.9846|23.1742|lubelskie|krasnostawski
+Krasocin|50.8887|20.1186|świętokrzyskie|włoszczowski
+Kraszewice|51.5187|18.2200|wielkopolskie|ostrzeszowski
+Kraśniczyn|50.9317|23.3493|lubelskie|krasnostawski
+Kraśnik|50.9236|22.2271|lubelskie|kraśnicki
+Krempna|49.5113|21.5004|podkarpackie|jasielski
+Krobia|51.7741|16.9824|wielkopolskie|gostyński
+Kroczyce|50.5618|19.5700|śląskie|zawierciański
+Krokowa|54.7792|18.1616|pomorskie|pucki
+Krosno|49.6887|21.7706|podkarpackie|Krosno
+Krosno|52.2236|16.8325|wielkopolskie|poznański
+Krosno Odrzańskie|52.0549|15.0988|lubuskie|krośnieński
+Krotoszyn|51.6987|17.4374|wielkopolskie|krotoszyński
+Krościenko Wyżne|49.6795|21.8290|podkarpackie|krośnieński
+Krościenko nad Dunajcem|49.4408|20.4262|małopolskie|nowotarski
+Krośnica|49.4479|20.3396|małopolskie|nowotarski
+Krośnice|51.4764|17.3592|dolnośląskie|milicki
+Krośniewice|52.2559|19.1704|łódzkie|kutnowski
+Kruklanki|54.0885|21.9223|warmińsko-mazurskie|giżycki
+Krupski Młyn|50.5734|18.6225|śląskie|tarnogórski
+Kruszwica|52.6756|18.3313|kujawsko-pomorskie|inowrocławski
+Krynica Morska|54.3805|19.4441|pomorskie|nowodworski
+Krynica-Zdrój|49.4222|20.9594|małopolskie|nowosądecki
+Krynice|50.5876|23.3816|lubelskie|tomaszowski
+Krynki|53.2644|23.7730|podlaskie|sokólski
+Kryry|50.0167|18.8057|śląskie|pszczyński
+Kryspinów|50.0438|19.7982|małopolskie|krakowski
+Krzanowice|50.0182|18.1225|śląskie|raciborski
+Krzczonów|49.7381|19.9182|małopolskie|myślenicki
+Krzczonów|51.0073|22.7110|lubelskie|lubelski
+Krzeczowice|49.9892|22.4638|podkarpackie|przeworski
+Krzeczów|49.9888|20.4878|małopolskie|bocheński
+Krzemienica|50.0621|22.1805|podkarpackie|łańcucki
+Krzemieniewo|51.8591|16.8335|wielkopolskie|leszczyński
+Krzepice|50.9706|18.7289|śląskie|kłobucki
+Krzeszowice|50.1425|19.6322|małopolskie|krakowski
+Krzeszyce|52.5833|15.0071|lubuskie|sulęciński
+Krzeszów|49.7591|19.4891|małopolskie|suski
+Krzeszów|50.4038|22.3424|podkarpackie|niżański
+Krzeszów|50.7343|16.0699|dolnośląskie|kamiennogórski
+Krzyki|51.0709|16.9947|dolnośląskie|Wrocław
+Krzyki-Partynice|51.0641|17.0019|dolnośląskie|Wrocław
+Krzykosy|52.1104|17.3741|wielkopolskie|średzki
+Krzymów|52.1896|18.4311|wielkopolskie|Koniński
+Krzynowłoga Mała|53.1577|20.7858|mazowieckie|przasnyski
+Krzyszkowice|49.8835|19.9229|małopolskie|myślenicki
+Krzywaczka|49.8935|19.8322|małopolskie|myślenicki
+Krzywcza|49.7989|22.5455|podkarpackie|przemyski
+Krzywda|51.7952|22.1999|lubelskie|łukowski
+Krzywiń|51.9630|16.8198|wielkopolskie|kościański
+Krzyż Wielkopolski|52.8810|16.0112|wielkopolskie|czarnkowsko-trzcianecki
+Krzyżanowice|49.9825|18.2685|śląskie|raciborski
+Krzyżanów|52.1841|19.4562|łódzkie|kutnowski
+Krzyżowa|49.5924|19.3447|śląskie|żywiecki
+Krzyżowice|49.9853|18.6728|śląskie|pszczyński
+Krzęcin|49.9432|19.7416|małopolskie|krakowski
+Krzęcin|53.0816|15.4901|zachodniopomorskie|choszczeński
+Ksawerów|51.6829|19.4028|łódzkie|pabianicki
+Książ Wielkopolski|52.0617|17.2395|wielkopolskie|śremski
+Książenice|50.1552|18.5993|śląskie|rybnicki
+Książki|53.3298|19.0703|kujawsko-pomorskie|wąbrzeski
+Księże|51.0752|17.0862|dolnośląskie|Wrocław
+Księże Małe-Księże Wielkie|51.0729|17.0888|dolnośląskie|Wrocław
+Księżomierz|50.9085|21.9897|lubelskie|kraśnicki
+Księżpol|50.4232|22.7353|lubelskie|biłgorajski
+Kuczbork-Osada|53.0862|20.0478|mazowieckie|żuromiński
+Kudowa-Zdrój|50.4430|16.2440|dolnośląskie|kłodzki
+Kuków|49.7325|19.4849|małopolskie|suski
+Kunice|51.2223|16.2481|dolnośląskie|legnicki
+Kunice Żarskie|51.5994|15.1649|lubuskie|żarski
+Kunów|50.9616|21.2806|świętokrzyskie|ostrowiecki
+Kup|50.8066|17.8835|opolskie|opolski
+Kuryłówka|50.2998|22.4660|podkarpackie|leżajski
+Kurzętnik|53.3986|19.5786|warmińsko-mazurskie|nowomiejski
+Kurów|51.3894|22.1864|lubelskie|puławski
+Kutno|52.2306|19.3641|łódzkie|kutnowski
+Kuślin|52.3639|16.3154|wielkopolskie|nowotomyski
+Kuźnia Raciborska|50.2006|18.3115|śląskie|raciborski
+Kuźnica|53.5109|23.6495|podlaskie|sokólski
+Kuźniki|51.1249|16.9509|dolnośląskie|Wrocław
+Kwaczała|50.0641|19.4921|małopolskie|chrzanowski
+Kwidzyn|53.7249|18.9311|pomorskie|kwidzyński
+Kwilcz|52.5551|16.0856|wielkopolskie|międzychodzki
+Kórnik|52.2477|17.0895|wielkopolskie|poznański
+Kąty Wrocławskie|51.0310|16.7677|dolnośląskie|wrocławski
+Kędzierzyn-Koźle|50.3498|18.2261|opolskie|kędzierzyńsko-kozielski
+Kępice|54.2411|16.8897|pomorskie|słupski
+Kępie Żaleszańskie|50.6398|21.8813|podkarpackie|stalowowolski
+Kępno|51.2784|17.9891|wielkopolskie|kępiński
+Kęsowo|53.5587|17.7158|kujawsko-pomorskie|tucholski
+Kętrzyn|54.0768|21.3753|warmińsko-mazurskie|kętrzyński
+Kęty|49.8821|19.2233|małopolskie|oświęcimski
+Kłaj|49.9925|20.2990|małopolskie|wielicki
+Kłecko|52.6318|17.4307|wielkopolskie|gnieźnieński
+Kłobuck|50.9008|18.9367|śląskie|kłobucki
+Kłoczew|51.7213|21.9649|lubelskie|rycki
+Kłodawa|52.2545|18.9135|wielkopolskie|kolski
+Kłodawa|52.7859|15.2145|lubuskie|gorzowski
+Kłodzko|50.4349|16.6614|dolnośląskie|kłodzki
+Kłomnice|50.9216|19.3568|śląskie|częstochowski
+Lachowice|49.7156|19.4746|małopolskie|suski
+Laliki|49.5345|19.0055|śląskie|żywiecki
+Lanckorona|49.8450|19.7158|małopolskie|wadowicki
+Lasek|49.5088|19.9808|małopolskie|nowotarski
+Laskowa|49.7615|20.4505|małopolskie|limanowski
+Laszki|50.0202|22.9000|podkarpackie|jarosławski
+Latowicz|52.0264|21.8083|mazowieckie|miński
+Lecka|49.8786|22.0137|podkarpackie|rzeszowski
+Legionowo|52.4015|20.9266|mazowieckie|legionowski
+Legnica|51.2101|16.1619|dolnośląskie|Legnica
+Legnickie Pole|51.1442|16.2421|dolnośląskie|legnicki
+Lelkowo|54.3246|20.2248|warmińsko-mazurskie|braniewski
+Lelów|50.6833|19.6256|śląskie|częstochowski
+Lesko|49.4701|22.3304|podkarpackie|leski
+Leszczyny|49.7987|19.0625|śląskie|Bielsko-Biała
+Leszno|51.8403|16.5749|wielkopolskie|Leszno
+Leszno|52.2580|20.5912|mazowieckie|warszawski zachodni
+Lesznowola|52.0909|20.9348|mazowieckie|piaseczyński
+Letnica|54.3921|18.6475|pomorskie|Gdańsk
+Lewin Brzeski|50.7487|17.6169|opolskie|brzeski
+Lewin Kłodzki|50.4056|16.2910|dolnośląskie|kłodzki
+Leńcze|49.8989|19.7354|małopolskie|wadowicki
+Leśna|49.6704|19.1276|śląskie|żywiecki
+Leśna|51.0243|15.2641|dolnośląskie|lubański
+Leśna Podlaska|52.1332|23.0279|lubelskie|bialski
+Leśnica|49.4009|20.0600|małopolskie|tatrzański
+Leśnica|50.4308|18.1868|opolskie|strzelecki
+Leśnica-Ratyń-Pustki|51.1423|16.8477|dolnośląskie|Wrocław
+Leżajsk|50.2626|22.4193|podkarpackie|leżajski
+Lgota Wielka|51.1490|19.3273|łódzkie|radomszczański
+Libertów|49.9724|19.8946|małopolskie|krakowski
+Libiąż|50.1040|19.3157|małopolskie|chrzanowski
+Licheń Stary|52.3123|18.3551|wielkopolskie|Koniński
+Lidzbark|53.2628|19.8266|warmińsko-mazurskie|działdowski
+Lidzbark Warmiński|54.1259|20.5795|warmińsko-mazurskie|lidzbarski
+Ligota|49.8986|18.9509|śląskie|Bielski
+Limanowa|49.7059|20.4220|małopolskie|limanowski
+Linia|54.4514|17.9345|pomorskie|wejherowski
+Liniewo|54.0766|18.2267|pomorskie|kościerski
+Lipa Piotrowska|51.1742|16.9940|dolnośląskie|Wrocław
+Lipce Reymontowskie|51.8986|19.9417|łódzkie|skierniewicki
+Lipiany|53.0034|14.9692|zachodniopomorskie|pyrzycki
+Lipie|51.0126|18.7966|śląskie|kłobucki
+Lipinki|49.6730|21.2929|małopolskie|gorlicki
+Lipinki Łużyckie|51.6395|14.9987|lubuskie|żarski
+Lipka|53.4960|17.2508|wielkopolskie|złotowski
+Lipkowo|54.0007|22.5619|warmińsko-mazurskie|olecki
+Lipnica|50.2894|21.8881|podkarpackie|kolbuszowski
+Lipnica|53.9962|17.4070|pomorskie|bytowski
+Lipnica Mała|49.5151|19.6350|małopolskie|nowotarski
+Lipnica Wielka|49.4740|19.6388|małopolskie|nowotarski
+Lipnica Wielka|49.7049|20.8684|małopolskie|nowosądecki
+Lipnik|49.7890|20.0846|małopolskie|myślenicki
+Lipnik|49.8233|19.0747|śląskie|Bielsko-Biała
+Lipnik|50.7298|21.4939|świętokrzyskie|opatowski
+Lipno|51.9172|16.5671|wielkopolskie|leszczyński
+Lipno|52.8444|19.1785|kujawsko-pomorskie|lipnowski
+Lipowa|49.6757|19.0940|śląskie|żywiecki
+Lipowiec Kościelny|53.1046|20.1764|mazowieckie|mławski
+Lipsk|53.7331|23.4022|podlaskie|augustowski
+Lipsko|51.1595|21.6493|mazowieckie|lipski
+Lipusz|54.0981|17.7845|pomorskie|kościerski
+Lisewo|53.2958|18.6871|kujawsko-pomorskie|chełmiński
+Lisewo Malborskie|54.0966|18.8293|pomorskie|malborski
+Lisia Góra|50.0804|21.0440|małopolskie|tarnowski
+Lisków|51.8331|18.3979|wielkopolskie|kaliski
+Liszki|50.0388|19.7684|małopolskie|krakowski
+Liw|52.3751|21.9677|mazowieckie|węgrowski
+Lniano|53.5280|18.2127|kujawsko-pomorskie|świecki
+Lubaczów|50.1570|23.1234|podkarpackie|lubaczowski
+Lubanie|52.7469|18.9194|kujawsko-pomorskie|włocławski
+Lubartów|51.4603|22.6095|lubelskie|lubartowski
+Lubasz|52.8521|16.5234|wielkopolskie|czarnkowsko-trzcianecki
+Lubawa|53.5043|19.7497|warmińsko-mazurskie|iławski
+Lubawka|50.7046|16.0003|dolnośląskie|kamiennogórski
+Lubań|51.1201|15.2877|dolnośląskie|lubański
+Lubenia|49.9308|21.9266|podkarpackie|rzeszowski
+Lubiana|54.1140|17.8701|pomorskie|kościerski
+Lubichowo|53.8514|18.3990|pomorskie|starogardzki
+Lubicz Dolny|53.0315|18.7456|kujawsko-pomorskie|Toruński
+Lubicz Górny|53.0269|18.7710|kujawsko-pomorskie|Toruński
+Lubiewo|53.4654|18.0299|kujawsko-pomorskie|tucholski
+Lubień|49.7192|19.9785|małopolskie|myślenicki
+Lubień Kujawski|52.4057|19.1644|kujawsko-pomorskie|włocławski
+Lubin|51.4009|16.2015|dolnośląskie|lubiński
+Lubiszyn|52.7807|14.9479|lubuskie|gorzowski
+Lublewo Gdańskie|54.2846|18.5039|pomorskie|gdański
+Lublin|51.2506|22.5701|lubelskie|Lublin
+Lubliniec|50.6690|18.6844|śląskie|lubliniecki
+Lubniewice|52.5164|15.2500|lubuskie|sulęciński
+Lubochnia|51.6079|20.0539|łódzkie|tomaszowski
+Lubomia|50.0397|18.3082|śląskie|wodzisławski
+Lubomierz|49.6085|20.2021|małopolskie|limanowski
+Lubomierz|51.0128|15.5097|dolnośląskie|lwówecki
+Lubomino|54.0668|20.2396|warmińsko-mazurskie|lidzbarski
+Lubowidz|53.1187|19.8459|mazowieckie|żuromiński
+Luboń|52.3471|16.8927|wielkopolskie|poznański
+Lubraniec|52.5418|18.8325|kujawsko-pomorskie|włocławski
+Lubrza|50.3363|17.6264|opolskie|prudnicki
+Lubrza|52.3042|15.4432|lubuskie|świebodziński
+Lubsko|51.7847|14.9720|lubuskie|żarski
+Lubsza|50.9159|17.5217|opolskie|brzeski
+Lubycza Królewska|50.3410|23.5194|lubelskie|tomaszowski
+Ludwikowice Kłodzkie|50.6246|16.4605|dolnośląskie|kłodzki
+Ludwin|51.3460|22.9058|lubelskie|łęczyński
+Ludźmierz|49.4666|19.9825|małopolskie|nowotarski
+Luszowice|50.1741|19.4043|małopolskie|chrzanowski
+Lutocin|52.9815|19.7665|mazowieckie|żuromiński
+Lutomiersk|51.7538|19.2110|łódzkie|pabianicki
+Lutoryż|49.9671|21.9124|podkarpackie|rzeszowski
+Lutowiska|49.2532|22.6925|podkarpackie|bieszczadzki
+Lututów|51.3703|18.4348|łódzkie|wieruszowski
+Luzino|54.5660|18.1091|pomorskie|wejherowski
+Lwówek|52.4480|16.1811|wielkopolskie|nowotomyski
+Lwówek Śląski|51.1107|15.5858|dolnośląskie|lwówecki
+Lyski|50.1199|18.3915|śląskie|rybnicki
+Lądek|52.2093|17.9299|wielkopolskie|słupecki
+Lądek-Zdrój|50.3437|16.8795|dolnośląskie|kłodzki
+Lębork|54.5392|17.7501|pomorskie|lęborski
+Lędziny|50.1426|19.1315|śląskie|bieruńsko-lędziński
+Maciejowice|51.6922|21.5534|mazowieckie|garwoliński
+Majdan Królewski|50.3794|21.7462|podkarpackie|kolbuszowski
+Maków|51.9470|20.0521|łódzkie|skierniewicki
+Maków Mazowiecki|52.8649|21.1005|mazowieckie|makowski
+Maków Podhalański|49.7301|19.6771|małopolskie|suski
+Malanów|51.9536|18.3913|wielkopolskie|turecki
+Malbork|54.0359|19.0266|pomorskie|malborski
+Malczyce|51.2204|16.4936|dolnośląskie|średzki
+Malec|49.9211|19.2453|małopolskie|oświęcimski
+Malta|52.6039|15.0291|lubuskie|sulęciński
+Manasterz|49.9352|22.3460|podkarpackie|przeworski
+Maniowy|49.4598|20.2645|małopolskie|nowotarski
+Marciszów|50.8447|16.0212|dolnośląskie|kamiennogórski
+Margonin|52.9734|17.0946|wielkopolskie|chodzieski
+Marianowo|53.3829|15.2665|zachodniopomorskie|stargardzki
+Marki|52.3207|21.1047|mazowieckie|wołomiński
+Markowa|50.0263|22.3316|podkarpackie|łańcucki
+Markuszów|51.3746|22.2580|lubelskie|puławski
+Markłowice|50.0170|18.5210|śląskie|wodzisławski
+Marszowice|51.1720|16.8844|dolnośląskie|Wrocław
+Maszewo|52.0690|14.9055|lubuskie|krośnieński
+Maszewo|53.4962|15.0617|zachodniopomorskie|goleniowski
+Maszewo Duże|52.5803|19.6290|mazowieckie|płocki
+Maszkienice|49.9892|20.6866|małopolskie|brzeski
+Masłów|50.9006|20.7232|świętokrzyskie|kielecki
+Matarnia|54.3856|18.4728|pomorskie|Gdańsk
+Mazańcowice|49.8580|18.9771|śląskie|Bielski
+Mała Wieś|52.4578|20.1022|mazowieckie|płocki
+Małdyty|53.9198|19.7440|warmińsko-mazurskie|ostródzki
+Małkinia Górna|52.6922|22.0284|mazowieckie|ostrowski
+Małogoszcz|50.8121|20.2641|świętokrzyskie|jędrzejowski
+Małomice|51.5560|15.4500|lubuskie|żagański
+Mały Płock|53.3038|22.0284|podlaskie|kolneński
+Maślice|51.1577|16.9272|dolnośląskie|Wrocław
+Maślice Małe|51.1494|16.9419|dolnośląskie|Wrocław
+Maślice Wielkie|51.1633|16.9284|dolnośląskie|Wrocław
+Medyka|49.8053|22.9223|podkarpackie|przemyski
+Meszna|49.7457|19.0556|śląskie|Bielski
+Mełgiew|51.2252|22.7841|lubelskie|świdnicki
+Miasteczko Krajeńskie|53.0978|17.0048|wielkopolskie|pilski
+Miasteczko Śląskie|50.5026|18.9395|śląskie|tarnogórski
+Miastko|54.0028|16.9826|pomorskie|bytowski
+Miastków Kościelny|51.8841|21.8253|mazowieckie|garwoliński
+Michalowo|53.7259|19.3720|warmińsko-mazurskie|iławski
+Michałowice|50.1590|19.9804|małopolskie|krakowski
+Michałowice|52.1743|20.8809|mazowieckie|pruszkowski
+Michałowo|53.0349|23.6100|podlaskie|białostocki
+Michałów|50.4954|20.4618|świętokrzyskie|pińczowski
+Michałów|50.5471|23.6036|lubelskie|tomaszowski
+Michałów|50.7373|23.0230|lubelskie|zamojski
+Michałów-Reginów|52.4171|20.9659|mazowieckie|legionowski
+Michów|51.5257|22.3144|lubelskie|lubartowski
+Miechów|50.3565|20.0279|małopolskie|miechowski
+Miechów Charsznica|50.3960|19.9503|małopolskie|miechowski
+Miedziana Góra|50.9368|20.5510|świętokrzyskie|kielecki
+Miedzichowo|52.3758|15.9588|wielkopolskie|nowotomyski
+Miedzna|52.4678|22.0895|mazowieckie|węgrowski
+Miedzno|50.9699|18.9811|śląskie|kłobucki
+Miedźna|49.9823|19.0488|śląskie|pszczyński
+Miejsce Piastowe|49.6344|21.7873|podkarpackie|krośnieński
+Miejska Górka|51.6557|16.9583|wielkopolskie|rawicki
+Mielec|50.2871|21.4239|podkarpackie|mielecki
+Mieleszyn|52.6687|17.4978|wielkopolskie|gnieźnieński
+Mielno|54.2609|16.0621|zachodniopomorskie|koszaliński
+Mieroszów|50.6659|16.1888|dolnośląskie|wałbrzyski
+Mierzyn|53.4300|14.4653|zachodniopomorskie|policki
+Mierzęcice|50.4450|19.1293|śląskie|będziński
+Mieszka I|49.8267|19.0272|śląskie|Bielsko-Biała
+Mieszkowice|52.7873|14.4935|zachodniopomorskie|gryfiński
+Mieścisko|52.7436|17.3321|wielkopolskie|wągrowiecki
+Mikołajki|53.8029|21.5701|warmińsko-mazurskie|mrągowski
+Mikołajki Pomorskie|53.8513|19.1657|pomorskie|sztumski
+Mikołów|50.1710|18.9041|śląskie|mikołowski
+Mikstat|51.5324|17.9738|wielkopolskie|ostrzeszowski
+Mikuszowice|49.7811|19.0529|śląskie|Bielsko-Biała
+Mikuszowice Krakowskie|49.7893|19.0760|śląskie|Bielsko-Biała
+Milanów|51.7037|22.8883|lubelskie|parczewski
+Milanówek|52.1188|20.6715|mazowieckie|grodziski
+Milejczyce|52.5197|23.1321|podlaskie|siemiatycki
+Milejów|51.2323|22.9244|lubelskie|łęczyński
+Milicz|51.5277|17.2714|dolnośląskie|milicki
+Milówka|49.5554|19.0907|śląskie|żywiecki
+Mircze|50.6516|23.8960|lubelskie|hrubieszowski
+Mirków|51.1611|17.1703|dolnośląskie|wrocławski
+Mirocin|50.0424|22.5560|podkarpackie|przeworski
+Mirosławiec|53.3407|16.0879|zachodniopomorskie|wałecki
+Mirsk|50.9705|15.3857|dolnośląskie|lwówecki
+Mirzec|51.1347|21.0571|świętokrzyskie|starachowicki
+Mirów|51.1972|21.0329|mazowieckie|szydłowiecki
+Miączyn|50.7383|23.5013|lubelskie|zamojski
+Międzybrodzie Bialskie|49.7875|19.1974|śląskie|żywiecki
+Międzybórz|51.3963|17.6661|dolnośląskie|oleśnicki
+Międzychód|52.5988|15.8970|wielkopolskie|międzychodzki
+Międzylesie|50.1478|16.6671|dolnośląskie|kłodzki
+Międzylesie|52.1449|15.3828|lubuskie|świebodziński
+Międzyrzec Podlaski|51.9864|22.7825|lubelskie|bialski
+Międzyrzecz|52.4446|15.5780|lubuskie|międzyrzecki
+Międzyrzecze Dolne|49.8548|18.9538|śląskie|Bielski
+Międzyrzecze Górne|49.8441|18.9416|śląskie|Bielski
+Międzyzdroje|53.9292|14.4510|zachodniopomorskie|kamieński
+Miękinia|50.1556|19.6087|małopolskie|krakowski
+Miękinia|51.1884|16.7359|dolnośląskie|średzki
+Miętne|51.9213|21.5746|mazowieckie|garwoliński
+Miłakowo|54.0092|20.0712|warmińsko-mazurskie|ostródzki
+Miłkowice|51.2560|16.0723|dolnośląskie|legnicki
+Miłomłyn|53.7645|19.8380|warmińsko-mazurskie|ostródzki
+Miłoradz|54.0139|18.9185|pomorskie|malborski
+Miłosław|52.2032|17.4896|wielkopolskie|wrzesiński
+Mińsk Mazowiecki|52.1793|21.5725|mazowieckie|miński
+Mnich|49.8894|18.8072|śląskie|cieszyński
+Mników|50.0604|19.7260|małopolskie|krakowski
+Mniszków|51.3702|20.0391|łódzkie|opoczyński
+Mniów|51.0122|20.4843|świętokrzyskie|kielecki
+Mochowo|52.7657|19.5559|mazowieckie|sierpecki
+Modliborzyce|50.7542|22.3295|lubelskie|janowski
+Modlnica|50.1296|19.8646|małopolskie|krakowski
+Modlniczka|50.1174|19.8553|małopolskie|krakowski
+Mogielnica|51.6943|20.7223|mazowieckie|grójecki
+Mogilany|49.9389|19.8897|małopolskie|krakowski
+Mogilno|52.6581|17.9558|kujawsko-pomorskie|mogileński
+Mokobody|52.2652|22.1118|mazowieckie|siedlecki
+Mokotów|52.1934|21.0349|mazowieckie|Warszawa
+Mokrsko|51.1790|18.4888|łódzkie|wieluński
+Morawica|50.7468|20.6176|świętokrzyskie|kielecki
+Mordy|52.2116|22.5173|mazowieckie|siedlecki
+Moryń|52.8577|14.3930|zachodniopomorskie|gryfiński
+Morąg|53.9171|19.9260|warmińsko-mazurskie|ostródzki
+Mosina|52.2454|16.8471|wielkopolskie|poznański
+Mosty|53.5480|14.9563|zachodniopomorskie|goleniowski
+Mosty|54.6120|18.4963|pomorskie|pucki
+Moszczanka|50.3002|17.4911|opolskie|prudnicki
+Moszczenica|49.7367|21.0924|małopolskie|gorlicki
+Moszczenica|51.5030|19.7199|łódzkie|piotrkowski
+Mońki|53.4050|22.7979|podlaskie|moniecki
+Mrocza|53.2431|17.6041|kujawsko-pomorskie|nakielski
+Mrozy|52.0198|20.3670|mazowieckie|żyrardowski
+Mrozy|52.1661|21.8026|mazowieckie|miński
+Mrozów|51.1882|16.7883|dolnośląskie|średzki
+Mrzezino|54.6538|18.4303|pomorskie|pucki
+Mrzeżyno|54.1438|15.2914|zachodniopomorskie|gryficki
+Mrągowo|53.8644|21.3051|warmińsko-mazurskie|mrągowski
+Mstów|50.8297|19.2855|śląskie|częstochowski
+Mszana|49.9694|18.5279|śląskie|wodzisławski
+Mszana Dolna|49.6743|20.0799|małopolskie|limanowski
+Mszana Górna|49.6620|20.0973|małopolskie|limanowski
+Mszczonów|51.9742|20.5208|mazowieckie|żyrardowski
+Muchobór Mały|51.1089|16.9686|dolnośląskie|Wrocław
+Muchobór Wielki|51.0974|16.9448|dolnośląskie|Wrocław
+Murcki|50.2004|19.0435|śląskie|Katowice
+Murowana Goślina|52.5746|17.0093|wielkopolskie|poznański
+Murzasichle|49.3021|20.0401|małopolskie|tatrzański
+Murów|50.8631|17.9456|opolskie|opolski
+Muszyna|49.3566|20.8972|małopolskie|nowosądecki
+Mykanów|50.9236|19.2005|śląskie|częstochowski
+Mysiadło|52.1022|21.0186|mazowieckie|piaseczyński
+Myszków|50.5752|19.3246|śląskie|myszkowski
+Myszyniec|53.3805|21.3496|mazowieckie|ostrołęcki
+Mysłakowice|50.8412|15.7789|dolnośląskie|jeleniogórski
+Mysłowice|50.2075|19.1667|śląskie|Mysłowice
+Myślachowice|50.1851|19.4812|małopolskie|chrzanowski
+Myślenice|49.8338|19.9383|małopolskie|myślenicki
+Myślibórz|52.9238|14.8679|zachodniopomorskie|myśliborski
+Mędrzechów|50.2822|20.9475|małopolskie|dąbrowski
+Mętków|50.0525|19.3753|małopolskie|chrzanowski
+Mława|53.1128|20.3841|mazowieckie|mławski
+Młodzieszyn|52.2995|20.2002|mazowieckie|sochaczewski
+Młynary|54.1869|19.7215|warmińsko-mazurskie|elbląski
+Młynarze|52.9542|21.4114|mazowieckie|makowski
+Młyniska|54.3770|18.6340|pomorskie|Gdańsk
+Nadarzyn|52.0944|20.8078|mazowieckie|pruszkowski
+Nadodrze|51.1254|17.0307|dolnośląskie|Wrocław
+Nagłowice|50.6784|20.1066|świętokrzyskie|jędrzejowski
+Nakło|50.4369|18.9106|śląskie|tarnogórski
+Nakło|50.5797|18.1182|opolskie|opolski
+Nakło nad Notecią|53.1421|17.6018|kujawsko-pomorskie|nakielski
+Namysłów|51.0759|17.7228|opolskie|namysłowski
+Naprawa|49.6466|19.8792|małopolskie|suski
+Narew|52.9142|23.5198|podlaskie|hajnowski
+Narol|50.3492|23.3268|podkarpackie|lubaczowski
+Naruszewo|52.5269|20.3516|mazowieckie|płoński
+Nasielsk|52.5889|20.8055|mazowieckie|nowodworski
+Nawojowa|49.5669|20.7393|małopolskie|nowosądecki
+Nałęczów|51.2858|22.2154|lubelskie|puławski
+Nekla|52.3650|17.4133|wielkopolskie|wrzesiński
+Neuhof|54.1164|20.5441|warmińsko-mazurskie|lidzbarski
+Nidek|49.9049|19.3246|małopolskie|wadowicki
+Nidzica|53.3605|20.4275|warmińsko-mazurskie|nidzicki
+Niebieszczany|49.5035|22.1565|podkarpackie|sanocki
+Niebocko|49.6777|22.1048|podkarpackie|brzozowski
+Nieborów|52.0777|20.0690|łódzkie|
+Niebylec|49.8567|21.9035|podkarpackie|strzyżowski
+Niechanowo|52.4653|17.6781|wielkopolskie|gnieźnieński
+Niechobrz|49.9947|21.8782|podkarpackie|rzeszowski
+Niedobczyce|50.0654|18.4953|śląskie|Rybnik
+Niedomice|50.1074|20.8955|małopolskie|tarnowski
+Niedrzwica Duża|51.1146|22.3891|lubelskie|lubelski
+Niedzica|49.4101|20.3027|małopolskie|nowotarski
+Niedźwiada|49.9894|21.5216|podkarpackie|ropczycko-sędziszowski
+Niedźwiada|51.5441|22.6914|lubelskie|lubartowski
+Niedźwiedź|49.6210|20.0779|małopolskie|limanowski
+Niegowonice|50.3891|19.4226|śląskie|zawierciański
+Nielisz|50.8007|23.0445|lubelskie|zamojski
+Niemce|51.3616|22.6394|lubelskie|lubelski
+Niemcza|50.7201|16.8357|dolnośląskie|dzierżoniowski
+Niemodlin|50.6420|17.6193|opolskie|opolski
+Nienadowa|49.8290|22.4270|podkarpackie|przemyski
+Nieporęt|52.4315|21.0321|mazowieckie|legionowski
+Niepołomice|50.0407|20.2226|małopolskie|wielicki
+Nieszawa|52.8345|18.8992|kujawsko-pomorskie|aleksandrowski
+Nisko|50.5199|22.1397|podkarpackie|niżański
+Niwiska|50.2249|21.6304|podkarpackie|kolbuszowski
+Nowa Dęba|50.4297|21.7508|podkarpackie|tarnobrzeski
+Nowa Góra|50.1731|19.5912|małopolskie|krakowski
+Nowa Ruda|50.5801|16.5016|dolnośląskie|kłodzki
+Nowa Sarzyna|50.3209|22.3446|podkarpackie|leżajski
+Nowa Sól|51.8033|15.7170|lubuskie|nowosolski
+Nowa Słupia|50.8643|21.0905|świętokrzyskie|kielecki
+Nowa Wieś|49.9075|19.2165|małopolskie|oświęcimski
+Nowa Wieś Lęborska|54.5588|17.7276|pomorskie|lęborski
+Nowa Wieś Wielka|52.9716|18.0904|kujawsko-pomorskie|bydgoski
+Nowa Wola|52.0928|20.9720|mazowieckie|piaseczyński
+Nowe|53.6491|18.7272|kujawsko-pomorskie|świecki
+Nowe Brzesko|50.1322|20.3766|małopolskie|proszowicki
+Nowe Grocholice|52.1592|20.9111|mazowieckie|pruszkowski
+Nowe Lipiny|52.3579|21.2712|mazowieckie|wołomiński
+Nowe Miasteczko|51.6910|15.7317|lubuskie|nowosolski
+Nowe Miasto|52.6569|20.6284|mazowieckie|płoński
+Nowe Miasto Lubawskie|53.4208|19.5952|warmińsko-mazurskie|nowomiejski
+Nowe Miasto nad Pilicą|51.6181|20.5762|mazowieckie|grójecki
+Nowe Miasto nad Wartą|52.0901|17.4111|wielkopolskie|średzki
+Nowe Ostrowy|52.3032|19.1922|łódzkie|kutnowski
+Nowe Sioło|50.2319|23.1588|podkarpackie|lubaczowski
+Nowe Skalmierzyce|51.7104|17.9934|wielkopolskie|ostrowski
+Nowe Warpno|53.7226|14.2896|zachodniopomorskie|policki
+Nowodwór|51.6390|22.1018|lubelskie|rycki
+Nowogard|53.6744|15.1163|zachodniopomorskie|goleniowski
+Nowogrodziec|51.1954|15.3985|dolnośląskie|bolesławiecki
+Nowogród|53.2270|21.8821|podlaskie|Łomżyński
+Nowogród Bobrzański|51.7986|15.2352|lubuskie|zielonogórski
+Nowogródek Pomorski|52.9115|15.0295|zachodniopomorskie|myśliborski
+Nowosielce|50.0575|22.4106|podkarpackie|przeworski
+Nowosielce-Gniewosz|49.5684|22.0695|podkarpackie|sanocki
+Nowy Duninów|52.5827|19.4800|mazowieckie|płocki
+Nowy Dwór|51.1147|16.9558|dolnośląskie|Wrocław
+Nowy Dwór Gdański|54.2131|19.1177|pomorskie|nowodworski
+Nowy Dwór Mazowiecki|52.4302|20.7165|mazowieckie|nowodworski
+Nowy Korczyn|50.3012|20.8076|świętokrzyskie|buski
+Nowy Port|54.4016|18.6677|pomorskie|Gdańsk
+Nowy Staw|54.1361|19.0091|pomorskie|malborski
+Nowy Sącz|49.6218|20.6971|małopolskie|
+Nowy Targ|49.4778|20.0323|małopolskie|nowotarski
+Nowy Tomyśl|52.3195|16.1284|wielkopolskie|nowotomyski
+Nowy Wiśnicz|49.9147|20.4611|małopolskie|bocheński
+Nowy Żmigród|49.6035|21.5238|podkarpackie|jasielski
+Nozdrzec|49.7732|22.1987|podkarpackie|brzozowski
+Nur|52.6683|22.3221|mazowieckie|ostrowski
+Nurzec-Stacja|52.4625|23.0857|podlaskie|siemiatycki
+Nysa|50.4738|17.3344|opolskie|nyski
+Nędza|50.1611|18.3110|śląskie|raciborski
+Obora|51.4184|16.1374|dolnośląskie|lubiński
+Oborniki|52.6474|16.8141|wielkopolskie|obornicki
+Oborniki Śląskie|51.3014|16.9147|dolnośląskie|trzebnicki
+Obrazów|50.6928|21.6504|świętokrzyskie|sandomierski
+Obrowo|52.9715|18.8786|kujawsko-pomorskie|Toruński
+Obryte|52.7163|21.2494|mazowieckie|pułtuski
+Obrzycko|52.7034|16.5281|wielkopolskie|szamotulski
+Obsza|50.3152|22.9569|lubelskie|biłgorajski
+Ochaby|49.8425|18.7689|śląskie|cieszyński
+Ochla|51.8790|15.4713|lubuskie|
+Ochojno|49.9526|19.9745|małopolskie|krakowski
+Ochota|52.2210|20.9853|mazowieckie|Warszawa
+Ochotnica Dolna|49.5268|20.3426|małopolskie|nowotarski
+Ochotnica Górna|49.5090|20.2426|małopolskie|nowotarski
+Odolanów|51.5742|17.6743|wielkopolskie|ostrowski
+Odrzechowa|49.5446|21.9761|podkarpackie|sanocki
+Odrzykoń|49.7406|21.7407|podkarpackie|krośnieński
+Odrzywół|51.5195|20.5556|mazowieckie|przysuski
+Ogrodzieniec|50.4518|19.5199|śląskie|zawierciański
+Ojrzeń|52.7657|20.5432|mazowieckie|ciechanowski
+Okocim|49.9489|20.6016|małopolskie|brzeski
+Okonek|53.5362|16.8516|wielkopolskie|złotowski
+Oksa|50.7287|20.1009|świętokrzyskie|jędrzejowski
+Olecko|54.0337|22.5070|warmińsko-mazurskie|olecki
+Olesno|50.2015|20.9258|małopolskie|dąbrowski
+Olesno|50.8770|18.4209|opolskie|oleski
+Oleszyce|50.1675|23.0348|podkarpackie|lubaczowski
+Oleśnica|50.4536|21.0646|świętokrzyskie|staszowski
+Oleśnica|51.2134|17.3899|dolnośląskie|oleśnicki
+Oliwa|54.4072|18.5536|pomorskie|Gdańsk
+Olkusz|50.2813|19.5650|małopolskie|olkuski
+Olszana|49.5675|20.5213|małopolskie|nowosądecki
+Olszanica|49.4774|22.4438|podkarpackie|leski
+Olszanica|51.2067|15.8004|dolnośląskie|złotoryjski
+Olszanka|50.7951|17.4789|opolskie|brzeski
+Olsztyn|50.7518|19.2674|śląskie|częstochowski
+Olsztyn|53.7838|20.4927|warmińsko-mazurskie|Olsztyn
+Olsztynek|53.5837|20.2847|warmińsko-mazurskie|olsztyński
+Olszyna|51.0671|15.3723|dolnośląskie|lubański
+Olszynka|54.3375|18.6673|pomorskie|Gdańsk
+Olszówka|49.6146|20.0288|małopolskie|limanowski
+Olszówka|52.1903|18.8626|wielkopolskie|kolski
+Olza|49.9539|18.3391|śląskie|wodzisławski
+Opalenica|52.3089|16.4128|wielkopolskie|nowotomyski
+Opatowiec|50.2431|20.7235|świętokrzyskie|kazimierski
+Opatów|50.8006|21.4254|świętokrzyskie|opatowski
+Opatów|50.9557|18.8194|śląskie|kłobucki
+Opatów|51.2146|18.1461|wielkopolskie|kępiński
+Opatówek|51.7399|18.2165|wielkopolskie|kaliski
+Opinogóra Górna|52.9055|20.7178|mazowieckie|ciechanowski
+Opoczno|51.3757|20.2783|łódzkie|opoczyński
+Opole|50.6712|17.9260|opolskie|Opole
+Opole Lubelskie|51.1478|21.9690|lubelskie|opolski
+Oporów|52.2645|19.5642|łódzkie|kutnowski
+Orchowo|52.5094|18.0158|wielkopolskie|słupecki
+Orla|52.7055|23.3321|podlaskie|bielski
+Orle|54.6402|18.1706|pomorskie|wejherowski
+Orneta|54.1148|20.1333|warmińsko-mazurskie|lidzbarski
+Ornontowice|50.1938|18.7543|śląskie|mikołowski
+Orońsko|51.3134|20.9907|mazowieckie|szydłowiecki
+Orunia Górna-Gdańsk Południe|54.3249|18.6157|pomorskie|Gdańsk
+Orunia-Św. Wojciech-Lipce|54.3147|18.6368|pomorskie|Gdańsk
+Orzech|50.4274|18.9228|śląskie|tarnogórski
+Orzechówka|49.7308|21.9452|podkarpackie|brzozowski
+Orzesze|50.1559|18.7792|śląskie|mikołowski
+Orzysz|53.8097|21.9481|warmińsko-mazurskie|piski
+Orły|49.8711|22.8030|podkarpackie|przemyski
+Osie|53.5992|18.3437|kujawsko-pomorskie|świecki
+Osieck|51.9665|21.4191|mazowieckie|otwocki
+Osieczany|49.8425|19.9821|małopolskie|myślenicki
+Osieczna|51.9042|16.6786|wielkopolskie|leszczyński
+Osiedle Henrykowskie|51.0900|17.0529|dolnośląskie|Wrocław
+Osiedle Kosmonautów|51.1275|16.9619|dolnośląskie|Wrocław
+Osiedle Powstańców Śląskich|51.0929|17.0206|dolnośląskie|Wrocław
+Osiedle-Nowiny|50.8177|20.5412|świętokrzyskie|Kielce
+Osiek|49.9507|19.2644|małopolskie|oświęcimski
+Osiek|50.2435|19.6005|małopolskie|olkuski
+Osiek|50.5200|21.4419|świętokrzyskie|staszowski
+Osiek|51.3672|16.2338|dolnośląskie|lubiński
+Osiek|52.9263|18.8076|kujawsko-pomorskie|Toruński
+Osiek|53.7223|18.4905|pomorskie|starogardzki
+Osiek Jasielski|49.6378|21.4884|podkarpackie|jasielski
+Osiek Mały|52.2763|18.6023|wielkopolskie|kolski
+Osiek nad Notecią|53.1203|17.2910|wielkopolskie|pilski
+Osielec|49.6808|19.7824|małopolskie|suski
+Osielsko|53.1850|18.0842|kujawsko-pomorskie|bydgoski
+Osina|53.6047|15.0123|zachodniopomorskie|goleniowski
+Osięciny|52.6293|18.7221|kujawsko-pomorskie|radziejowski
+Osjaków|51.2895|18.7915|łódzkie|wieluński
+Osobnica|49.7087|21.4019|podkarpackie|jasielski
+Osobowice-Rędzin|51.1669|16.9826|dolnośląskie|Wrocław
+Osowa|54.4311|18.4673|pomorskie|Gdańsk
+Ostaszewo|54.2126|18.9514|pomorskie|nowodworski
+Ostroróg|52.6265|16.4499|wielkopolskie|szamotulski
+Ostroszowice|50.6458|16.6396|dolnośląskie|dzierżoniowski
+Ostrowiec Świętokrzyski|50.9294|21.3852|świętokrzyskie|ostrowiecki
+Ostrowite|52.3820|18.0447|wielkopolskie|słupecki
+Ostrowite|53.0692|19.2934|kujawsko-pomorskie|rypiński
+Ostrowsko|49.4762|20.1005|małopolskie|nowotarski
+Ostrowy|52.3044|19.1656|łódzkie|kutnowski
+Ostrowy nad Okszą|50.9780|19.0536|śląskie|kłobucki
+Ostrołęka|53.0862|21.5757|mazowieckie|Ostrołęka
+Ostrzeszów|51.4264|17.9336|wielkopolskie|ostrzeszowski
+Ostróda|53.6967|19.9649|warmińsko-mazurskie|ostródzki
+Ostrów|49.9681|22.7871|podkarpackie|jarosławski
+Ostrów|50.0978|21.5932|podkarpackie|ropczycko-sędziszowski
+Ostrów Lubelski|51.4942|22.8529|lubelskie|lubartowski
+Ostrów Mazowiecka|52.8025|21.8951|mazowieckie|ostrowski
+Ostrów Wielkopolski|51.6550|17.8069|wielkopolskie|ostrowski
+Ostrówek|51.5815|22.6123|lubelskie|lubartowski
+Ostrówek|52.3894|21.3674|mazowieckie|wołomiński
+Ostrówek|52.5535|21.7601|mazowieckie|węgrowski
+Ostrężnica|50.1926|19.5708|małopolskie|krakowski
+Otmuchów|50.4663|17.1735|opolskie|nyski
+Otrębusy|52.1284|20.7607|mazowieckie|pruszkowski
+Otwock|52.1058|21.2613|mazowieckie|otwocki
+Otyń|51.8477|15.7111|lubuskie|nowosolski
+Owczarnia|52.1111|20.7047|mazowieckie|pruszkowski
+Ozimek|50.6794|18.2137|opolskie|opolski
+Ozorków|51.9634|19.2914|łódzkie|zgierski
+Oława|50.9466|17.2926|dolnośląskie|oławski
+Ołbin|51.1213|17.0530|dolnośląskie|Wrocław
+Ołpiny|49.8069|21.2046|małopolskie|tarnowski
+Ołtaszyn|51.0618|17.0287|dolnośląskie|Wrocław
+Ośno Lubuskie|52.4536|14.8755|lubuskie|słubicki
+Oświęcim|50.0344|19.2104|małopolskie|oświęcimski
+Ożarowice|50.4618|19.0432|śląskie|tarnogórski
+Ożarów|50.8880|21.6666|świętokrzyskie|opatowski
+Ożarów|51.1449|18.5111|łódzkie|wieluński
+Ożarów Mazowiecki|52.2104|20.7972|mazowieckie|warszawski zachodni
+Pabianice|51.6645|19.3547|łódzkie|pabianicki
+Pacanów|50.4003|21.0415|świętokrzyskie|buski
+Pacyna|52.3028|19.7098|mazowieckie|gostyniński
+Paczków|50.4639|17.0066|opolskie|nyski
+Padew Narodowa|50.4395|21.5006|podkarpackie|mielecki
+Pajęczno|51.1445|18.9961|łódzkie|pajęczański
+Pakosław|51.6144|17.0579|wielkopolskie|rawicki
+Pakosławice|50.5447|17.3658|opolskie|nyski
+Pakość|52.8018|18.0853|kujawsko-pomorskie|inowrocławski
+Palcza|49.8045|19.7439|małopolskie|suski
+Pamiątkowo|52.5533|16.6809|wielkopolskie|szamotulski
+Paniówki|50.2314|18.7810|śląskie|gliwicki
+Panki|50.8833|18.7516|śląskie|kłobucki
+Pantalowice|49.9521|22.4356|podkarpackie|przeworski
+Paprotnia|52.2051|20.4232|mazowieckie|sochaczewski
+Paprotnia|52.3007|22.4676|mazowieckie|siedlecki
+Paradyż|51.3060|20.1137|łódzkie|opoczyński
+Parchowo|54.2066|17.6682|pomorskie|bytowski
+Parczew|51.6402|22.9006|lubelskie|parczewski
+Partynice|51.0680|17.0139|dolnośląskie|Wrocław
+Parysów|51.9758|21.6801|mazowieckie|garwoliński
+Parzęczew|51.9485|19.2061|łódzkie|zgierski
+Pasym|53.6507|20.7919|warmińsko-mazurskie|szczycieński
+Paszowice|51.0108|16.1527|dolnośląskie|jaworski
+Pasłęk|54.0616|19.6593|warmińsko-mazurskie|elbląski
+Pawlikowice|49.9531|20.0549|małopolskie|wielicki
+Pawonków|50.6950|18.5815|śląskie|lubliniecki
+Pawłosiów|49.9953|22.6476|podkarpackie|jarosławski
+Pawłowice|49.9613|18.7178|śląskie|pszczyński
+Pawłowice-Kłokoczyce|51.1649|17.0982|dolnośląskie|Wrocław
+Pawłowiczki|50.2466|18.0486|opolskie|kędzierzyńsko-kozielski
+Pawłów|50.9622|21.1206|świętokrzyskie|starachowicki
+Pcim|49.7517|19.9711|małopolskie|myślenicki
+Pecna|52.1833|16.8000|wielkopolskie|poznański
+Pelplin|53.9283|18.6977|pomorskie|tczewski
+Perlejewo|52.5668|22.5646|podlaskie|siemiatycki
+Perzów|51.2762|17.8097|wielkopolskie|kępiński
+Pewel Wielka|49.6746|19.3748|śląskie|żywiecki
+Pewel Ślemieńska|49.6897|19.3343|śląskie|żywiecki
+Pełczyce|53.0435|15.3045|zachodniopomorskie|choszczeński
+Piaseczno|52.0814|21.0240|mazowieckie|piaseczyński
+Piasek|50.0106|18.9481|śląskie|pszczyński
+Piaski|51.1389|22.8486|lubelskie|świdnicki
+Piaski|51.8850|17.0729|wielkopolskie|gostyński
+Piastowskie|49.8233|19.0240|śląskie|Bielsko-Biała
+Piastów|52.1844|20.8395|mazowieckie|pruszkowski
+Piechowice|50.8496|15.5989|dolnośląskie|jeleniogórski
+Piecki|53.7576|21.3391|warmińsko-mazurskie|mrągowski
+Piecki-Migowo|54.3570|18.5817|pomorskie|Gdańsk
+Piekary|50.0249|19.7962|małopolskie|krakowski
+Piekary Śląskie|50.3802|18.9265|śląskie|
+Piekielnik|49.4769|19.7681|małopolskie|nowotarski
+Piekoszów|50.8803|20.4642|świętokrzyskie|kielecki
+Pielgrzymowice|49.9055|18.6489|śląskie|pszczyński
+Pieniężno|54.2365|20.1283|warmińsko-mazurskie|braniewski
+Pierzchnica|50.6975|20.7549|świętokrzyskie|kielecki
+Pierściec|49.8334|18.8141|śląskie|cieszyński
+Pieszyce|50.7129|16.5823|dolnośląskie|dzierżoniowski
+Pietrowice Wielkie|50.0845|18.0915|śląskie|raciborski
+Pietrzykowice|49.6963|19.1599|śląskie|żywiecki
+Pieńsk|51.2490|15.0468|dolnośląskie|zgorzelecki
+Pilawa|51.9594|21.5309|mazowieckie|garwoliński
+Pilchowice|50.2167|18.5613|śląskie|gliwicki
+Pilchowo|53.4958|14.4802|zachodniopomorskie|policki
+Pilczyce|51.1370|16.9575|dolnośląskie|Wrocław
+Pilczyce-Kozanów-Popowice Północne|51.1309|16.9765|dolnośląskie|Wrocław
+Pilica|50.4680|19.6573|śląskie|zawierciański
+Pilzno|49.9788|21.2923|podkarpackie|dębicki
+Pionki|51.4760|21.4500|mazowieckie|Radomski
+Piotrków Kujawski|52.5511|18.4991|kujawsko-pomorskie|radziejowski
+Piotrków Trybunalski|51.4055|19.7032|łódzkie|
+Pisarzowice|49.8836|19.1456|śląskie|Bielski
+Pisarzowice|51.1448|15.2306|dolnośląskie|lubański
+Piskorowice|50.2358|22.5287|podkarpackie|leżajski
+Pisz|53.6274|21.8125|warmińsko-mazurskie|piski
+Piszczac|51.9812|23.3772|lubelskie|bialski
+Piwniczna-Zdrój|49.4406|20.7142|małopolskie|nowosądecki
+Piątek|52.0689|19.4797|łódzkie|łęczycki
+Piątnica|53.1966|22.0959|podlaskie|Łomżyński
+Piła|53.1514|16.7378|wielkopolskie|pilski
+Piława Górna|50.6836|16.7436|dolnośląskie|dzierżoniowski
+Pińczów|50.5205|20.5265|świętokrzyskie|pińczowski
+Plac Grunwaldzki|51.1116|17.0601|dolnośląskie|Wrocław
+Pleszew|51.8964|17.7855|wielkopolskie|pleszewski
+Plewiska|52.3671|16.8099|wielkopolskie|poznański
+Pleśna|49.9264|20.9453|małopolskie|tarnowski
+Pniewy|51.9147|20.7458|mazowieckie|grójecki
+Pniewy|52.5094|16.2567|wielkopolskie|szamotulski
+Pobiedziska|52.4775|17.2877|wielkopolskie|poznański
+Pobierowo|54.0610|14.9328|zachodniopomorskie|gryficki
+Poddębice|51.8934|18.9573|łódzkie|poddębicki
+Podebłocie|51.6402|21.7442|mazowieckie|garwoliński
+Podedwórze|51.6882|23.1996|lubelskie|parczewski
+Podegrodzie|49.5769|20.5886|małopolskie|nowosądecki
+Podgórzyn|50.8326|15.6816|dolnośląskie|jeleniogórski
+Podjuchy|53.3622|14.5995|zachodniopomorskie|Szczecin
+Podkowa Leśna|52.1224|20.7266|mazowieckie|grodziski
+Podwilk|49.5476|19.7387|małopolskie|nowotarski
+Podłęże|50.0146|20.1678|małopolskie|wielicki
+Pogorzela|51.8222|17.2302|wielkopolskie|gostyński
+Pogorzyce|50.1019|19.4223|małopolskie|chrzanowski
+Pogrzebień|50.0672|18.2988|śląskie|raciborski
+Pogwizdów|49.8038|18.6011|śląskie|cieszyński
+Pogórska Wola|50.0185|21.1579|małopolskie|tarnowski
+Pogórze|49.7996|18.8433|śląskie|cieszyński
+Pogórze|54.5644|18.4821|pomorskie|Gdynia
+Pokrzywnica|52.6207|21.0192|mazowieckie|pułtuski
+Pokrówka|51.0948|23.4635|lubelskie|chełmski
+Pokój|50.9027|17.8375|opolskie|namysłowski
+Polanica-Zdrój|50.4037|16.5127|dolnośląskie|kłodzki
+Polanka Wielka|49.9850|19.3261|małopolskie|oświęcimski
+Polanowice-Poświętne-Ligota|51.1595|17.0390|dolnośląskie|Wrocław
+Polanów|54.1193|16.6851|zachodniopomorskie|koszaliński
+Polańczyk|49.3697|22.4211|podkarpackie|leski
+Police|53.5521|14.5718|zachodniopomorskie|policki
+Policzna|51.4554|21.6268|mazowieckie|zwoleński
+Polkowice|51.5039|16.0726|dolnośląskie|polkowicki
+Polska Cerekiew|50.2283|18.1268|opolskie|kędzierzyńsko-kozielski
+Polskich Skrzydeł|49.8121|18.9992|śląskie|Bielsko-Biała
+Pomiechówek|52.4714|20.7292|mazowieckie|nowodworski
+Poniatowa|51.1798|22.1309|lubelskie|opolski
+Poniec|51.7634|16.8087|wielkopolskie|gostyński
+Ponikiew|49.8331|19.4657|małopolskie|wadowicki
+Popielów|50.8263|17.7438|opolskie|opolski
+Popów|51.0403|18.9312|śląskie|kłobucki
+Poraj|50.6780|19.2151|śląskie|myszkowski
+Poraż|49.4860|22.2250|podkarpackie|sanocki
+Poronin|49.3378|20.0029|małopolskie|tatrzański
+Porąbka|49.8172|19.2184|śląskie|Bielski
+Porąbka Uszewska|49.9426|20.6905|małopolskie|brzeski
+Poręba|49.7965|20.0172|małopolskie|myślenicki
+Poręba|50.4883|19.3390|śląskie|zawierciański
+Poręba Spytkowska|49.9400|20.5541|małopolskie|brzeski
+Poręba Wielka|50.0112|19.2838|małopolskie|oświęcimski
+Potok Górny|50.3848|22.5619|lubelskie|biłgorajski
+Potok Wielki|50.7915|22.2164|lubelskie|janowski
+Potok Złoty|50.7068|19.4309|śląskie|częstochowski
+Potworów|51.5087|20.7218|mazowieckie|przysuski
+Potęgowo|54.4828|17.4862|pomorskie|słupski
+Powidz|52.4136|17.9193|wielkopolskie|słupecki
+Powstańców Śląskich Wschód|51.0916|17.0247|dolnośląskie|Wrocław
+Powstańców Śląskich Zachód-Centrum Południow|51.0961|17.0177|dolnośląskie|Wrocław
+Pozezdrze|54.1415|21.8597|warmińsko-mazurskie|węgorzewski
+Poznań|52.4069|16.9299|wielkopolskie|Poznań
+Połajewo|52.7992|16.7335|wielkopolskie|czarnkowsko-trzcianecki
+Połaniec|50.4332|21.2812|świętokrzyskie|staszowski
+Połczyn-Zdrój|53.7642|16.0957|zachodniopomorskie|świdwiński
+Połomia|49.9047|21.8920|podkarpackie|strzyżowski
+Połomia|49.9918|18.5510|śląskie|wodzisławski
+Poświętne|51.1570|17.0290|dolnośląskie|Wrocław
+Poświętne|51.5320|20.3645|łódzkie|opoczyński
+Poświętne|52.3297|21.4214|mazowieckie|wołomiński
+Prabuty|53.7550|19.2055|pomorskie|kwidzyński
+Pracze Odrzańskie-Janówek|51.1878|16.9082|dolnośląskie|Wrocław
+Praga Południe|52.2442|21.0855|mazowieckie|Warszawa
+Praga Północ|52.2544|21.0347|mazowieckie|Warszawa
+Praszka|51.0538|18.4532|opolskie|oleski
+Prażmów|51.9404|20.9548|mazowieckie|piaseczyński
+Prochowice|51.2731|16.3653|dolnośląskie|legnicki
+Promna|51.6801|20.9592|mazowieckie|białobrzeski
+Prostki|53.6990|22.4318|warmińsko-mazurskie|ełcki
+Proszowice|50.1927|20.2891|małopolskie|proszowicki
+Pruchna|49.8653|18.6819|śląskie|cieszyński
+Pruchnik|49.9062|22.5155|podkarpackie|jarosławski
+Prudnik|50.3212|17.5746|opolskie|prudnicki
+Prusice|51.3712|16.9602|dolnośląskie|trzebnicki
+Pruszcz|53.3302|18.1989|kujawsko-pomorskie|świecki
+Pruszcz Gdański|54.2622|18.6363|pomorskie|gdański
+Pruszków|52.1707|20.8121|mazowieckie|pruszkowski
+Przasnysz|53.0191|20.8803|mazowieckie|przasnyski
+Przechlewo|53.7985|17.2521|pomorskie|człuchowski
+Przecieszyn|49.9784|19.1705|małopolskie|oświęcimski
+Przeciszów|50.0065|19.3758|małopolskie|oświęcimski
+Przecław|50.1934|21.4801|podkarpackie|mielecki
+Przecław|53.3745|14.4725|zachodniopomorskie|policki
+Przedbórz|51.0879|19.8738|łódzkie|radomszczański
+Przedecz|52.3344|18.8991|wielkopolskie|kolski
+Przedmieście Dubieckie|49.8371|22.3718|podkarpackie|przemyski
+Przedmieście Oławskie|51.1021|17.0483|dolnośląskie|Wrocław
+Przedmieście Świdnickie|51.1008|17.0346|dolnośląskie|Wrocław
+Przeginia|50.2383|19.6885|małopolskie|krakowski
+Przelewice|53.1041|15.0762|zachodniopomorskie|pyrzycki
+Przemków|51.5253|15.7944|dolnośląskie|polkowicki
+Przemyśl|49.7850|22.7673|podkarpackie|Przemyśl
+Przemęt|52.0081|16.3011|wielkopolskie|wolsztyński
+Przeróbka|54.3667|18.6833|pomorskie|Gdańsk
+Przesmyki|52.2682|22.5839|mazowieckie|siedlecki
+Przeworno|50.6863|17.1659|dolnośląskie|strzeliński
+Przeworsk|50.0591|22.4941|podkarpackie|przeworski
+Przewóz|51.4805|14.9519|lubuskie|żarski
+Przodkowo|54.3799|18.2876|pomorskie|kartuski
+Przybiernów|53.7578|14.7853|zachodniopomorskie|goleniowski
+Przyborów|49.6215|19.3870|śląskie|żywiecki
+Przyborów|50.0303|20.6628|małopolskie|brzeski
+Przyborów|51.7999|15.7689|lubuskie|nowosolski
+Przybyszówka|50.0479|21.9258|podkarpackie|Rzeszów
+Przygodzice|51.5919|17.8241|wielkopolskie|ostrowski
+Przykona|51.9817|18.6125|wielkopolskie|turecki
+Przymorze Małe|54.4098|18.5784|pomorskie|Gdańsk
+Przymorze Wielkie|54.4117|18.5984|pomorskie|Gdańsk
+Przyrów|50.8005|19.5279|śląskie|częstochowski
+Przysietnica|49.7302|22.0526|podkarpackie|brzozowski
+Przystajń|50.8850|18.6917|śląskie|kłobucki
+Przysucha|51.3586|20.6289|mazowieckie|przysuski
+Przyszowice|50.2484|18.7459|śląskie|gliwicki
+Przytkowice|49.9179|19.6857|małopolskie|wadowicki
+Przytoczna|52.5776|15.6788|lubuskie|międzyrzecki
+Przytoczno|51.6195|22.2714|lubelskie|lubartowski
+Przytyk|51.4657|20.9059|mazowieckie|Radomski
+Przywidz|54.1952|18.3212|pomorskie|gdański
+Przyłęk|51.3086|21.7474|mazowieckie|zwoleński
+Przędzel|50.4947|22.2192|podkarpackie|niżański
+Prószków|50.5767|17.8714|opolskie|opolski
+Psary|50.1724|19.5295|małopolskie|chrzanowski
+Psary|50.3796|19.1155|śląskie|będziński
+Psary|50.6147|18.9699|śląskie|lubliniecki
+Psary|51.1871|17.0317|dolnośląskie|trzebnicki
+Psie Pole|51.1459|17.0352|dolnośląskie|Wrocław
+Psie Pole Południe-Kiełczów|51.1478|17.1274|dolnośląskie|Wrocław
+Psie Pole Zawidawie|51.1476|17.1144|dolnośląskie|Wrocław
+Pszczew|52.4772|15.7816|lubuskie|międzyrzecki
+Pszczyna|49.9804|18.9538|śląskie|pszczyński
+Pszczółki|54.1730|18.6979|pomorskie|gdański
+Pszów|50.0399|18.3947|śląskie|wodzisławski
+Puchaczów|51.3105|22.9737|lubelskie|łęczyński
+Puck|54.7179|18.4084|pomorskie|pucki
+Purda|53.7084|20.7068|warmińsko-mazurskie|olsztyński
+Puszcza Mariańska|51.9790|20.3504|mazowieckie|żyrardowski
+Puszczykowo|52.2857|16.8493|wielkopolskie|poznański
+Puławy|51.4166|21.9694|lubelskie|puławski
+Pułtusk|52.7025|21.0828|mazowieckie|pułtuski
+Puńców|49.7184|18.6616|śląskie|cieszyński
+Puńsk|54.2511|23.1812|podlaskie|sejneński
+Pyrzyce|53.1462|14.8926|zachodniopomorskie|pyrzycki
+Pyskowice|50.4000|18.6333|śląskie|gliwicki
+Pysznica|50.5700|22.1291|podkarpackie|stalowowolski
+Pyzdry|52.1706|17.6900|wielkopolskie|wrzesiński
+Pątnów|51.1440|18.6166|łódzkie|wieluński
+Pęczniew|51.8038|18.7231|łódzkie|poddębicki
+Pępowo|51.7657|17.1266|wielkopolskie|gostyński
+Pławno|50.9777|19.4552|łódzkie|radomszczański
+Płaza|50.0999|19.4645|małopolskie|chrzanowski
+Płock|52.5468|19.7064|mazowieckie|Płock
+Płoniawy-Bramura|52.9778|21.0718|mazowieckie|makowski
+Płoty|53.8018|15.2667|zachodniopomorskie|gryficki
+Płońsk|52.6235|20.3755|mazowieckie|płoński
+Płużnica|53.2967|18.7769|kujawsko-pomorskie|wąbrzeski
+Raba Wyżna|49.5668|19.8797|małopolskie|nowotarski
+Rabka-Zdrój|49.6089|19.9665|małopolskie|nowotarski
+Rachanie|50.5384|23.5469|lubelskie|tomaszowski
+Racibórz|50.0919|18.2193|śląskie|raciborski
+Raciąż|52.7815|20.1177|mazowieckie|płoński
+Raciążek|52.8565|18.8133|kujawsko-pomorskie|aleksandrowski
+Raczki|53.9875|22.7849|podlaskie|suwalski
+Racławice|50.1934|19.6769|małopolskie|krakowski
+Racławice|50.5137|22.1655|podkarpackie|niżański
+Racławice Śląskie|50.3120|17.7753|opolskie|prudnicki
+Radecznica|50.7516|22.8298|lubelskie|zamojski
+Radgoszcz|50.2058|21.1132|małopolskie|dąbrowski
+Radków|50.5043|16.4006|dolnośląskie|kłodzki
+Radlin|50.0502|18.4763|śląskie|wodzisławski
+Radocza|49.9177|19.4750|małopolskie|wadowicki
+Radom|51.4025|21.1471|mazowieckie|Radom
+Radomin|53.0867|19.1942|kujawsko-pomorskie|golubsko-dobrzyński
+Radomsko|51.0671|19.4448|łódzkie|radomszczański
+Radomyśl|50.6810|21.9437|podkarpackie|stalowowolski
+Radomyśl Wielki|50.1969|21.2769|podkarpackie|mielecki
+Radostowice|50.0031|18.8810|śląskie|pszczyński
+Radoszyce|51.0739|20.2584|świętokrzyskie|konecki
+Radowo Małe|53.6658|15.4479|zachodniopomorskie|łobeski
+Radwanice|51.0541|17.1093|dolnośląskie|wrocławski
+Radwanice|51.5708|15.9480|dolnośląskie|polkowicki
+Radymno|49.9472|22.8238|podkarpackie|jarosławski
+Radzanowo|52.5731|19.8911|mazowieckie|płocki
+Radzanów|51.5579|20.8640|mazowieckie|białobrzeski
+Radzanów|52.9424|20.0922|mazowieckie|mławski
+Radziechowy|49.6465|19.1312|śląskie|żywiecki
+Radziejowice|52.0083|20.5477|mazowieckie|żyrardowski
+Radziejów|52.6248|18.5277|kujawsko-pomorskie|radziejowski
+Radzionków|50.4003|18.9023|śląskie|tarnogórski
+Radziszów|49.9353|19.8152|małopolskie|krakowski
+Radziłów|53.4099|22.4099|podlaskie|grajewski
+Radzymin|52.4159|21.1841|mazowieckie|wołomiński
+Radzyń Chełmiński|53.3851|18.9372|kujawsko-pomorskie|grudziądzki
+Radzyń Podlaski|51.7833|22.6167|lubelskie|radzyński
+Radłów|50.0842|20.8497|małopolskie|tarnowski
+Rajcza|49.5093|19.1128|śląskie|żywiecki
+Rajgród|53.7310|22.7051|podlaskie|grajewski
+Rajsko|50.0119|19.1929|małopolskie|oświęcimski
+Rakoniewice|52.1391|16.2735|wielkopolskie|grodziski
+Rakszawa|50.1605|22.2391|podkarpackie|łańcucki
+Raków|50.6743|21.0452|świętokrzyskie|kielecki
+Raniżów|50.2587|21.9714|podkarpackie|kolbuszowski
+Raszczyce|50.1219|18.2996|śląskie|rybnicki
+Raszków|51.7183|17.7257|wielkopolskie|ostrowski
+Raszowa|50.3978|18.1772|opolskie|strzelecki
+Raszyn|52.1560|20.9226|mazowieckie|pruszkowski
+Ratowice|51.0331|17.2721|dolnośląskie|wrocławski
+Rawa Mazowiecka|51.7644|20.2549|łódzkie|rawski
+Rawicz|51.6095|16.8585|wielkopolskie|rawicki
+Recz|53.2599|15.5471|zachodniopomorskie|choszczeński
+Reda|54.6053|18.3472|pomorskie|wejherowski
+Regimin|52.9417|20.5532|mazowieckie|ciechanowski
+Regnów|51.7485|20.3871|łódzkie|rawski
+Regulice|50.0831|19.5279|małopolskie|chrzanowski
+Rejon alei Kromera|51.1337|17.0711|dolnośląskie|Wrocław
+Rejon placu Grunwaldzkiego|51.1167|17.0613|dolnośląskie|Wrocław
+Rejon placu Świętego Macieja|51.1206|17.0376|dolnośląskie|Wrocław
+Rejon ulicy Borowskiej-Południe|51.0766|17.0258|dolnośląskie|Wrocław
+Rejon ulicy Klęczkowskiej|51.1297|17.0338|dolnośląskie|Wrocław
+Rejon ulicy Mieleckiej|51.0915|17.0021|dolnośląskie|Wrocław
+Rejon ulicy Saperów|51.0861|17.0005|dolnośląskie|Wrocław
+Rejon ulicy Traugutta|51.1025|17.0483|dolnośląskie|Wrocław
+Rejowiec|51.0913|23.2819|lubelskie|chełmski
+Rejowiec Fabryczny|51.1141|23.2472|lubelskie|chełmski
+Rekowo Dolne|54.6313|18.3628|pomorskie|wejherowski
+Rembertów|52.2606|21.1636|mazowieckie|Warszawa
+Repki|52.3856|22.3912|mazowieckie|sokołowski
+Resko|53.7731|15.4061|zachodniopomorskie|łobeski
+Reszel|54.0504|21.1458|warmińsko-mazurskie|kętrzyński
+Rewal|54.0812|15.0147|zachodniopomorskie|gryficki
+Reńska Wieś|50.3159|18.1261|opolskie|kędzierzyńsko-kozielski
+Roczyny|49.8537|19.3157|małopolskie|wadowicki
+Rogalinek|52.2495|16.8999|wielkopolskie|poznański
+Rogowo|52.7245|17.6512|kujawsko-pomorskie|żniński
+Rogowo|52.9771|19.3849|kujawsko-pomorskie|rypiński
+Rogoźnik|50.3911|19.0378|śląskie|będziński
+Rogoźno|52.7523|16.9905|wielkopolskie|obornicki
+Rogów|49.9910|18.3508|śląskie|wodzisławski
+Rogów|51.2041|20.4348|świętokrzyskie|konecki
+Rogów|51.8176|19.8865|łódzkie|brzeziński
+Rogóźno|50.0737|22.3749|podkarpackie|łańcucki
+Rogóźno|50.4642|23.3904|lubelskie|tomaszowski
+Rogóźno|53.5359|18.9286|kujawsko-pomorskie|grudziądzki
+Rokiciny|49.5724|19.9230|małopolskie|nowotarski
+Rokiciny|51.6508|19.8019|łódzkie|tomaszowski
+Rokiciny-Kolonia|51.6647|19.7831|łódzkie|tomaszowski
+Rokietnica|49.8998|22.6417|podkarpackie|jarosławski
+Rokietnica|52.5125|16.7457|wielkopolskie|poznański
+Rokitno|52.1214|23.2951|lubelskie|bialski
+Rokitno Szlacheckie|50.4320|19.4329|śląskie|zawierciański
+Ropa|49.5915|21.0443|małopolskie|gorlicki
+Ropczyce|50.0523|21.6089|podkarpackie|ropczycko-sędziszowski
+Rossosz|51.8584|23.1374|lubelskie|bialski
+Rotmanka|54.2743|18.6038|pomorskie|gdański
+Rozbórz|50.0562|22.5469|podkarpackie|przeworski
+Rozdrażew|51.7822|17.5049|wielkopolskie|krotoszyński
+Rozogi|53.4855|21.3622|warmińsko-mazurskie|szczycieński
+Rozprza|51.3027|19.6457|łódzkie|piotrkowski
+Rozwadza|50.4349|18.0998|opolskie|krapkowicki
+Rościszewo|52.9033|19.7742|mazowieckie|sierpecki
+Ruciane-Nida|53.6416|21.5396|warmińsko-mazurskie|piski
+Ruda Maleniecka|51.1459|20.2238|świętokrzyskie|konecki
+Ruda Śląska|50.2584|18.8563|śląskie|
+Ruda-Huta|51.2367|23.5949|lubelskie|chełmski
+Rudawa|50.1215|19.7124|małopolskie|krakowski
+Rudka|52.7244|22.7268|podlaskie|bielski
+Rudna|51.5098|16.2636|dolnośląskie|lubiński
+Rudna Mała|50.0989|21.9602|podkarpackie|rzeszowski
+Rudna Wielka|50.0880|21.9476|podkarpackie|rzeszowski
+Rudnik|49.8524|19.8474|małopolskie|myślenicki
+Rudnik|50.1273|18.1860|śląskie|raciborski
+Rudnik|50.8803|22.9729|lubelskie|krasnostawski
+Rudnik nad Sanem|50.4415|22.2486|podkarpackie|niżański
+Rudniki|50.5213|19.4313|śląskie|zawierciański
+Rudniki|50.8785|19.2462|śląskie|częstochowski
+Rudy|50.1900|18.4533|śląskie|raciborski
+Rudziczka|50.0361|18.7623|śląskie|pszczyński
+Rudziniec|50.3532|18.4091|śląskie|gliwicki
+Rumia|54.5709|18.3880|pomorskie|wejherowski
+Rusiec|51.3244|18.9851|łódzkie|bełchatowski
+Rusinów|51.4368|20.5870|mazowieckie|przysuski
+Rusocice|49.9960|19.6065|małopolskie|krakowski
+Rutki|53.0912|22.4354|podlaskie|zambrowski
+Rutki-Kossaki|53.0893|22.4401|podlaskie|zambrowski
+Rybarzowice|49.7296|19.1016|śląskie|Bielski
+Rybczewice|51.0288|22.8505|lubelskie|świdnicki
+Rybie|52.1523|20.9366|mazowieckie|pruszkowski
+Rybnik|50.0971|18.5418|śląskie|Rybnik
+Rybno|52.2428|20.1030|mazowieckie|sochaczewski
+Rybno|53.3835|19.9323|warmińsko-mazurskie|działdowski
+Rycerka Dolna|49.4781|19.0616|śląskie|żywiecki
+Rycerka Górna|49.4444|19.0160|śląskie|żywiecki
+Rychtal|51.1453|17.8513|wielkopolskie|kępiński
+Rychwał|52.0715|18.1651|wielkopolskie|Koniński
+Ryczywół|51.6912|21.4220|mazowieckie|kozienicki
+Ryczywół|52.8132|16.8311|wielkopolskie|obornicki
+Ryczów|49.9810|19.5502|małopolskie|wadowicki
+Rydułtowy|50.0586|18.4170|śląskie|wodzisławski
+Rydzyna|51.7865|16.6676|wielkopolskie|leszczyński
+Ryglice|49.8789|21.1375|małopolskie|tarnowski
+Ryjewo|53.8446|18.9608|pomorskie|kwidzyński
+Ryki|51.6257|21.9327|lubelskie|rycki
+Rymanów|49.5765|21.8681|podkarpackie|krośnieński
+Rymań|53.9439|15.5287|zachodniopomorskie|kołobrzeski
+Ryn|53.9377|21.5464|warmińsko-mazurskie|giżycki
+Rypin|53.0660|19.4094|kujawsko-pomorskie|rypiński
+Rytro|49.4890|20.6663|małopolskie|nowosądecki
+Rytwiany|50.5292|21.2064|świętokrzyskie|staszowski
+Rzeczenica|53.7579|17.1075|pomorskie|człuchowski
+Rzeczniów|51.1280|21.4401|mazowieckie|lipski
+Rzeczyca|51.5982|20.2948|łódzkie|tomaszowski
+Rzeczyca|51.9622|22.7494|lubelskie|bialski
+Rzekuń|53.0476|21.6207|mazowieckie|ostrołęcki
+Rzepedź|49.3700|22.1117|podkarpackie|sanocki
+Rzepiennik Strzyżewski|49.8054|21.0360|małopolskie|tarnowski
+Rzepin|52.3464|14.8323|lubuskie|słubicki
+Rzeszotary|49.9462|19.9728|małopolskie|krakowski
+Rzeszów|50.0413|21.9990|podkarpackie|Rzeszów
+Rzewnie|52.8351|21.3368|mazowieckie|makowski
+Rzezawa|49.9900|20.5151|małopolskie|bocheński
+Rzgów|51.6634|19.4918|łódzkie|łódzki wschodni
+Rzgów Pierwszy|52.1513|18.0498|wielkopolskie|Koniński
+Rzozów|49.9540|19.7967|małopolskie|krakowski
+Rzyki|49.8113|19.3962|małopolskie|wadowicki
+Rząska|50.0971|19.8451|małopolskie|krakowski
+Rząśnik|52.7133|21.3677|mazowieckie|wyszkowski
+Różan|52.8876|21.3910|mazowieckie|makowski
+Różanka-Polanka|51.1434|17.0199|dolnośląskie|Wrocław
+Rąbino|53.8663|15.9449|zachodniopomorskie|świdwiński
+Rączna|50.0098|19.7678|małopolskie|krakowski
+Ręczno|51.1903|19.8538|łódzkie|piotrkowski
+Rędziny|50.8592|19.2162|śląskie|częstochowski
+Sabnie|52.5010|22.3070|mazowieckie|sokołowski
+Sadki|53.1604|17.4491|kujawsko-pomorskie|nakielski
+Sadkowice|51.7252|20.5146|łódzkie|rawski
+Sadlinki|53.3847|19.1717|kujawsko-pomorskie|brodnicki
+Sadlinki|53.6654|18.8681|pomorskie|kwidzyński
+Sadowie|50.8526|21.3688|świętokrzyskie|opatowski
+Sadowne|52.6412|21.8456|mazowieckie|węgrowski
+Samborzec|50.6466|21.6482|świętokrzyskie|sandomierski
+Sandomierz|50.6827|21.7490|świętokrzyskie|sandomierski
+Sanka|50.0687|19.6460|małopolskie|krakowski
+Sanniki|52.3305|19.8677|mazowieckie|gostyniński
+Sanok|49.5557|22.2056|podkarpackie|sanocki
+Santok|52.7379|15.4102|lubuskie|gorzowski
+Sarnaki|52.3150|22.8904|mazowieckie|łosicki
+Sarnów|50.3738|19.1506|śląskie|będziński
+Sawin|51.2744|23.4337|lubelskie|chełmski
+Secemin|50.7668|19.8360|świętokrzyskie|włoszczowski
+Sejny|54.1080|23.3470|podlaskie|sejneński
+Serby|51.6855|16.1119|dolnośląskie|głogowski
+Serniki|51.4372|22.6585|lubelskie|lubartowski
+Serock|52.5104|21.0691|mazowieckie|legionowski
+Serokomla|51.7007|22.3324|lubelskie|łukowski
+Sianów|54.2265|16.2913|zachodniopomorskie|koszaliński
+Sicienko|53.2039|17.8005|kujawsko-pomorskie|bydgoski
+Sidzina|49.5915|19.7112|małopolskie|suski
+Sidzina|49.9873|19.8749|małopolskie|Kraków
+Sidzina|50.5737|17.4490|opolskie|nyski
+Siechnice|51.0338|17.1474|dolnośląskie|wrocławski
+Siedlce|52.1677|22.2901|mazowieckie|Siedlce
+Siedlce|54.3469|18.6169|pomorskie|Gdańsk
+Siedlec|52.1378|16.0028|wielkopolskie|wolsztyński
+Siedleczka|49.9606|22.3795|podkarpackie|przeworski
+Siedliska|49.8716|20.9962|małopolskie|tarnowski
+Siedliska|49.9541|21.9474|podkarpackie|rzeszowski
+Siedlisko|51.7686|15.8140|lubuskie|nowosolski
+Siekierczyn|51.1222|15.1937|dolnośląskie|lubański
+Siemianowice Śląskie|50.3274|19.0290|śląskie|
+Siemiatycze|52.4272|22.8623|podlaskie|siemiatycki
+Siemiechów|49.8536|20.9060|małopolskie|tarnowski
+Siemień|51.6288|22.7724|lubelskie|parczewski
+Siemiątkowo|52.8811|20.0289|mazowieckie|żuromiński
+Siemkowice|51.2019|18.8988|łódzkie|pajęczański
+Sieniawa|49.5395|19.9301|małopolskie|nowotarski
+Sieniawa|49.5651|21.9278|podkarpackie|krośnieński
+Sieniawa|50.1779|22.6095|podkarpackie|przeworski
+Sieniawa|52.3634|15.3777|lubuskie|świebodziński
+Sieniawa Żarska|51.6401|15.0604|lubuskie|żarski
+Siennica|52.0916|21.6192|mazowieckie|miński
+Siennica Różana|51.0012|23.3226|lubelskie|krasnostawski
+Sienno|51.0877|21.4833|mazowieckie|lipski
+Siepraw|49.9144|19.9586|małopolskie|myślenicki
+Sieradz|51.5958|18.7302|łódzkie|sieradzki
+Sieradza|50.1350|20.9295|małopolskie|tarnowski
+Sierakowice|54.3461|17.8925|pomorskie|kartuski
+Sieraków|52.6513|16.0805|wielkopolskie|międzychodzki
+Sieraków Śląski|50.8029|18.5755|śląskie|lubliniecki
+Sieroszewice|51.6335|17.9720|wielkopolskie|ostrowski
+Sierpc|52.8568|19.6691|mazowieckie|sierpecki
+Sietesz|49.9862|22.3467|podkarpackie|przeworski
+Siewierz|50.4666|19.2303|śląskie|będziński
+Sitno|50.7494|23.3626|lubelskie|zamojski
+Skalbmierz|50.3199|20.3993|świętokrzyskie|kazimierski
+Skalmierzyce|51.7010|17.9633|wielkopolskie|ostrowski
+Skarbimierz Osiedle|50.8458|17.4186|opolskie|brzeski
+Skarszewy|54.0691|18.4442|pomorskie|starogardzki
+Skaryszew|51.3107|21.2523|mazowieckie|Radomski
+Skarżysko Kościelne|51.1382|20.9120|świętokrzyskie|skarżyski
+Skarżysko-Kamienna|51.1131|20.8716|świętokrzyskie|skarżyski
+Skawica|49.6772|19.6232|małopolskie|suski
+Skawina|49.9752|19.8287|małopolskie|krakowski
+Skawinki|49.8228|19.7126|małopolskie|wadowicki
+Skała|50.2305|19.8536|małopolskie|krakowski
+Skierbieszów|50.8516|23.3592|lubelskie|zamojski
+Skierniewice|51.9549|20.1584|łódzkie|Skierniewice
+Skoczów|49.8009|18.7877|śląskie|cieszyński
+Skoki|52.6722|17.1611|wielkopolskie|wągrowiecki
+Skomielna Czarna|49.7271|19.8363|małopolskie|myślenicki
+Skomlin|51.1709|18.3870|łódzkie|wieluński
+Skorogoszcz|50.7592|17.6820|opolskie|brzeski
+Skoroszyce|50.5965|17.3824|opolskie|nyski
+Skołyszyn|49.7495|21.3366|podkarpackie|jasielski
+Skrwilno|53.0161|19.6236|kujawsko-pomorskie|rypiński
+Skrzydlna|49.7534|20.1862|małopolskie|limanowski
+Skrzyszów|49.9487|18.4888|śląskie|wodzisławski
+Skrzyszów|49.9937|21.0614|małopolskie|tarnowski
+Skulsk|52.4820|18.3311|wielkopolskie|Koniński
+Skwierzyna|52.5991|15.5065|lubuskie|międzyrzecki
+Skórcz|53.7944|18.5256|pomorskie|starogardzki
+Skórzec|52.1073|22.1305|mazowieckie|siedlecki
+Skąpe|52.1529|15.4584|lubuskie|świebodziński
+Skępe|52.8680|19.3560|kujawsko-pomorskie|lipnowski
+Smolec|51.0732|16.8822|dolnośląskie|wrocławski
+Smołdzino|54.6632|17.2137|pomorskie|słupski
+Smyków|51.0444|20.4003|świętokrzyskie|konecki
+Smęgorzów|50.2284|21.0041|małopolskie|dąbrowski
+Smętowo Graniczne|53.7464|18.6859|pomorskie|starogardzki
+Sobienie Jeziory|51.9327|21.3033|mazowieckie|otwocki
+Sobków|50.7000|20.4506|świętokrzyskie|jędrzejowski
+Sobolew|51.7366|21.6635|mazowieckie|garwoliński
+Sobótka|50.8999|16.7444|dolnośląskie|wrocławski
+Sochaczew|52.2294|20.2384|mazowieckie|sochaczewski
+Sochocin|52.6872|20.4726|mazowieckie|płoński
+Sokolniki|50.6380|21.8065|podkarpackie|tarnobrzeski
+Sokolniki|51.3074|18.3328|łódzkie|wieruszowski
+Sokoły|52.9931|22.7005|podlaskie|wysokomazowiecki
+Sokołów Małopolski|50.2291|22.1197|podkarpackie|rzeszowski
+Sokołów Podlaski|52.4068|22.2531|mazowieckie|sokołowski
+Sokółka|53.4072|23.5023|podlaskie|sokólski
+Solec Kujawski|53.0837|18.2257|kujawsko-pomorskie|bydgoski
+Solec Nad Wisłą|51.1363|21.7656|mazowieckie|lipski
+Solec-Zdrój|50.3659|20.8896|świętokrzyskie|buski
+Somonino|54.2756|18.1989|pomorskie|kartuski
+Sompolno|52.3883|18.5028|wielkopolskie|Koniński
+Sonina|50.0609|22.2655|podkarpackie|łańcucki
+Sopot|54.4418|18.5600|pomorskie|Sopot
+Sopotnia Wielka|49.5685|19.2829|śląskie|żywiecki
+Sosnowica|51.5207|23.0922|lubelskie|parczewski
+Sosnowice|49.9400|19.7151|małopolskie|wadowicki
+Sosnowiec|50.2868|19.1039|śląskie|Sosnowiec
+Sosnówka|50.8183|15.7232|dolnośląskie|jeleniogórski
+Sosnówka|51.7508|23.3381|lubelskie|bialski
+Sołtysowice|51.1528|17.0710|dolnośląskie|Wrocław
+Sońsk|52.7816|20.6990|mazowieckie|ciechanowski
+Sośnica|49.9008|22.8747|podkarpackie|jarosławski
+Sośnicowice|50.2721|18.5298|śląskie|gliwicki
+Sośnie|51.4731|17.6338|wielkopolskie|ostrowski
+Sośno|53.3892|17.6871|kujawsko-pomorskie|sępoleński
+Spiczyn|51.3413|22.7535|lubelskie|łęczyński
+Spytkowice|49.5774|19.8334|małopolskie|nowotarski
+Spytkowice|49.9967|19.5110|małopolskie|wadowicki
+Srokowo|54.2142|21.5228|warmińsko-mazurskie|kętrzyński
+Stabłowice|51.1538|16.9002|dolnośląskie|Wrocław
+Stalowa Wola|50.5829|22.0533|podkarpackie|stalowowolski
+Stanisław Dolny|49.9047|19.6533|małopolskie|wadowicki
+Stanisław Górny|49.9115|19.6293|małopolskie|wadowicki
+Stanisławice|49.9855|20.3512|małopolskie|bocheński
+Stanisławów|52.2894|21.5485|mazowieckie|miński
+Stanisławów Pierwszy|52.3749|21.0518|mazowieckie|legionowski
+Stanowice|50.1304|18.6708|śląskie|rybnicki
+Stanowice|50.9311|16.3743|dolnośląskie|świdnicki
+Stara Błotnica|51.5468|20.9748|mazowieckie|białobrzeski
+Stara Dąbrowa|53.4219|15.1441|zachodniopomorskie|stargardzki
+Stara Kamienica|50.9160|15.5729|dolnośląskie|jeleniogórski
+Stara Kiszewa|53.9901|18.1696|pomorskie|kościerski
+Stara Kornica|52.1818|22.9375|mazowieckie|łosicki
+Stara Wieś|49.7150|22.0044|podkarpackie|brzozowski
+Starachowice|51.0374|21.0713|świętokrzyskie|starachowicki
+Starcza|50.6642|19.0418|śląskie|częstochowski
+Stare Babice|52.2603|20.8340|mazowieckie|warszawski zachodni
+Stare Bielsko|49.8254|19.0093|śląskie|Bielsko-Biała
+Stare Bogaczowice|50.8475|16.1931|dolnośląskie|wałbrzyski
+Stare Czarnowo|53.2786|14.7791|zachodniopomorskie|gryfiński
+Stare Juchy|53.9220|22.1737|warmińsko-mazurskie|ełcki
+Stare Kurowo|52.8567|15.6775|lubuskie|strzelecko-drezdenecki
+Stare Miasto|50.2888|22.4293|podkarpackie|leżajski
+Stare Miasto|51.1103|17.0371|dolnośląskie|Wrocław
+Stare Miasto|52.1797|18.2150|wielkopolskie|Koniński
+Stare Pole|54.0567|19.2087|pomorskie|malborski
+Stargard|53.3367|15.0499|zachodniopomorskie|stargardzki
+Starogard Gdański|53.9640|18.5264|pomorskie|starogardzki
+Starokrzepice|50.9486|18.6534|śląskie|kłobucki
+Starowa Góra|51.6913|19.4837|łódzkie|łódzki wschodni
+Staroźreby|52.6326|19.9855|mazowieckie|płocki
+Stary Sącz|49.5636|20.6350|małopolskie|nowosądecki
+Stary Targ|53.9233|19.1700|pomorskie|sztumski
+Stary Wiśnicz|49.9255|20.4864|małopolskie|bocheński
+Stary Zamość|50.8200|23.1715|lubelskie|zamojski
+Staszów|50.5631|21.1659|świętokrzyskie|staszowski
+Stawiguda|53.6572|20.4004|warmińsko-mazurskie|olsztyński
+Stawiski|53.3799|22.1546|podlaskie|kolneński
+Stawiszyn|51.9179|18.1117|wielkopolskie|kaliski
+Stegna|54.3268|19.1125|pomorskie|nowodworski
+Stepnica|53.6519|14.6256|zachodniopomorskie|goleniowski
+Sterdyń|52.5803|22.2936|mazowieckie|sokołowski
+Stoczek|52.5433|21.9001|mazowieckie|węgrowski
+Stoczek Łukowski|51.9614|21.9714|lubelskie|łukowski
+Stopnica|50.4402|20.9378|świętokrzyskie|buski
+Stoszowice|50.5999|16.7390|dolnośląskie|ząbkowicki
+Strachocin-Wojnów|51.1049|17.1507|dolnośląskie|Wrocław
+Strachocina|49.6082|22.0884|podkarpackie|sanocki
+Strachówka|52.4269|21.6350|mazowieckie|wołomiński
+Straconka|49.7971|19.0946|śląskie|Bielsko-Biała
+Straszydle|49.9004|21.9812|podkarpackie|rzeszowski
+Straszyn|54.2721|18.5811|pomorskie|gdański
+Strawczyn|50.9418|20.4214|świętokrzyskie|kielecki
+Stromiec|51.6470|21.0923|mazowieckie|białobrzeski
+Stronie|49.8306|19.6750|małopolskie|wadowicki
+Stronie Śląskie|50.2955|16.8740|dolnośląskie|kłodzki
+Strumień|49.9210|18.7664|śląskie|cieszyński
+Stryków|51.9022|19.6054|łódzkie|zgierski
+Stryszawa|49.7133|19.5219|małopolskie|suski
+Stryszów|49.8257|19.6176|małopolskie|wadowicki
+Strzałkowo|52.3070|17.8181|wielkopolskie|słupecki
+Strzebiń|50.6165|18.8979|śląskie|lubliniecki
+Strzegom|50.9626|16.3501|dolnośląskie|świdnicki
+Strzegowo|52.8939|20.2855|mazowieckie|mławski
+Strzelce|52.3148|19.4070|łódzkie|kutnowski
+Strzelce Krajeńskie|52.8773|15.5298|lubuskie|strzelecko-drezdenecki
+Strzelce Opolskie|50.5107|18.3006|opolskie|strzelecki
+Strzelce Wielkie|51.1394|19.1454|łódzkie|pajęczański
+Strzeleczki|50.4622|17.8566|opolskie|krapkowicki
+Strzelin|50.7816|17.0648|dolnośląskie|strzeliński
+Strzelno|52.6279|18.1725|kujawsko-pomorskie|mogileński
+Strzelno|54.7856|18.3252|pomorskie|pucki
+Strzyża|54.3865|18.5865|pomorskie|Gdańsk
+Strzyżowice|50.3873|19.0804|śląskie|będziński
+Strzyżowice|51.0483|22.4402|lubelskie|lubelski
+Strzyżów|49.8707|21.7941|podkarpackie|strzyżowski
+Stróża|49.7963|19.9238|małopolskie|myślenicki
+Stubno|49.8981|22.9560|podkarpackie|przemyski
+Studzienice|54.0926|17.5758|pomorskie|bytowski
+Studzionka|49.9623|18.7728|śląskie|pszczyński
+Stupsk|53.0226|20.4368|mazowieckie|mławski
+Stąporków|51.1376|20.5717|świętokrzyskie|konecki
+Stęszew|52.2837|16.7008|wielkopolskie|poznański
+Stężyca|51.5819|21.7709|lubelskie|rycki
+Stężyca|54.2059|17.9557|pomorskie|kartuski
+Subkowy|54.0023|18.7693|pomorskie|tczewski
+Sucha|51.6200|20.9489|mazowieckie|białobrzeski
+Sucha Beskidzka|49.7419|19.5943|małopolskie|suski
+Suchanino|54.3549|18.6041|pomorskie|Gdańsk
+Suchań|53.2800|15.3254|zachodniopomorskie|stargardzki
+Suchedniów|51.0478|20.8292|świętokrzyskie|skarżyski
+Suchowola|53.5775|23.1060|podlaskie|sokólski
+Suchożebry|52.2595|22.2529|mazowieckie|siedlecki
+Suchy Dąb|54.2081|18.7673|pomorskie|gdański
+Suchy Las|52.4731|16.8774|wielkopolskie|poznański
+Sulbiny Górne|51.8732|21.6317|mazowieckie|garwoliński
+Sulechów|52.0836|15.6251|lubuskie|zielonogórski
+Sulejów|51.3544|19.8854|łódzkie|piotrkowski
+Sulejówek|52.2522|21.2690|mazowieckie|miński
+Sulików|51.0762|15.0679|dolnośląskie|zgorzelecki
+Sulmierzyce|51.1846|19.1959|łódzkie|pajęczański
+Sulmierzyce|51.6059|17.5305|wielkopolskie|krotoszyński
+Sulęcin|52.4443|15.1168|małopolskie|
+Sulęczyno|54.2330|17.7733|pomorskie|kartuski
+Supraśl|53.2053|23.3393|podlaskie|białostocki
+Suraż|52.9491|22.9565|podlaskie|białostocki
+Susiec|50.4197|23.1963|lubelskie|tomaszowski
+Susz|53.7174|19.3364|warmińsko-mazurskie|iławski
+Suszec|50.0296|18.7916|śląskie|pszczyński
+Suwałki|54.1118|22.9309|podlaskie|Suwałki
+Sułkowice|49.8193|19.3599|małopolskie|wadowicki
+Sułkowice|49.8405|19.8010|małopolskie|myślenicki
+Sułkowice|51.9231|21.0893|mazowieckie|grójecki
+Sułoszowa|50.2679|19.7328|małopolskie|krakowski
+Sułów|50.7710|22.9559|lubelskie|zamojski
+Sułów|50.9066|22.3606|lubelskie|kraśnicki
+Sułów|51.4997|17.1681|dolnośląskie|milicki
+Swarzędz|52.4129|17.0850|wielkopolskie|poznański
+Swiętajno|54.0015|22.3183|warmińsko-mazurskie|olecki
+Swojczyce|51.1157|17.1254|dolnośląskie|Wrocław
+Syców|51.3081|17.7198|dolnośląskie|oleśnicki
+Sypniewo|53.0058|21.3073|mazowieckie|makowski
+Sypniewo|53.3698|17.3269|kujawsko-pomorskie|sępoleński
+Sypniewo|53.4682|16.6058|wielkopolskie|złotowski
+Syrynia|50.0200|18.3460|śląskie|wodzisławski
+Szadek|51.6917|18.9755|łódzkie|zduńskowolski
+Szaflary|49.4265|20.0271|małopolskie|nowotarski
+Szamocin|53.0279|17.1265|wielkopolskie|chodzieski
+Szamotuły|52.6120|16.5779|wielkopolskie|szamotulski
+Szarów|49.9950|20.2696|małopolskie|wielicki
+Szastarka|50.8553|22.3197|lubelskie|kraśnicki
+Szczaniec|52.2687|15.6817|lubuskie|świebodziński
+Szczawnica|49.4244|20.4849|małopolskie|nowotarski
+Szczawno-Zdrój|50.8035|16.2566|dolnośląskie|wałbrzyski
+Szczebrzeszyn|50.6950|22.9795|lubelskie|zamojski
+Szczecin|53.4289|14.5530|zachodniopomorskie|Szczecin
+Szczecinek|53.7079|16.6994|zachodniopomorskie|szczecinecki
+Szczekociny|50.6267|19.8250|śląskie|zawierciański
+Szczepanów|51.1980|16.6106|dolnośląskie|średzki
+Szczepin|51.1161|17.0102|dolnośląskie|Wrocław
+Szczerbice|50.0942|18.4490|śląskie|rybnicki
+Szczerców|51.3332|19.1098|łódzkie|bełchatowski
+Szczucin|50.3096|21.0744|małopolskie|dąbrowski
+Szczuczyn|53.5633|22.2853|podlaskie|grajewski
+Szczurowa|50.1191|20.6361|małopolskie|brzeski
+Szczutowo|52.9405|19.5744|mazowieckie|sierpecki
+Szczyrk|49.7172|19.0318|śląskie|Bielski
+Szczytna|50.4134|16.4474|dolnośląskie|kłodzki
+Szczytno|53.5626|20.9875|warmińsko-mazurskie|szczycieński
+Szelków|52.8349|21.2177|mazowieckie|makowski
+Szemud|54.4871|18.2228|pomorskie|wejherowski
+Szepietowo|52.8703|22.5439|podlaskie|wysokomazowiecki
+Szerszenie|52.3978|22.9563|podlaskie|siemiatycki
+Szerzyny|49.8092|21.2467|małopolskie|tarnowski
+Szklarska Poręba|50.8257|15.5227|dolnośląskie|jeleniogórski
+Szlachta|53.7683|18.1137|pomorskie|starogardzki
+Szlichtyngowa|51.7122|16.2443|lubuskie|wschowski
+Szpetal Górny|52.6815|19.1000|kujawsko-pomorskie|włocławski
+Szprotawa|51.5656|15.5366|lubuskie|żagański
+Szreńsk|53.0128|20.1201|mazowieckie|mławski
+Sztum|53.9208|19.0307|pomorskie|sztumski
+Sztutowo|54.3268|19.1792|pomorskie|nowodworski
+Szubin|53.0097|17.7400|kujawsko-pomorskie|nakielski
+Szumowo|52.9188|22.0845|podlaskie|zambrowski
+Szydłowiec|51.2282|20.8611|mazowieckie|szydłowiecki
+Szydłowo|53.0806|20.4507|mazowieckie|mławski
+Szydłowo|53.1621|16.6117|wielkopolskie|pilski
+Szydłów|50.5911|21.0068|świętokrzyskie|staszowski
+Szynwałd|49.9677|21.1229|małopolskie|tarnowski
+Sól|49.4876|19.0417|śląskie|żywiecki
+Sączów|50.4352|19.0304|śląskie|będziński
+Sąspów|50.2289|19.7701|małopolskie|krakowski
+Sędziejowice|51.5068|19.0276|łódzkie|łaski
+Sędziszów|50.5659|20.0556|świętokrzyskie|jędrzejowski
+Sędziszów Małopolski|50.0707|21.7006|podkarpackie|ropczycko-sędziszowski
+Sękowa|49.6222|21.1977|małopolskie|gorlicki
+Sępolno|51.1099|17.1020|dolnośląskie|Wrocław
+Sępopol|54.2690|21.0145|warmińsko-mazurskie|bartoszycki
+Sępólno Krajeńskie|53.4520|17.5317|kujawsko-pomorskie|sępoleński
+Sława|51.8762|16.0721|lubuskie|wschowski
+Sławatycze|51.7634|23.5546|lubelskie|bialski
+Sławięcice|50.3721|18.3218|opolskie|kędzierzyńsko-kozielski
+Sławków|50.2994|19.3897|śląskie|będziński
+Sławno|51.3927|20.1404|łódzkie|opoczyński
+Sławno|54.3628|16.6789|zachodniopomorskie|sławieński
+Sławoborze|53.8899|15.7067|zachodniopomorskie|świdwiński
+Słomniki|50.2401|20.0822|małopolskie|krakowski
+Słoneczne|49.8153|19.0272|śląskie|Bielsko-Biała
+Słopnice|49.6850|20.3433|małopolskie|limanowski
+Słotowa|49.9460|21.2943|podkarpackie|dębicki
+Słońsk|52.5635|14.8053|lubuskie|sulęciński
+Słubice|52.3509|14.5607|lubuskie|słubicki
+Słubice|52.3694|19.9388|mazowieckie|płocki
+Słupca|52.2873|17.8719|wielkopolskie|słupecki
+Słupia|50.6007|19.9744|świętokrzyskie|jędrzejowski
+Słupia|51.0137|20.1406|świętokrzyskie|konecki
+Słupia|51.8552|19.9700|łódzkie|skierniewicki
+Słupia pod Kępnem|51.2392|18.0425|wielkopolskie|kępiński
+Słupiec|50.3279|21.1937|małopolskie|dąbrowski
+Słupno|52.3841|21.1557|mazowieckie|wołomiński
+Słupno|52.5059|19.8374|mazowieckie|płocki
+Słupsk|54.4641|17.0287|pomorskie|Słupsk
+Tarczyn|51.9820|20.8339|mazowieckie|piaseczyński
+Targanice|49.8058|19.3244|małopolskie|wadowicki
+Targowisko|49.9847|20.2935|małopolskie|wielicki
+Targówek|52.2918|21.0484|mazowieckie|Warszawa
+Tarnawa Dolna|49.7796|19.5654|małopolskie|suski
+Tarnawatka|50.5315|23.3959|lubelskie|tomaszowski
+Tarnobrzeg|50.5730|21.6794|podkarpackie|Tarnobrzeg
+Tarnogaj|51.0817|17.0634|dolnośląskie|Wrocław
+Tarnogród|50.3609|22.7417|lubelskie|biłgorajski
+Tarnowiec|49.7311|21.5766|podkarpackie|jasielski
+Tarnowiec|49.9816|20.9866|małopolskie|tarnowski
+Tarnowo Podgórne|52.4664|16.6633|wielkopolskie|poznański
+Tarnowskie Góry|50.4455|18.8615|śląskie|tarnogórski
+Tarnów|50.0138|20.9870|małopolskie|Tarnów
+Tarnów Opolski|50.5763|18.0837|opolskie|opolski
+Tarnówka|53.3417|16.8527|wielkopolskie|złotowski
+Tarłów|51.0016|21.7147|świętokrzyskie|opatowski
+Tczew|54.0924|18.7779|pomorskie|tczewski
+Tczów|51.3260|21.4468|mazowieckie|zwoleński
+Telatyn|50.5271|23.8396|lubelskie|tomaszowski
+Tenczynek|50.1199|19.6131|małopolskie|krakowski
+Teresin|52.1989|20.4167|mazowieckie|sochaczewski
+Terespol|52.0755|23.6161|lubelskie|bialski
+Tereszpol|50.5837|22.8798|lubelskie|biłgorajski
+Tokarnia|49.7272|19.8716|małopolskie|myślenicki
+Tolkmicko|54.3204|19.5269|warmińsko-mazurskie|elbląski
+Tomaszkowice|49.9792|20.0997|małopolskie|wielicki
+Tomaszów Lubelski|50.4477|23.4162|lubelskie|tomaszowski
+Tomaszów Mazowiecki|51.5313|20.0085|łódzkie|tomaszowski
+Tomice|49.8977|19.4836|małopolskie|wadowicki
+Toporzysko|49.6249|19.8023|małopolskie|suski
+Topólka|52.5033|18.7125|kujawsko-pomorskie|radziejowski
+Toruń|53.0138|18.5981|kujawsko-pomorskie|Toruń
+Torzym|52.3133|15.0824|lubuskie|sulęciński
+Toszek|50.4544|18.5221|śląskie|gliwicki
+Trablice|51.3525|21.1288|mazowieckie|Radomski
+Trawniki|51.1363|22.9982|lubelskie|świdnicki
+Trojanów|51.6923|21.8111|mazowieckie|garwoliński
+Troszyn|53.0311|21.7308|mazowieckie|ostrołęcki
+Truskaw|52.3012|20.7824|mazowieckie|warszawski zachodni
+Truskolasy|50.8669|18.8270|śląskie|kłobucki
+Tryńcza|50.1609|22.5501|podkarpackie|przeworski
+Trzciana|49.8449|20.3742|małopolskie|bocheński
+Trzciana|50.0719|21.8385|podkarpackie|rzeszowski
+Trzciana|50.3077|21.3373|podkarpackie|mielecki
+Trzcianka|53.0406|16.4563|wielkopolskie|czarnkowsko-trzcianecki
+Trzciel|52.3650|15.8731|lubuskie|międzyrzecki
+Trzcinica|49.7430|21.4175|podkarpackie|jasielski
+Trzcinica|51.1671|18.0045|wielkopolskie|kępiński
+Trzcińsko Zdrój|52.9649|14.6067|zachodniopomorskie|gryfiński
+Trzebiatów|54.0615|15.2647|zachodniopomorskie|gryficki
+Trzebiechów|52.0211|15.7362|lubuskie|zielonogórski
+Trzebiel|51.6350|14.8161|lubuskie|żarski
+Trzebielino|54.2000|17.0873|pomorskie|bytowski
+Trzebieszów|51.9901|22.5550|lubelskie|łukowski
+Trzebież|53.6597|14.5158|zachodniopomorskie|policki
+Trzebinia|49.6502|19.2226|śląskie|żywiecki
+Trzebinia|50.1593|19.4697|małopolskie|chrzanowski
+Trzebnica|51.3108|17.0633|dolnośląskie|trzebnicki
+Trzebownisko|50.0783|22.0371|podkarpackie|rzeszowski
+Trzebunia|49.7915|19.8471|małopolskie|myślenicki
+Trzemeszno|52.5614|17.8231|wielkopolskie|gnieźnieński
+Trzemeśnia|49.8275|20.0221|małopolskie|myślenicki
+Trzydnik Duży|50.8489|22.1336|lubelskie|kraśnicki
+Trąbki|49.9623|20.1424|małopolskie|wielicki
+Trąbki|51.9479|21.5993|mazowieckie|garwoliński
+Trąbki Wielkie|54.1706|18.5400|pomorskie|gdański
+Tuchola|53.5879|17.8590|kujawsko-pomorskie|tucholski
+Tuchomie|54.1152|17.3363|pomorskie|bytowski
+Tuchów|49.8948|21.0541|małopolskie|tarnowski
+Tuczna|51.8803|23.4252|lubelskie|bialski
+Tuczno|53.1937|16.1537|zachodniopomorskie|wałecki
+Tuczępy|50.5168|20.9919|świętokrzyskie|buski
+Tuliszków|52.0766|18.2955|wielkopolskie|turecki
+Tuplice|51.6764|14.8291|lubuskie|żarski
+Turek|52.0155|18.5006|wielkopolskie|turecki
+Turobin|50.8237|22.7427|lubelskie|biłgorajski
+Turośń Kościelna|53.0146|23.0553|podlaskie|białostocki
+Turza Śląska|49.9723|18.4378|śląskie|wodzisławski
+Turze Pole|49.6633|22.0048|podkarpackie|brzozowski
+Tuszyn|51.6095|19.5301|łódzkie|łódzki wschodni
+Tułowice|50.5958|17.6532|opolskie|opolski
+Twardawa|50.3435|17.9910|opolskie|prudnicki
+Twardogóra|51.3649|17.4688|dolnośląskie|oleśnicki
+Tworków|50.0056|18.2358|śląskie|raciborski
+Tworóg|50.5310|18.7157|śląskie|tarnogórski
+Tychowo|53.9277|16.2577|zachodniopomorskie|białogardzki
+Tychy|50.1372|18.9664|śląskie|Tychy
+Tyczyn|49.9638|22.0340|podkarpackie|rzeszowski
+Tykocin|53.2057|22.7746|podlaskie|białostocki
+Tylicz|49.3960|21.0237|małopolskie|nowosądecki
+Tymbark|49.7286|20.3254|małopolskie|limanowski
+Tyniec Mały|51.0195|16.9200|dolnośląskie|wrocławski
+Tyrawa Wołoska|49.5774|22.3699|podkarpackie|sanocki
+Tyszowce|50.6170|23.6993|lubelskie|tomaszowski
+Tłuchowo|52.7471|19.4656|kujawsko-pomorskie|lipnowski
+Tłuszcz|52.4306|21.4356|mazowieckie|wołomiński
+Uciechów|50.7549|16.6818|dolnośląskie|dzierżoniowski
+Udanin|51.0374|16.4547|dolnośląskie|średzki
+Uherce Mineralne|49.4646|22.3983|podkarpackie|leski
+Ujazd|50.3894|18.3493|opolskie|strzelecki
+Ujazd|51.5978|19.9222|łódzkie|tomaszowski
+Ujeścisko-Łostowice|54.3244|18.6027|pomorskie|Gdańsk
+Ujsoły|49.4829|19.1380|śląskie|żywiecki
+Ujście|53.0534|16.7320|wielkopolskie|pilski
+Ulanów|50.4903|22.2636|podkarpackie|niżański
+Ulhówek|50.4497|23.7996|lubelskie|tomaszowski
+Uniejów|51.9743|18.7931|łódzkie|poddębicki
+Unisław|53.2124|18.3862|kujawsko-pomorskie|chełmiński
+Ursus|52.1952|20.8842|mazowieckie|Warszawa
+Ursynów|52.1505|21.0504|mazowieckie|Warszawa
+Urszulin|51.3939|23.1948|lubelskie|włodawski
+Urzejowice|50.0118|22.4619|podkarpackie|przeworski
+Urzędów|50.9932|22.1426|lubelskie|kraśnicki
+Ustka|54.5805|16.8619|pomorskie|słupski
+Ustronie Morskie|54.2152|15.7557|zachodniopomorskie|kołobrzeski
+Ustroń|49.7215|18.8020|śląskie|cieszyński
+Ustrzyki Dolne|49.4304|22.5938|podkarpackie|bieszczadzki
+Ułęż|51.5919|22.1074|lubelskie|rycki
+Uście Gorlickie|49.5219|21.1382|małopolskie|gorlicki
+Uścimów Stary|51.4696|22.9552|lubelskie|lubartowski
+VII Dwór|54.3930|18.5743|pomorskie|Gdańsk
+Wadowice|49.8834|19.4929|małopolskie|wadowicki
+Wadowice Górne|50.2631|21.3022|podkarpackie|mielecki
+Waganiec|52.8012|18.8759|kujawsko-pomorskie|aleksandrowski
+Waksmund|49.4821|20.0756|małopolskie|nowotarski
+Walce|50.3732|18.0043|opolskie|krapkowicki
+Walichnowy|51.2958|18.3807|łódzkie|wieruszowski
+Walim|50.6975|16.4448|dolnośląskie|wałbrzyski
+Wapienica|49.8167|18.9833|śląskie|Bielsko-Biała
+Wapno|52.9080|17.4750|wielkopolskie|wągrowiecki
+Warka|51.7843|21.1909|mazowieckie|grójecki
+Warlubie|53.5875|18.6344|kujawsko-pomorskie|świecki
+Warnice|53.2538|14.9940|zachodniopomorskie|pyrzycki
+Warsaw|52.2298|21.0118|mazowieckie|Warszawa
+Warta|51.7105|18.6248|łódzkie|sieradzki
+Wartkowice|51.9763|19.0018|łódzkie|poddębicki
+Wasilków|53.1991|23.2078|podlaskie|białostocki
+Wawer|52.1966|21.1775|mazowieckie|Warszawa
+Wawrzeńczyce|50.1101|20.3161|małopolskie|krakowski
+Wawrów|52.7484|15.2973|lubuskie|gorzowski
+Wałbrzych|50.7714|16.2843|dolnośląskie|Wałbrzych
+Wałcz|53.2779|16.4712|zachodniopomorskie|wałecki
+Waśniów|50.8991|21.2230|świętokrzyskie|ostrowiecki
+Wejherowo|54.6057|18.2356|pomorskie|wejherowski
+Werbkowice|50.7537|23.7641|lubelskie|hrubieszowski
+Wesoła|49.7998|22.1003|podkarpackie|brzozowski
+Wesoła|52.2545|21.2241|mazowieckie|Warszawa
+Widawa|51.1695|17.0213|dolnośląskie|Wrocław
+Widawa|51.4385|18.9442|łódzkie|łaski
+Widawa-Lipa Piotrowska-Polanowice|51.1709|17.0216|dolnośląskie|Wrocław
+Widuchowa|53.1269|14.3907|zachodniopomorskie|gryfiński
+Wieczfnia Kościelna|53.1953|20.4764|mazowieckie|mławski
+Wielbark|53.3986|20.9463|warmińsko-mazurskie|szczycieński
+Wieleń|52.8946|16.1714|wielkopolskie|czarnkowsko-trzcianecki
+Wielgie|52.7408|19.2635|kujawsko-pomorskie|lipnowski
+Wielichowo|52.1157|16.3518|wielkopolskie|grodziski
+Wieliczka|49.9874|20.0647|małopolskie|wielicki
+Wieliszew|52.4513|20.9683|mazowieckie|legionowski
+Wielka Nieszawka|52.9962|18.5097|kujawsko-pomorskie|Toruński
+Wielka Wieś|49.9363|20.8230|małopolskie|tarnowski
+Wielka Wieś|50.1569|19.8436|małopolskie|krakowski
+Wielka Wieś|51.0711|20.9666|świętokrzyskie|starachowicki
+Wielki Kack|54.4675|18.4881|pomorskie|Gdynia
+Wielkie Oczy|50.0236|23.1641|podkarpackie|lubaczowski
+Wielopole Skrzyńskie|49.9456|21.6149|podkarpackie|ropczycko-sędziszowski
+Wielowieś|50.5097|18.6161|śląskie|gliwicki
+Wieluń|51.2210|18.5696|łódzkie|wieluński
+Wieniawa|51.3617|20.7949|mazowieckie|przysuski
+Wieprz|49.6475|19.1801|śląskie|żywiecki
+Wieprz|49.8909|19.3569|małopolskie|wadowicki
+Wieruszów|51.2949|18.1555|łódzkie|wieruszowski
+Wierzawice|50.2362|22.4509|podkarpackie|leżajski
+Wierzbica|51.2494|21.0826|mazowieckie|Radomski
+Wierzbinek|52.4403|18.5109|wielkopolskie|Koniński
+Wierzbna|50.0331|22.6013|podkarpackie|jarosławski
+Wierzbno|50.9367|17.1796|dolnośląskie|oławski
+Wierzbno|52.3101|21.8590|mazowieckie|węgrowski
+Wierzchlas|51.2046|18.6654|łódzkie|wieluński
+Wierzchosławice|50.0248|20.8568|małopolskie|tarnowski
+Wierzchosławice|52.8692|18.3561|kujawsko-pomorskie|inowrocławski
+Wierzchowo|53.4601|16.0996|zachodniopomorskie|drawski
+Wierzchucino|54.7880|18.0031|pomorskie|pucki
+Wieszowa|50.3844|18.7592|śląskie|tarnogórski
+Wietrzychowice|50.1910|20.7650|małopolskie|tarnowski
+Wijewo|51.9163|16.1855|wielkopolskie|leszczyński
+Wilamowice|49.9170|19.1524|śląskie|Bielski
+Wilanów|52.1631|21.0875|mazowieckie|Warszawa
+Wilcza|50.1890|18.5967|śląskie|gliwicki
+Wilczogóra|52.4735|18.1674|wielkopolskie|Koniński
+Wilczyce|50.7469|21.6578|świętokrzyskie|sandomierski
+Wilczyce|51.1294|17.1547|dolnośląskie|wrocławski
+Wilczyn|52.4882|18.1613|wielkopolskie|Koniński
+Wilga|51.8521|21.3775|mazowieckie|garwoliński
+Wilkowice|49.7628|19.0897|śląskie|Bielski
+Wilkowice|51.8851|16.5342|wielkopolskie|leszczyński
+Wilkołaz|51.0147|22.3501|lubelskie|kraśnicki
+Wilków|51.0921|15.9282|dolnośląskie|złotoryjski
+Wilków|51.1016|17.6628|opolskie|namysłowski
+Wilków|51.2622|21.8776|lubelskie|opolski
+Winnica|52.6431|20.9411|mazowieckie|pułtuski
+Winów|50.6364|17.9060|opolskie|Opole
+Wiskitki|52.0883|20.3871|mazowieckie|żyrardowski
+Wisznice|51.7892|23.2084|lubelskie|bialski
+Wisła|49.6563|18.8591|śląskie|cieszyński
+Witanowice|49.9180|19.5258|małopolskie|wadowicki
+Witaszyce|51.9415|17.5618|wielkopolskie|jarociński
+Witkowice|49.9075|19.2796|małopolskie|oświęcimski
+Witkowo|52.4396|17.7726|wielkopolskie|gnieźnieński
+Witnica|52.6732|14.8977|lubuskie|gorzowski
+Witonia|52.1465|19.3005|łódzkie|łęczycki
+Witów|49.3247|19.8251|małopolskie|tatrzański
+Wizna|53.1952|22.3824|podlaskie|Łomżyński
+Wiązownica|50.0807|22.7067|podkarpackie|jarosławski
+Wiązów|50.8140|17.2021|dolnośląskie|strzeliński
+Więcbork|53.3538|17.4906|kujawsko-pomorskie|sępoleński
+Większyce|50.3366|18.1022|opolskie|kędzierzyńsko-kozielski
+Wińsko|51.4703|16.6139|dolnośląskie|wołowski
+Wiślica|50.3489|20.6744|świętokrzyskie|buski
+Wiśniew|52.0727|22.2939|mazowieckie|siedlecki
+Wiśniewo|53.0647|20.3481|mazowieckie|mławski
+Wiśniowa|49.7878|20.1150|małopolskie|myślenicki
+Wiśniowa|49.8690|21.6551|podkarpackie|strzyżowski
+Wleń|51.0164|15.6747|dolnośląskie|lwówecki
+Wodynie|52.0404|21.9557|mazowieckie|siedlecki
+Wodzierady|51.7183|19.1512|łódzkie|łaski
+Wodzisław|50.5205|20.1915|świętokrzyskie|jędrzejowski
+Wodzisław Śląski|50.0038|18.4720|śląskie|wodzisławski
+Wohyń|51.7564|22.7858|lubelskie|radzyński
+Wojaszówka|49.7778|21.6708|podkarpackie|krośnieński
+Wojciechowice|50.8423|21.5894|świętokrzyskie|opatowski
+Wojciechów|51.2354|22.2455|lubelskie|lubelski
+Wojcieszków|51.7692|22.3159|lubelskie|łukowski
+Wojcieszów|50.9519|15.9218|dolnośląskie|złotoryjski
+Wojkowice|50.3651|19.0365|śląskie|będziński
+Wojnicz|49.9580|20.8378|małopolskie|tarnowski
+Wojska Polskiego|49.8141|19.0067|śląskie|Bielsko-Biała
+Wojszyce|51.0584|17.0451|dolnośląskie|Wrocław
+Wojsławice|50.9192|23.5460|lubelskie|chełmski
+Wola|50.0174|19.1233|śląskie|pszczyński
+Wola|52.2348|20.9600|mazowieckie|Warszawa
+Wola Batorska|50.0526|20.2662|małopolskie|wielicki
+Wola Dębińska|49.9821|20.6878|małopolskie|brzeski
+Wola Filipowska|50.1343|19.5801|małopolskie|krakowski
+Wola Jachowa|50.8452|20.8581|świętokrzyskie|kielecki
+Wola Krzysztoporska|51.3442|19.5809|łódzkie|piotrkowski
+Wola Radziszowska|49.9056|19.7883|małopolskie|krakowski
+Wola Rębkowska|51.9018|21.5582|mazowieckie|garwoliński
+Wola Sernicka|51.4498|22.6835|lubelskie|lubartowski
+Wola Uhruska|51.3214|23.6263|lubelskie|włodawski
+Wola Zabierzowska|50.0726|20.3322|małopolskie|wielicki
+Wola Żarczycka|50.2912|22.2502|podkarpackie|leżajski
+Wolanów|51.3803|20.9770|mazowieckie|Radomski
+Wolbrom|50.3796|19.7583|małopolskie|olkuski
+Wolbórz|51.5020|19.8305|łódzkie|piotrkowski
+Wolin|53.8421|14.6146|zachodniopomorskie|kamieński
+Wolsztyn|52.1155|16.1171|wielkopolskie|wolsztyński
+Wołczyn|51.0185|18.0499|opolskie|kluczborski
+Wołomin|52.3401|21.2421|mazowieckie|wołomiński
+Wołowice|49.9888|19.7263|małopolskie|krakowski
+Wołów|51.3366|16.6443|dolnośląskie|wołowski
+Woźniki|49.9377|19.4908|małopolskie|wadowicki
+Wożniki|50.5893|19.0599|śląskie|lubliniecki
+Wrocław|51.1029|17.0301|dolnośląskie|Wrocław
+Wronki|52.7105|16.3804|wielkopolskie|szamotulski
+Wrzeszcz|54.3765|18.6075|pomorskie|Gdańsk
+Wrzeszcz Dolny|54.3847|18.6127|pomorskie|Gdańsk
+Wrzeszcz Górny|54.3798|18.5954|pomorskie|Gdańsk
+Września|52.3251|17.5652|wielkopolskie|wrzesiński
+Wrząsowice|49.9586|19.9465|małopolskie|krakowski
+Wróblew|51.6121|18.6149|łódzkie|sieradzki
+Wręczyca Wielka|50.8459|18.9209|śląskie|kłobucki
+Wschowa|51.8070|16.3166|lubuskie|wschowski
+Wydminy|53.9819|22.0324|warmińsko-mazurskie|giżycki
+Wymiarki|51.5111|15.0821|lubuskie|żagański
+Wyry|50.1330|18.9005|śląskie|mikołowski
+Wyrzysk|53.1530|17.2680|wielkopolskie|pilski
+Wysoka|49.9071|19.6036|małopolskie|wadowicki
+Wysoka|50.0447|22.2600|podkarpackie|łańcucki
+Wysoka|50.4299|19.3537|śląskie|zawierciański
+Wysoka|53.1809|17.0835|wielkopolskie|pilski
+Wysoka Głogowska|50.1602|22.0212|podkarpackie|rzeszowski
+Wysoka Strzyżowska|49.8306|21.7407|podkarpackie|strzyżowski
+Wysokie|50.9109|22.6660|lubelskie|lubelski
+Wysokie Mazowieckie|52.9166|22.5171|podlaskie|wysokomazowiecki
+Wyspa Sobieszewska|54.3326|18.8907|pomorskie|Gdańsk
+Wyszki|52.8413|22.9812|podlaskie|bielski
+Wyszków|52.5928|21.4584|mazowieckie|wyszkowski
+Wyszogród|52.3899|20.1908|mazowieckie|płocki
+Wyśmierzyce|51.6249|20.8139|mazowieckie|białobrzeski
+Wzgórze Mickiewicza|54.3432|18.6077|pomorskie|Gdańsk
+Wólka Niedźwiedzka|50.2423|22.1883|podkarpackie|rzeszowski
+Wólka Pełkińska|50.0955|22.6234|podkarpackie|jarosławski
+Wólka Podleśna|50.1178|22.1121|podkarpackie|rzeszowski
+Wólka Tanewska|50.5001|22.2611|podkarpackie|niżański
+Wąbrzeźno|53.2799|18.9477|kujawsko-pomorskie|wąbrzeski
+Wąchock|51.0739|21.0124|świętokrzyskie|starachowicki
+Wągrowiec|52.8084|17.1996|wielkopolskie|wągrowiecki
+Wąpielsk|53.1376|19.2779|kujawsko-pomorskie|rypiński
+Wąsosz|51.5622|16.6906|dolnośląskie|górowski
+Wąsosz|53.5221|22.3192|podlaskie|grajewski
+Wąwolnica|51.2947|22.1468|lubelskie|puławski
+Węgierska Górka|49.6078|19.1164|śląskie|żywiecki
+Węgliniec|51.2875|15.2289|dolnośląskie|zgorzelecki
+Węglówka|49.7342|20.0858|małopolskie|myślenicki
+Węgorzewo|54.2157|21.7372|warmińsko-mazurskie|węgorzewski
+Węgorzyno|53.5410|15.5596|zachodniopomorskie|łobeski
+Węgry|50.7432|18.0174|opolskie|opolski
+Węgrzce Wielkie|50.0149|20.1108|małopolskie|wielicki
+Węgrów|52.3995|22.0163|mazowieckie|węgrowski
+Władysławowo|54.7909|18.4009|pomorskie|pucki
+Władysławów|52.1031|18.4763|wielkopolskie|turecki
+Włochy|52.1794|20.9461|mazowieckie|Warszawa
+Włocławek|52.6482|19.0678|kujawsko-pomorskie|Włocławek
+Włodawa|51.5500|23.5500|lubelskie|włodawski
+Włodowice|50.5556|19.4516|śląskie|zawierciański
+Włosienica|50.0182|19.3167|małopolskie|oświęcimski
+Włoszakowice|51.9275|16.3646|wielkopolskie|leszczyński
+Włoszczowa|50.8526|19.9659|świętokrzyskie|włoszczowski
+Zabierzów|50.1142|19.7979|małopolskie|krakowski
+Zabierzów Bocheński|50.0682|20.3190|małopolskie|wielicki
+Zaborze|49.8728|18.8037|śląskie|cieszyński
+Zaborze|50.0217|19.2407|małopolskie|oświęcimski
+Zabrze|50.3249|18.7858|śląskie|Zabrze
+Zabrzeg|49.9162|18.9429|śląskie|Bielski
+Zabór|51.9519|15.7168|lubuskie|zielonogórski
+Zabłocie|49.9028|18.7815|śląskie|cieszyński
+Zabłudów|53.0144|23.3383|podlaskie|białostocki
+Zacisze|51.1230|17.0746|dolnośląskie|Wrocław
+Zacisze-Zalesie-Szczytniki|51.1144|17.0741|dolnośląskie|Wrocław
+Zadzim|51.7767|18.8493|łódzkie|poddębicki
+Zagnańsk|50.9804|20.6631|świętokrzyskie|kielecki
+Zagrodno|51.1913|15.8653|dolnośląskie|złotoryjski
+Zagórnik|49.8371|19.3787|małopolskie|wadowicki
+Zagórz|49.5146|22.2671|podkarpackie|sanocki
+Zagórze|50.0945|19.4036|małopolskie|chrzanowski
+Zagórzyce|50.0169|21.6752|podkarpackie|ropczycko-sędziszowski
+Zagórów|52.1683|17.8956|wielkopolskie|słupecki
+Zahutyń|49.5299|22.2336|podkarpackie|sanocki
+Zakliczyn|49.8559|20.8093|małopolskie|tarnowski
+Zaklików|50.7577|22.1023|podkarpackie|stalowowolski
+Zakopane|49.2990|19.9489|małopolskie|tatrzański
+Zakroczym|52.4335|20.6121|mazowieckie|nowodworski
+Zakrzew|50.8900|22.5911|lubelskie|lubelski
+Zakrzew|51.4410|21.0010|mazowieckie|Radomski
+Zakrzewo|53.4119|17.1547|wielkopolskie|złotowski
+Zakrzów|49.8256|19.6497|małopolskie|wadowicki
+Zakrzów|51.1662|17.1369|dolnośląskie|Wrocław
+Zakrzówek|50.9512|22.3814|lubelskie|kraśnicki
+Zalas|50.0803|19.6213|małopolskie|krakowski
+Zalesie|50.0123|22.5326|podkarpackie|przeworski
+Zalesie|52.0374|23.3636|lubelskie|bialski
+Zalesie Górne|52.0277|21.0366|mazowieckie|piaseczyński
+Zalesie i Stadion|51.1197|17.0919|dolnośląskie|Wrocław
+Zaleszany|50.6480|21.8907|podkarpackie|stalowowolski
+Zalewo|53.8453|19.6052|warmińsko-mazurskie|iławski
+Zamarski|49.7825|18.6697|śląskie|cieszyński
+Zambrów|52.9855|22.2432|podlaskie|zambrowski
+Zamch|50.3171|23.0279|lubelskie|biłgorajski
+Zamość|50.7231|23.2520|lubelskie|Zamość
+Zaniemyśl|52.1556|17.1623|wielkopolskie|średzki
+Zapolice|51.5432|18.8834|łódzkie|zduńskowolski
+Zarszyn|49.5818|22.0128|podkarpackie|sanocki
+Zarzecze|49.7193|19.1753|śląskie|żywiecki
+Zarzecze|49.9863|22.5372|podkarpackie|przeworski
+Zarzecze|50.3672|19.6959|małopolskie|olkuski
+Zarzecze|50.5277|22.1952|podkarpackie|niżański
+Zaspa-Młyniec|54.3913|18.5985|pomorskie|Gdańsk
+Zaspa-Rozstaje|54.3967|18.6130|pomorskie|Gdańsk
+Zator|49.9960|19.4380|małopolskie|oświęcimski
+Zatory|52.5993|21.1826|mazowieckie|pułtuski
+Zawadzkie|50.6050|18.4847|opolskie|strzelecki
+Zawichost|50.8074|21.8541|świętokrzyskie|sandomierski
+Zawidz|52.8274|19.8737|mazowieckie|sierpecki
+Zawidów|51.0255|15.0621|śląskie|
+Zawiercie|50.4877|19.4168|śląskie|zawierciański
+Zawoja|49.6440|19.5423|małopolskie|suski
+Załuski|52.5115|20.5286|mazowieckie|płoński
+Zblewo|53.9337|18.3226|pomorskie|starogardzki
+Zbrosławice|50.4161|18.7544|śląskie|tarnogórski
+Zbuczyn|52.0897|22.4383|mazowieckie|siedlecki
+Zbytków|49.9229|18.7270|śląskie|cieszyński
+Zbójna|53.2429|21.7881|podlaskie|Łomżyński
+Zbójno|53.0085|19.1575|kujawsko-pomorskie|golubsko-dobrzyński
+Zbąszynek|52.2431|15.8165|lubuskie|świebodziński
+Zbąszyń|52.2509|15.9252|wielkopolskie|nowotomyski
+Zduny|51.6458|17.3769|wielkopolskie|krotoszyński
+Zduńska Wola|51.5992|18.9397|łódzkie|zduńskowolski
+Zdziechowice Drugie|50.7848|22.1100|podkarpackie|stalowowolski
+Zdzieszowice|50.4248|18.1235|opolskie|krapkowicki
+Zebrzydowice|49.8779|18.6113|śląskie|cieszyński
+Zebrzydowice|49.8903|19.6729|małopolskie|wadowicki
+Zebrzydowice|50.1000|18.5000|śląskie|Rybnik
+Zelów|51.4645|19.2197|łódzkie|bełchatowski
+Zembrzyce|49.7752|19.6012|małopolskie|suski
+Zgierz|51.8556|19.4062|łódzkie|zgierski
+Zgorzelec|51.1494|15.0084|dolnośląskie|zgorzelecki
+Zgorzelisko|51.1383|17.1336|dolnośląskie|Wrocław
+Zgłobień|50.0127|21.8549|podkarpackie|rzeszowski
+Zielona Góra|51.9355|15.5064|lubuskie|
+Zielonka|52.3038|21.1602|mazowieckie|wołomiński
+Zielonki|50.1209|19.9216|małopolskie|krakowski
+Ziębice|50.6012|17.0406|dolnośląskie|ząbkowicki
+Zlote Lany|49.8143|19.0717|śląskie|Bielsko-Biała
+Zmiennica|49.6765|21.9660|podkarpackie|brzozowski
+Zubrzyca Dolna|49.5269|19.6734|małopolskie|nowotarski
+Zubrzyca Górna|49.5617|19.6497|małopolskie|nowotarski
+Zwierzyniec|50.6140|22.9751|lubelskie|zamojski
+Zwierzyń|52.8321|15.5676|lubuskie|strzelecko-drezdenecki
+Zwoleń|51.3554|21.5877|mazowieckie|zwoleński
+Ząbki|52.2927|21.1054|mazowieckie|wołomiński
+Ząbkowice Śląskie|50.5897|16.8124|dolnośląskie|ząbkowicki
+Zębowice|50.7629|18.3443|opolskie|oleski
+Zławieś Wielka|53.0956|18.3290|kujawsko-pomorskie|Toruński
+Złocieniec|53.5329|16.0113|zachodniopomorskie|drawski
+Złoczew|51.4172|18.6036|łódzkie|sieradzki
+Złota|49.8806|20.6933|małopolskie|brzeski
+Złota|50.3816|20.5936|świętokrzyskie|pińczowski
+Złotniki|51.1377|16.8892|dolnośląskie|Wrocław
+Złotniki|52.4941|16.8450|wielkopolskie|poznański
+Złotniki Kujawskie|52.8994|18.1456|kujawsko-pomorskie|inowrocławski
+Złotoryja|51.1264|15.9198|dolnośląskie|złotoryjski
+Złoty Stok|50.4447|16.8759|dolnośląskie|ząbkowicki
+Złotów|53.3635|17.0408|wielkopolskie|złotowski
+Ćmielów|50.8903|21.5143|świętokrzyskie|ostrowiecki
+Łabiszyn|52.9521|17.9197|kujawsko-pomorskie|żniński
+Łabowa|49.5277|20.8550|małopolskie|nowosądecki
+Łabunie|50.6552|23.3662|lubelskie|zamojski
+Łagiewniki|50.7909|16.8446|dolnośląskie|dzierżoniowski
+Łagów|50.7752|21.0843|świętokrzyskie|kielecki
+Łagów|51.1583|15.0437|dolnośląskie|zgorzelecki
+Łagów|52.3343|15.2977|lubuskie|świebodziński
+Łajski|52.4287|20.9495|mazowieckie|legionowski
+Łambinowice|50.5387|17.5610|opolskie|nyski
+Łanięta|52.3620|19.2803|łódzkie|kutnowski
+Łapanów|49.8654|20.2915|małopolskie|bocheński
+Łapczyca|49.9599|20.3845|małopolskie|bocheński
+Łapsze Niżne|49.3981|20.2434|małopolskie|nowotarski
+Łapy|52.9911|22.8842|podlaskie|białostocki
+Łasin|53.5179|19.0883|kujawsko-pomorskie|grudziądzki
+Łask|51.5906|19.1328|łódzkie|łaski
+Łaskarzew|51.7899|21.5912|mazowieckie|garwoliński
+Łaszczów|50.5333|23.7256|lubelskie|tomaszowski
+Łaziska|49.9357|18.4471|śląskie|wodzisławski
+Łaziska|51.1423|21.8792|lubelskie|opolski
+Łaziska Górne|50.1495|18.8422|śląskie|mikołowski
+Łazy|50.4277|19.3946|śląskie|zawierciański
+Łazy|52.0835|20.8742|mazowieckie|piaseczyński
+Łańcut|50.0687|22.2291|podkarpackie|łańcucki
+Łeba|54.7610|17.5555|pomorskie|lęborski
+Łobez|53.6392|15.6213|zachodniopomorskie|łobeski
+Łobodno|50.9308|18.9909|śląskie|kłobucki
+Łobżenica|53.2624|17.2557|wielkopolskie|pilski
+Łochów|52.5308|21.6816|mazowieckie|węgrowski
+Łodygowice|49.7299|19.1394|śląskie|żywiecki
+Łomazy|51.9044|23.1766|lubelskie|bialski
+Łomianki|52.3341|20.8860|mazowieckie|warszawski zachodni
+Łomża|53.1781|22.0593|podlaskie|Łomża
+Łoniów|50.5644|21.5260|świętokrzyskie|sandomierski
+Łopiennik Górny|51.0408|23.0183|lubelskie|krasnostawski
+Łopuszka Wielka|49.9345|22.3930|podkarpackie|przeworski
+Łopuszna|49.4728|20.1302|małopolskie|nowotarski
+Łopuszno|50.9486|20.2508|świętokrzyskie|kielecki
+Łosice|52.2113|22.7180|mazowieckie|łosicki
+Łosiów|50.7910|17.5659|opolskie|brzeski
+Łososina Dolna|49.7498|20.6313|małopolskie|nowosądecki
+Łowicz|52.1071|19.9453|łódzkie|
+Łubianka|53.1386|18.4811|kujawsko-pomorskie|Toruński
+Łubniany|50.7860|18.0011|opolskie|opolski
+Łubnice|50.4116|21.1501|świętokrzyskie|staszowski
+Łubnice|51.1641|18.2907|łódzkie|wieruszowski
+Łubowo|52.5117|17.4533|wielkopolskie|gnieźnieński
+Łubowo|53.5863|16.3918|zachodniopomorskie|szczecinecki
+Łucka|51.4365|22.6358|lubelskie|lubartowski
+Łukowa|50.0930|20.9755|małopolskie|tarnowski
+Łukowa|50.3743|22.9435|lubelskie|biłgorajski
+Łukowica|49.6111|20.4829|małopolskie|limanowski
+Łuków|51.9290|22.3796|lubelskie|łukowski
+Łużna|49.7129|21.0464|małopolskie|gorlicki
+Łyse|53.3644|21.5649|mazowieckie|ostrołęcki
+Łysomice|53.0863|18.6200|kujawsko-pomorskie|Toruński
+Łyszkowice|51.9855|19.9065|łódzkie|
+Łódź|51.7706|19.4739|łódzkie|Łódź
+Łąck|52.4662|19.6114|mazowieckie|płocki
+Łącko|49.5576|20.4359|małopolskie|nowosądecki
+Łączany|49.9841|19.5787|małopolskie|wadowicki
+Łączna|51.0023|20.7971|świętokrzyskie|skarżyski
+Łąg|53.8297|18.0663|pomorskie|chojnicki
+Łąka Prudnicka|50.3106|17.5281|opolskie|prudnicki
+Łęczna|51.3012|22.8814|lubelskie|łęczyński
+Łęczyca|52.0596|19.1997|łódzkie|łęczycki
+Łęczyce|54.5941|17.8593|pomorskie|wejherowski
+Łęgowo|54.2264|18.6428|pomorskie|gdański
+Łęka Opatowska|51.2123|18.1071|wielkopolskie|kępiński
+Łękawica|49.7221|19.2650|śląskie|żywiecki
+Łęki|49.8100|21.6602|podkarpackie|krośnieński
+Łęki Dolne|49.9739|21.2474|podkarpackie|dębicki
+Łęki Dukielskie|49.5996|21.6766|podkarpackie|krośnieński
+Łęki Górne|49.9739|21.1743|podkarpackie|dębicki
+Łęki Szlacheckie|51.1877|19.7980|łódzkie|piotrkowski
+Łęknica|51.5415|14.7358|lubuskie|żarski
+Łętownia|49.6975|19.8711|małopolskie|suski
+Łętownia|50.3248|22.2340|podkarpackie|leżajski
+Ścinawa|51.4163|16.4251|dolnośląskie|lubiński
+Ślemień|49.7183|19.3673|śląskie|żywiecki
+Ślesin|52.3704|18.3064|wielkopolskie|Koniński
+Ślesin|53.1651|17.7026|kujawsko-pomorskie|nakielski
+Śliwice|53.7088|18.1737|kujawsko-pomorskie|tucholski
+Śmigiel|52.0134|16.5270|wielkopolskie|kościański
+Śmiłowo|53.1365|16.9208|wielkopolskie|pilski
+Śniadowo|53.0387|21.9908|podlaskie|Łomżyński
+Śrem|52.0887|17.0151|wielkopolskie|śremski
+Środa Wielkopolska|52.2284|17.2762|wielkopolskie|średzki
+Środa Śląska|51.1641|16.5951|dolnośląskie|średzki
+Środmieście|54.3505|18.6556|pomorskie|Gdańsk
+Śródmieście|51.1132|17.0815|dolnośląskie|Wrocław
+Śródmieście|52.2290|21.0164|mazowieckie|Warszawa
+Śródmieście Bielsko|49.8194|19.0440|śląskie|Bielsko-Biała
+Świdnica|50.8438|16.4886|dolnośląskie|świdnicki
+Świdnica|51.8884|15.3901|lubuskie|zielonogórski
+Świdnik|51.2190|22.6962|lubelskie|świdnicki
+Świdwin|53.7746|15.7767|zachodniopomorskie|świdwiński
+Świebodzice|50.8597|16.3197|dolnośląskie|świdnicki
+Świebodzin|52.2475|15.5335|lubuskie|świebodziński
+Świecie|53.4095|18.4474|kujawsko-pomorskie|świecki
+Świecie nad Osą|53.4440|19.1017|kujawsko-pomorskie|grudziądzki
+Świedziebnia|53.1521|19.5546|kujawsko-pomorskie|brodnicki
+Świekatowo|53.4186|18.0973|kujawsko-pomorskie|świecki
+Świeradów-Zdrój|50.9092|15.3431|dolnośląskie|lubański
+Świercze|52.6705|20.7639|mazowieckie|pułtuski
+Świerczewo|53.4273|14.5130|zachodniopomorskie|Szczecin
+Świerczów|50.9602|17.7588|opolskie|namysłowski
+Świerklaniec|50.4424|18.9373|śląskie|tarnogórski
+Świerklany Dolne|50.0183|18.5770|śląskie|rybnicki
+Świerklany Górne|50.0277|18.5905|śląskie|rybnicki
+Świerzawa|51.0138|15.8952|dolnośląskie|złotoryjski
+Świerzno|53.9650|14.9654|zachodniopomorskie|kamieński
+Świlcza|50.0718|21.8980|podkarpackie|rzeszowski
+Świnice Warckie|52.0407|18.9179|łódzkie|łęczycki
+Świnna|49.6580|19.2541|śląskie|żywiecki
+Świnoujście|53.9105|14.2471|zachodniopomorskie|Świnoujście
+Świątniki Górne|49.9343|19.9536|małopolskie|krakowski
+Święciechowa|51.8550|16.4980|wielkopolskie|leszczyński
+Święta Katarzyna|51.0260|17.1146|dolnośląskie|wrocławski
+Świętajno|53.5669|21.2155|warmińsko-mazurskie|szczycieński
+Świętochłowice|50.2964|18.9173|śląskie|Świętochłowice
+Żabia Wola|52.0317|20.6911|mazowieckie|grodziski
+Żabianka-Wejhera-Jelitkowo-Tysiąclecia|54.4231|18.5744|pomorskie|Gdańsk
+Żabieniec|52.0586|21.0482|mazowieckie|piaseczyński
+Żabnica|49.5814|19.1562|śląskie|żywiecki
+Żabno|50.1333|20.8862|małopolskie|tarnowski
+Żagań|51.6176|15.3149|lubuskie|żagański
+Żarki|50.0826|19.3520|małopolskie|chrzanowski
+Żarki|50.6252|19.3636|śląskie|myszkowski
+Żarki-Letnisko|50.6230|19.2751|śląskie|myszkowski
+Żarnów|51.2461|20.1748|łódzkie|opoczyński
+Żary|51.6420|15.1373|lubuskie|żarski
+Żarów|50.9412|16.4947|dolnośląskie|świdnicki
+Żegocina|49.8139|20.4196|małopolskie|bocheński
+Żelazków|51.8542|18.1743|wielkopolskie|kaliski
+Żelechlinek|51.7121|20.0346|łódzkie|tomaszowski
+Żelechów|51.8105|21.8972|mazowieckie|garwoliński
+Żelistrzewo|54.6777|18.4174|pomorskie|pucki
+Żerków|52.0688|17.5635|wielkopolskie|jarociński
+Żernica|50.2477|18.6155|śląskie|gliwicki
+Żerniki|51.1234|16.9202|dolnośląskie|Wrocław
+Żerniki Wrocławskie|51.0331|17.0566|dolnośląskie|wrocławski
+Żmigród|51.4667|16.9056|dolnośląskie|trzebnicki
+Żnin|52.8496|17.7199|kujawsko-pomorskie|żniński
+Żoliborz|52.2690|20.9864|mazowieckie|Warszawa
+Żory|50.0452|18.7006|śląskie|Żory
+Żołynia|50.1620|22.3083|podkarpackie|łańcucki
+Żołędowo|53.2186|18.0561|kujawsko-pomorskie|bydgoski
+Żukowo|54.3422|18.3648|pomorskie|kartuski
+Żurawica|49.8235|22.7892|podkarpackie|przemyski
+Żurawiczki|50.0137|22.4995|podkarpackie|przeworski
+Żuromin|53.0661|19.9089|mazowieckie|żuromiński
+Żurowa|49.8264|21.1689|małopolskie|tarnowski
+Żychlin|52.2440|19.6261|łódzkie|kutnowski
+Żyraków|50.0855|21.3962|podkarpackie|dębicki
+Żyrardów|52.0488|20.4460|mazowieckie|żyrardowski
+Żyrzyn|51.4992|22.0917|lubelskie|puławski
+Żywiec|49.6853|19.1924|śląskie|żywiecki
+Żórawina|50.9808|17.0367|dolnośląskie|wrocławski
+Żółkiewka|50.9099|22.8346|lubelskie|krasnostawski

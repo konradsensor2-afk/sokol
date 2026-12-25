@@ -1,0 +1,30 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Program sztabu G-Force (WPF). Zawsze 32 bity: ten sam plik działa na Windows 32- i 64-bitowym. -->
+  <PropertyGroup>
+    <AssemblyName>SokolGForce</AssemblyName>
+    <RootNamespace />
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <OutputType>WinExe</OutputType>
+    <UseWPF>true</UseWPF>
+    <TargetFramework>net10.0-windows7.0</TargetFramework>
+    <RuntimeIdentifier>win-x86</RuntimeIdentifier>
+    <PlatformTarget>x86</PlatformTarget>
+    <SelfContained>true</SelfContained>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+    <LangVersion>14.0</LangVersion>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <Nullable>disable</Nullable>
+    <NoWarn>$(NoWarn);CS8632;CS0649;CS4014;CS1998;CS0108;CS0618;SYSLIB0057;WPF0001</NoWarn>
+    <DebugType>none</DebugType>
+    <SatelliteResourceLanguages>pl</SatelliteResourceLanguages>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>../usluga/app.ico</ApplicationIcon>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../wspolne/*.cs" LinkBase="GForce.Wspolne" />
+    <ApplicationDefinition Include="GForce/App.xaml" LogicalName="app.xaml" />
+    <Page Remove="GForce/App.xaml;styl.xaml" />
+    <Page Include="styl.xaml" LogicalName="styl.xaml" />
+    <Resource Include="zasoby/*" LogicalName="zasoby/%(Filename)%(Extension)" />
+  </ItemGroup>
+</Project>

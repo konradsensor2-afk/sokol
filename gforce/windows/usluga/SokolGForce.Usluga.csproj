@@ -1,0 +1,33 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <!-- Serwer sztabu G-Force (usługa Windows). Do testów na Linuksie: dotnet build -p:RID=linux-x64, potem uruchom z opcją konsola. -->
+  <PropertyGroup>
+    <RID Condition="'$(RID)' == ''">win-x86</RID>
+    <AssemblyName>SokolGForce.Usluga</AssemblyName>
+    <RootNamespace />
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0-windows7.0</TargetFramework>
+    <TargetFramework Condition="'$(RID)' != 'win-x86'">net10.0</TargetFramework>
+    <RuntimeIdentifier>$(RID)</RuntimeIdentifier>
+    <PlatformTarget Condition="'$(RID)' == 'win-x86'">x86</PlatformTarget>
+    <SelfContained>true</SelfContained>
+    <SelfContained Condition="'$(RID)' != 'win-x86'">false</SelfContained>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+    <LangVersion>14.0</LangVersion>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <Nullable>disable</Nullable>
+    <NoWarn>$(NoWarn);CS8632;CS0649;CS4014;CS1998;CS0618;CA1416;CA2022;SYSLIB0057;ASP0019</NoWarn>
+    <DebugType>none</DebugType>
+    <SatelliteResourceLanguages>pl</SatelliteResourceLanguages>
+    <!-- 32-bitowy proces ma mało adresów pamięci: serwerowy GC rezerwuje je osobno dla każdego rdzenia -->
+    <ServerGarbageCollection>false</ServerGarbageCollection>
+    <ApplicationIcon>app.ico</ApplicationIcon>
+    <EnableDefaultContentItems>false</EnableDefaultContentItems>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../wspolne/*.cs" LinkBase="GForce.Wspolne" />
+    <EmbeddedResource Include="super.pub" LogicalName="super.pub" />
+    <EmbeddedResource Include="www/*" LogicalName="www/%(Filename)%(Extension)" />
+    <PackageReference Include="System.ServiceProcess.ServiceController" Version="10.0.0" />
+  </ItemGroup>
+</Project>
