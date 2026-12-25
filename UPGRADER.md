@@ -1,0 +1,25 @@
+# Sokół i CCTVG Upgrader – umowa
+Podstawa: `CCTVG_Upgrader_architektura.md` (24.12.2026). Tu jest tylko to, co dotyczy Sokoła.
+
+## Sokół CCTVG, Windows – gotowe po stronie Sokoła
+- Kod programu: `sokol-cctvg`. Trzeba go dodać do listy programów na serwerze Upgradera.
+- Wpis `C:\ProgramData\CCTVG\Upgrader\programy\sokol-cctvg.json` tworzy instalator za zgodą administratora (`Sokol.exe --zarejestruj`), a usuwa odinstalowanie (`--wyrejestruj`). Folder `programy` zmienia tylko administrator.
+- Sokół woła `<Program Files (x86)>\CCTVG\Upgrader\CCTVG_Upgrader.exe --program sokol-cctvg` minutę po starcie i co 24 h oraz po kliknięciu „Aktualizacje”.
+- Nie woła, gdy trwa lub jest wstrzymana akcja, gdy jest niepotwierdzony SOS albo gdy nie wiadomo (serwer nie odpowiada).
+
+## Co musi umieć Upgrader
+1. **Instalować Sokoła na koncie zalogowanego użytkownika, bez administratora.** Sokół siedzi w `%LOCALAPPDATA%\Programs\SokolCCTVG` (pole `"instalacja": "uzytkownik"`). Instalator uruchomiony jako inny administrator trafiłby na jego konto.
+2. Cicha instalacja: `/S`. Kod 2 = Sokół jest uruchomiony, nic nie zmieniono. Cicha instalacja nie rusza skrótów.
+3. Zamykać Sokoła zwykłym zamknięciem okna, nigdy siłą: to wyłącza serwer dla telefonów. Program działa, dopóki istnieje mutex z pola `blokada`.
+4. **Zapytać o akcję jeszcze raz tuż przed instalacją**, bo między powiadomieniem a kliknięciem mogła ruszyć. Najprościej: zamknięcie okna Sokoła pyta użytkownika, a odmowa przerywa aktualizację.
+5. Po udanej instalacji wpisać nową wersję do pliku JSON (cicha instalacja nie ma praw, żeby to zrobić). Sprawdzić ją można w wersji pliku `Sokol.exe` albo w `HKCU\...\Uninstall\SokolCCTVG\DisplayVersion`.
+6. Dane akcji są w `%LOCALAPPDATA%\SokolCCTVG` i zostają. Kopia przed aktualizacją: ten folder bez `WebView2` i `dotnet`.
+7. Zabezpieczyć cały folder `C:\ProgramData\CCTVG`, nie tylko `programy`.
+
+## Telefon CCTVG – gotowe
+Upgrader aktualizuje sztab, a w nim jest APK. Telefon widzi nowszą wersję i po akcji pokazuje „Jest nowa wersja”. Działa też bez internetu. APK musi mieć oryginalny podpis, inaczej Android go odrzuci.
+
+## Jeszcze nie ma
+- Moduły (`folder_modulow` jest pusty, Sokół ich nie wczytuje).
+- Telefon G-Force: czeka na serwer Upgradera (etap 5) albo na pliki sztabu G-Force. Proponowany kod: `sokol-gforce`.
+- Dokładanie samego Upgradera do instalatora Sokoła: gdy będzie gotowy `upgrader-pakiet` (`cctvg_upgrader.nsh`).

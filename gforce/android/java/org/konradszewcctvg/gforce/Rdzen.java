@@ -265,6 +265,12 @@ public class Rdzen {
         }
     }
 
+    /** Zrozumiały powód dla ratownika. Szczegóły techniczne są w „Sprawdź połączenie”. */
+    private static String powod(IOException e) {
+        String t = etap(e);
+        return t.startsWith("błąd szyfrowania") || t.equals(String.valueOf(e.getMessage())) ? "" : ": " + t;
+    }
+
     private static String etap(IOException iOException) {
         for (Throwable th = iOException; th != null; th = th.getCause()) {
             if (th instanceof CertificateException) {
@@ -1204,7 +1210,7 @@ public class Rdzen {
                 }
             }
         }
-        throw new Nieudane(waga(iOException) == 5 ? opis(iOException) : ((iOException instanceof SocketTimeoutException) || (iOException instanceof ConnectException) || (iOException instanceof NoRouteToHostException) || (iOException instanceof SSLException)) ? "Brak połączenia ze sztabem. " + str5 + ": " + etap(iOException) + "." : opis(iOException), iOException);
+        throw new Nieudane(waga(iOException) == 5 ? opis(iOException) : ((iOException instanceof SocketTimeoutException) || (iOException instanceof ConnectException) || (iOException instanceof NoRouteToHostException) || (iOException instanceof SSLException)) ? "Brak połączenia ze sztabem" + powod(iOException) + "." : opis(iOException), iOException);
     }
 
     public String zapiszPlik(byte[] bArr) throws IOException {

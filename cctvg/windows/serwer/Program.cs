@@ -328,6 +328,14 @@ public class Program
 				ok = true
 			});
 		}));
+		// dla Upgradera: w trakcie akcji i przy niepotwierdzonym SOS nie wolno proponować aktualizacji
+		endpoints.MapGet("/trwa", (Func<IResult>)(() =>
+		{
+			lock (store.Gate)
+			{
+				return Odp.Json(new { trwa = (store.Op != null && store.Op.Status is not ("planowana" or "zakończona")) || store.Alarms.Values.Any(s => s.AckT == 0) });
+			}
+		}));
 		endpoints.MapGet("/state", (Func<HttpContext, int?, IResult>)((HttpContext c, int? since) =>
 		{
 			Member member = BoardOf(c);
@@ -1419,6 +1427,7 @@ public class Program
 			return Odp.Json(new
 			{
 				serwery = Servers(),
+				apk = NowaApka(),
 				profile = Profile(m),
 				op = op,
 				joined = joined,
@@ -1667,6 +1676,7 @@ public class Program
 						goal = (flag ? store.Op.Goal : "")
 					},
 					serwery = Servers(),
+					apk = NowaApka(),
 					chatAll = store.Op.ChatAll,
 					formations = (flag ? store.Formations : null),
 					planVer = store.PlanVer,
@@ -2081,6 +2091,11 @@ public class Program
 			{
 				return -1L;
 			}
+		}
+		// telefon sam porównuje z tym swoją wersję; serwer w internecie nie wystawia strony pobierania po http
+		object NowaApka()
+		{
+			return (remoteAdmin || !File.Exists(apk)) ? null : new { wersja = WersjaApk(), port = httpPort };
 		}
 		string WersjaApk()
 		{

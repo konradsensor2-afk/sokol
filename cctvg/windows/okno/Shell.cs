@@ -162,6 +162,17 @@ internal sealed class Shell : Form
 			{
 				((Control)this).BeginInvoke((Delegate)new Action(Change));
 			}
+			else if (text == "aktualizacja" && Own(e.Source))
+			{
+				Task.Run(() =>
+				{
+					string t = Upgrader.Recznie();
+					if (t != null)
+					{
+						((Control)this).BeginInvoke((Delegate)new Action(() => MessageBox.Show((IWin32Window)(object)this, t, "SOKÓŁ CCTVG – aktualizacje", MessageBoxButtons.OK, MessageBoxIcon.Information)));
+					}
+				});
+			}
 		};
 		c.NavigationCompleted += (object s, CoreWebView2NavigationCompletedEventArgs e) =>
 		{

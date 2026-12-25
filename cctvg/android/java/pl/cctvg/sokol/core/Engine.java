@@ -133,6 +133,36 @@ public class Engine {
         save();
     }
 
+    /** Wersja tej aplikacji, ustawia ją Core. */
+    public static volatile String wersja = "";
+    private Map<String, Object> apk;
+
+    private void nowaApka(String baza, Object o) {
+        Map<String, Object> m = Json.obj(o);
+        int port = (int) Json.num(m.get("port"));
+        String w = Json.str(m.get("wersja"));
+        this.apk = w.matches("\\d{1,4}(\\.\\d{1,4}){1,3}") && port > 0 && port < 65536 ? Json.map("wersja", w, "url", "http://" + java.net.URI.create(baza).getHost() + ":" + port + "/pobierz") : null;
+    }
+
+    /** Adres strony z nowszą aplikacją albo null. W trakcie akcji i przy SOS telefon nie zawraca tym głowy. */
+    public synchronized String nowaWersja() {
+        if (this.apk == null || !nowsza(Json.str(this.apk.get("wersja")), wersja) || sharing() || hasPending() || sosState() != 0 || (joined() && !"planowana".equals(s("opStatus")) && !"zakończona".equals(s("opStatus")))) {
+            return null;
+        }
+        return Json.str(this.apk.get("url"));
+    }
+
+    static boolean nowsza(String a, String b) {
+        String[] x = a.split("\\."), y = b.split("\\.");
+        for (int i = 0; i < Math.max(x.length, y.length); i++) {
+            int p = i < x.length ? Integer.parseInt(x[i]) : 0, q = i < y.length && y[i].matches("\\d{1,4}") ? Integer.parseInt(y[i]) : 0;
+            if (p != q) {
+                return p > q;
+            }
+        }
+        return false;
+    }
+
     private static boolean badPin(String str) {
         return (str == null || str.matches("[0-9a-fA-F]{64}")) ? false : true;
     }
@@ -790,6 +820,7 @@ public class Engine {
                 return false;
             }
             servers(this.st, str, Json.obj(call.body).get("serwery"));
+            nowaApka(str, Json.obj(call.body).get("apk"));
             apply(Json.obj(call.body));
             return true;
         }
@@ -967,6 +998,7 @@ public class Engine {
                     }
                     Map<String, Object> obj = Json.obj(call.body);
                     servers(this.acc, a, obj.get("serwery"));
+                    nowaApka(a, obj.get("apk"));
                     this.acc.put("profile", obj.get("profile"));
                     this.acc.put("op", obj.get("op"));
                     this.acc.put("joined", obj.get("joined"));
@@ -1757,7 +1789,7 @@ public class Engine {
             Map<String, Object> map = hasAccount() ? Json.map("number", a("number"), "profile", this.acc.get("profile"), "op", this.acc.get("op"), "joined", this.acc.get("joined"), "funcs", this.acc.get("funcs"), "error", a("error")) : null;
             Map<String, Object> obj = Json.obj(this.acc.get("local"));
             Map<String, Object> map2 = hasLocal() ? Json.map("id", obj.get("regId"), "rank", obj.get("rank"), "first", obj.get("first"), "last", obj.get("last"), "leader", obj.get("leader"), "error", obj.get("error")) : null;
-            Object[] objArr = new Object[84];
+            Object[] objArr = new Object[86];
             objArr[0] = "local";
             objArr[1] = map2;
             objArr[2] = "codes";
@@ -1842,6 +1874,8 @@ public class Engine {
             objArr[81] = a("lastNumber");
             objArr[82] = "note";
             objArr[83] = a("note");
+            objArr[84] = "update";
+            objArr[85] = nowaWersja() != null ? this.apk.get("wersja") : null;
             write = Json.write(Json.map(objArr));
         }
         return write;

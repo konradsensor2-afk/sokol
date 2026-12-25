@@ -320,6 +320,15 @@ public class MainActivity extends Activity {
             } catch (Exception e2) {
                 say("Brak galerii.");
             }
+        } else if (str.equals("update")) {
+            String adres = Core.get(this).nowaWersja();
+            if (adres != null) {
+                try {
+                    startActivity(new Intent("android.intent.action.VIEW", Uri.parse(adres)));
+                } catch (Exception e3) {
+                    say("Brak przeglądarki. Otwórz na telefonie: " + adres);
+                }
+            }
         } else if (str.equals("dial")) {
             startActivity(new Intent("android.intent.action.DIAL", Uri.parse("tel:112")));
         }

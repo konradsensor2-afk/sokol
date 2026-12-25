@@ -6,6 +6,7 @@ RequestExecutionLevel user
 !include MUI2.nsh
 !include LogicLib.nsh
 !include WinVer.nsh
+!include Sections.nsh
 !define KLUCZ "Software\Microsoft\Windows\CurrentVersion\Uninstall\SokolCCTVG"
 Name "SOKÓŁ CCTVG ${WERSJA}"
 OutFile "${WYNIK}"
@@ -40,6 +41,8 @@ VIAddVersionKey /LANG=1045 "LegalCopyright" "CCTVG"
 !insertmacro MUI_UNPAGE_INSTFILES
 !insertmacro MUI_LANGUAGE "Polish"
 
+Var Aktualizacja ; 1 = cicha instalacja na istniejącą wersję: nie ruszamy skrótów, bo może je prowadzić Strażnik licencji
+
 !macro CZY_DZIALA U
 Function ${U}CzyDziala
   ponow:
@@ -61,6 +64,11 @@ Function .onInit
     Abort
   ${EndIf}
   Call CzyDziala
+  StrCpy $Aktualizacja 0
+  ${If} ${Silent}
+  ${AndIf} ${FileExists} "$INSTDIR\Sokol.exe"
+    StrCpy $Aktualizacja 1
+  ${EndIf}
 FunctionEnd
 Function un.onInit
   Call un.CzyDziala
@@ -74,7 +82,9 @@ Section "SOKÓŁ CCTVG (wymagane)" S1
   SetOutPath "$INSTDIR"
   File /r "${PLIKI}/*"
   SetOutPath "$INSTDIR"
-  CreateShortCut "$SMPROGRAMS\Sokół CCTVG.lnk" "$INSTDIR\Sokol.exe"
+  ${If} $Aktualizacja = 0
+    CreateShortCut "$SMPROGRAMS\Sokół CCTVG.lnk" "$INSTDIR\Sokol.exe"
+  ${EndIf}
   WriteUninstaller "$INSTDIR\Odinstaluj.exe"
   WriteRegStr HKCU "${KLUCZ}" "DisplayName" "SOKÓŁ CCTVG"
   WriteRegStr HKCU "${KLUCZ}" "DisplayVersion" "${WERSJA}"
@@ -90,18 +100,29 @@ Section "SOKÓŁ CCTVG (wymagane)" S1
 SectionEnd
 
 Section "Dostęp dla telefonów w zaporze" S2
-  DetailPrint "Zapora Windows: zgoda dla telefonów w tej samej sieci (porty 5090 i 5443)"
+SectionEnd
+
+Section "Skrót na pulpicie" S3
+  ${If} $Aktualizacja = 0
+    CreateShortCut "$DESKTOP\SOKÓŁ CCTVG.lnk" "$INSTDIR\Sokol.exe"
+  ${EndIf}
+SectionEnd
+
+; Jedno pytanie Windows o zgodę na dwie rzeczy: zapora i wpis dla CCTVG Upgradera (tylko administrator może go zmieniać).
+; Przy cichej aktualizacji nie pytamy: zapora już jest ustawiona, a wersję we wpisie zmienia sam Upgrader.
+Section "-Uprawnienia"
   ${IfNot} ${Silent}
+    StrCpy $1 'start "" /wait "$INSTDIR\Sokol.exe" --zarejestruj'
+    ${If} ${SectionIsSelected} ${S2}
+      DetailPrint "Zapora Windows: zgoda dla telefonów w tej samej sieci (porty 5090 i 5443)"
+      StrCpy $1 '$1 & netsh advfirewall firewall delete rule name="SOKOL CCTVG" & netsh advfirewall firewall add rule name="SOKOL CCTVG" dir=in action=allow protocol=TCP localport=5090,5443 remoteip=localsubnet profile=any'
+    ${EndIf}
     ClearErrors
-    ExecShellWait "runas" "$SYSDIR\cmd.exe" '/c netsh advfirewall firewall delete rule name="SOKOL CCTVG" & netsh advfirewall firewall add rule name="SOKOL CCTVG" dir=in action=allow protocol=TCP localport=5090,5443 remoteip=localsubnet profile=any' SW_HIDE
+    ExecShellWait "runas" "$SYSDIR\cmd.exe" '/s /c "$1"' SW_HIDE
     ${If} ${Errors}
       DetailPrint "Pominięto. Windows zapyta o zgodę przy pierwszym uruchomieniu."
     ${EndIf}
   ${EndIf}
-SectionEnd
-
-Section "Skrót na pulpicie" S3
-  CreateShortCut "$DESKTOP\SOKÓŁ CCTVG.lnk" "$INSTDIR\Sokol.exe"
 SectionEnd
 
 !insertmacro MUI_FUNCTION_DESCRIPTION_BEGIN
@@ -111,6 +132,11 @@ SectionEnd
 !insertmacro MUI_FUNCTION_DESCRIPTION_END
 
 Section "Uninstall"
+  ReadEnvStr $1 "ProgramData"
+  ${If} ${FileExists} "$1\CCTVG\Upgrader\programy\sokol-cctvg.json"
+  ${AndIfNot} ${Silent}
+    ExecShellWait "runas" "$INSTDIR\Sokol.exe" "--wyrejestruj"
+  ${EndIf}
   ; tylko pliki programu, po nazwie; dane akcji zostają w $LOCALAPPDATA\SokolCCTVG
   RMDir /r "$INSTDIR\web"
   RMDir /r "$INSTDIR\server"

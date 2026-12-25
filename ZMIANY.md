@@ -15,6 +15,9 @@
 **Nowe**
 - Stały pasek SOS na ekranie telefonu: czeka / dotarł / sztab potwierdził. Dotknięcie wybiera 112. Czytelny też na małym ekranie (320 px) i w poziomie.
 - SOS sam włącza wysyłanie pozycji, jeśli jest zgoda na GPS.
+- Aktualizacje przez CCTVG Upgrader (Windows): program woła go po starcie i raz na dobę, jest też przycisk „Aktualizacje”. Nigdy w trakcie akcji.
+- Telefon po akcji pokazuje „Jest nowa wersja”, gdy sztab ma nowszą aplikację, i otwiera stronę pobierania.
+- SOS jest na ekranie także w poziomie i na małych telefonach (wcześniej nie dało się do niego przewinąć).
 - Przyciski nad mapą: Rozkazy, Służby, Pogoda, Raport.
 - Raport całej akcji, wydruk/PDF i paczka ZIP (zdjęcia, ślady GPX, tabele do Excela, sumy kontrolne).
 - Windows: komputer nie zasypia przy włączonym serwerze, a serwer po awarii wstaje sam (niesprawdzone na prawdziwym Windows).
@@ -23,5 +26,6 @@
 - Alarm idzie przed zdjęciami (przy łączu 8 KB/s: poniżej 1 s zamiast 21 s).
 - Jeden odrzucony wpis nie blokuje całej kolejki.
 - Stały pasek SOS na ekranie i powiadomienie „Sztab potwierdził Twój SOS”.
+- Komunikaty o braku połączenia bez technicznych tekstów.
 - Bateria: „brak danych” zamiast błędnej liczby, gdy telefon nie podaje stanu.
 - Po restarcie telefonu bez zasięgu alarm ma dobrą godzinę.

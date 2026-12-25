@@ -33,6 +33,11 @@ final class Core {
         synchronized (Core.class) {
             if (engine == null) {
                 app = context.getApplicationContext();
+                try {
+                    Engine.wersja = app.getPackageManager().getPackageInfo(app.getPackageName(), 0).versionName;
+                } catch (Exception e) {
+                    Engine.wersja = "9999"; // nie wiadomo, co jest zainstalowane, więc nie proponujemy niczego
+                }
                 engine = new Engine(new File(app.getFilesDir(), "akcja"), new Engine.Base64Coder() { // from class: pl.cctvg.sokol.Core.1
                     @Override // pl.cctvg.sokol.core.Engine.Base64Coder
                     public String encode(byte[] bArr) {

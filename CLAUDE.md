@@ -4,6 +4,7 @@ Pisz do Konrada po polsku, krótko i prosto. Najpierw pokaż wygląd, potem kod.
 - Kod odtworzono z wydanych plików. Dekompilator robi błędy (blokady, pętle), dlatego po zmianach w Javie porównaj APK z wydanym: `testy/porownanie/Porownaj.java`, oraz uruchom `python3 testy/blokady.py`.
 - `cctvg/android`, `gforce/android` – telefony. `cctvg/windows/{serwer,okno,web,instalator}` – sztab. Sztabu G-Force dla Windows tu nie ma.
 - Budowanie: `./buduj-apk.sh cctvg|gforce`, `./buduj-windows.sh` (same pliki). Instalator: `./buduj-windows.sh instalator` – TYLKO gdy Konrad da znak. Wyniki w `wynik/`.
+- Aktualizacje: Sokół sam nic nie pobiera, tylko woła CCTVG Upgradera. Umowa jest w `UPGRADER.md`. W trakcie akcji i przy niepotwierdzonym SOS żadnych aktualizacji.
 - Wirtualny telefon: cała aplikacja (Activity, usługi, SQLite) w Robolectric + ekran w Chromium, Android 9 i 16. To nie jest prawdziwy telefon. `ROBO=katalog SERWER=wynik/testy/serwer node testy/telefon.test.js zrzuty 36`, tak samo `telefon-awarie.test.js` i `telefon-gforce.test.js` (28 albo 36). `ROBO` = `lib/` z bibliotekami z `testy/telefon/pom.xml` oraz obrazy Androida dla Robolectric.
 - Serwer: odpowiedzi JSON zawsze przez `Odp.Json(...)` pod blokadą, nigdy `Results.Json/Ok(new ...)` – inaczej panel dostaje urwane dane.
 - Dwa zestawy `uruchom.sh` naraz: `PORT` co najmniej 3000 od siebie (serwer bierze też port +1000).

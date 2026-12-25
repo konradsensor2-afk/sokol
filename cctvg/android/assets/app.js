@@ -339,6 +339,7 @@ function render(a) {
   if (hadServer === false && s.server && !s.account && !s.local && !view) view = 'register'; // właśnie wczytano kod dla członków
   hadServer = s.server;
   header(s);
+  $('nowa').hidden = !s.update; if (s.update) $('nowa').textContent = 'Jest nowa wersja ' + s.update + '. Pobierz';
   var lead = !!(s.account && s.account.profile && s.account.profile.leader);
   document.querySelectorAll('.codes').forEach(function (b) { b.hidden = !lead; b.disabled = a.busy; });
   if (!lead && !$('mcodes').hidden) $('mcodes').hidden = true;
@@ -463,6 +464,7 @@ $('base').onchange = function () { setBase(this.value); };
 function drawMute() { $('mute').classList.toggle('off', mute); $('mute').setAttribute('aria-label', mute ? 'Włącz dźwięki' : 'Wycisz dźwięki'); }
 $('mute').onclick = function () { mute = !mute; try { localStorage.setItem('cisza', mute ? '1' : '0'); } catch (e) { /* */ } drawMute(); toast(mute ? 'Dźwięki w aplikacji wyłączone.' : 'Dźwięki włączone.'); if (!mute) beep('wiadomosc'); };
 drawMute();
+$('nowa').onclick = function () { call({ a: 'update' }); };
 $('c112').onclick = function () { call({ a: 'dial' }); };
 $('sosbar').onclick = function () { if (this.className === 'nie' || this.className === 'zle') call({ a: 'dial' }); };
 $('leave').onclick = function () { confirmBox('Opuścić akcję?', 'Niewysłane dane i zdjęcia zostaną usunięte z telefonu. Konto członka zostaje.', 'Opuść', function () { call({ a: 'leave' }); }); };

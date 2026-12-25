@@ -113,15 +113,23 @@ internal static class Program
 	private static DataReceivedEventHandler zapis;
 
 	[STAThread]
-	private static void Main()
+	private static int Main(string[] args)
 	{
+		if (args.Length == 1 && args[0] == "--zarejestruj")
+		{
+			return Upgrader.Zarejestruj(Application.StartupPath);
+		}
+		if (args.Length == 1 && args[0] == "--wyrejestruj")
+		{
+			return Upgrader.Wyrejestruj();
+		}
 		bool createdNew;
 		using (new Mutex(initiallyOwned: true, "SokolCCTVG_CommandCenter", out createdNew))
 		{
 			if (!createdNew)
 			{
 				MessageBox.Show("SOKÓŁ jest już uruchomiony.", "SOKÓŁ CCTVG", (MessageBoxButtons)0, (MessageBoxIcon)64);
-				return;
+				return 0;
 			}
 			try
 			{
@@ -135,8 +143,9 @@ internal static class Program
 			Directory.CreateDirectory(Base);
 			if (!Ready())
 			{
-				return;
+				return 0;
 			}
+			Upgrader.Pilnuj();
 			do
 			{
 				Again = false;
@@ -166,6 +175,7 @@ internal static class Program
 			}
 			while (Again);
 		}
+		return 0;
 	}
 
 	private static bool Ready()

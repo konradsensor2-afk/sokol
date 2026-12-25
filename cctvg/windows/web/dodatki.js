@@ -99,6 +99,8 @@
   // ---------- pasek przycisków ----------
   var OKNA = [['Rozkazy', oRozkazach], ['Służby', oSluzbach], ['Pogoda', oPogodzie], ['Raport', oRaporcie, 'duze']], pasek = el('nav', 'sd-pasek'), licznik = el('b', 'sd-licz'); pasek.setAttribute('aria-label', 'Narzędzia akcji');
   OKNA.forEach(function (o, i) { var b = btn(o[0], function () { otworz(o[0] === 'Raport' ? 'Raport z akcji' : o[0] === 'Służby' ? 'Współpraca ze służbami' : o[0], o[1], o[2]); if (strona) strona(); }); if (!i) b.appendChild(licznik); pasek.appendChild(b); });
+  // tylko w programie na Windows: przeglądarka nie ma czego aktualizować
+  if (window.chrome && chrome.webview) pasek.appendChild(btn('Aktualizacje', function () { chrome.webview.postMessage('aktualizacja'); }));
   function ustaw() {
     var m = document.querySelector('.map'), r = m && m.getBoundingClientRect(); pasek.hidden = !r || r.width < 300 || r.height < 160; if (pasek.hidden) return;
     var sz = m.querySelector('.sz'), zg = [].filter.call(document.querySelectorAll('.pto,.map .mt,.map .mz'), function (e) { return e.offsetWidth; }), lewa = r.left + 10, prawa = r.right - 10, top = r.top + 10, s = sz && sz.offsetWidth ? sz.getBoundingClientRect() : null;
