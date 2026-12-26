@@ -59,7 +59,7 @@ public final class Glowna extends Activity implements Usluga.Ekran, NfcAdapter.R
     private static final String DOM = "https://gf.local/";
     private static final int EKRAN = 5;
     private static final int SKAN = 2;
-    private static final String UA = "SokolGForce/1.4.1 (Android; +https://konradszewcctvg.org)";
+    private static final String UA = "SokolGForce/1.4.2 (Android; +https://konradszewcctvg.org)";
     private static final int ZDJECIE = 1;
     private static final int ZGODA = 4;
     private String celZdjecia = "";
