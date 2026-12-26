@@ -778,6 +778,10 @@ public sealed class Serwer : IDisposable
 					return straz.Rob(kto, text2, text3, e);
 				case "GET raport":
 					return raport.Zrob(kto, text2);
+				case "GET nfc":
+					return NfcSztabu.Lista(r, kto);
+				case "POST nfc":
+					return NfcSztabu.Rob(r, kto, text2, e);
 				case "GET radio":
 					return radio.Stan(kto);
 				case "POST radio":
