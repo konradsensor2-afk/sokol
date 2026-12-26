@@ -20,3 +20,4 @@ Pisz do Konrada po polsku, krótko i prosto. Najpierw pokaż wygląd, potem kod.
 - Klucze, hasła i tokeny nigdy nie trafiają do repozytorium ani do instalatora. Ten kod nie trafia do publicznych repozytoriów.
 - Bez wyraźnej zgody: żadnych zmian w bazie licencji, wdrożeń ani wysyłania do klientów.
 - Zawsze pisz wprost, co sprawdzono na prawdziwym Windows i telefonie, a czego nie.
+- Film, zdjęcia i certyfikat instalatora: `gforce/windows/materialy`. Nowa wersja = `node narzedzia/materialy.js "data"`. Nazwy plików bez polskich liter, podpisy w `zdjecia/podpisy.txt`.

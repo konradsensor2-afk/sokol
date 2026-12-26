@@ -506,7 +506,7 @@ public sealed class Start : Grid
 		}, Rodzaj.Glowny);
 		przycisk.MinHeight = 46.0;
 		Enter(przycisk, l, h, k2);
-		Karta("logowanie", "Logowanie", "Wejdź do swojego sztabu.", inf, U.Pole("Login", l), U.Pole("Hasło", h), pk2, przycisk, U.Kreska(20.0), U.Pion(Dlugi("Załóż konto", "osoba", "Zatwierdzi je sztab", Wniosek), Dlugi("Nie pamiętam hasła", "klucz", "Jak ustawić nowe", Zapomniane), (Klient.Rola == "sztabowiec") ? Dlugi("Zmień serwer", "serwer", "Teraz: " + Klient.Gdzie, Polacz) : null), U.T("Sokół G-Force V12, wersja " + st.wersja, 13.0, "Mut").M(0.0, 14.0));
+		Karta("logowanie", "Logowanie", "Wejdź do swojego sztabu.", inf, U.Pole("Login", l), U.Pole("Hasło", h), pk2, przycisk, U.Kreska(20.0), U.Pion(Dlugi("Załóż konto", "osoba", "Zatwierdzi je sztab", Wniosek), Dlugi("Nie pamiętam hasła", "klucz", "Jak ustawić nowe", Zapomniane), Dlugi("Film i instrukcja", "start", "Zdjęcia, film, certyfikat", () => Materialy.Otworz(Materialy.Pakiet, "index.html")), (Klient.Rola == "sztabowiec") ? Dlugi("Zmień serwer", "serwer", "Teraz: " + Klient.Gdzie, Polacz) : null), U.T("Sokół G-Force V12, wersja " + st.wersja, 13.0, "Mut").M(0.0, 14.0));
 	}
 
 	private static Przycisk Dlugi(string t, string i, string o, Action k)

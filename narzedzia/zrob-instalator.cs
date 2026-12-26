@@ -33,13 +33,18 @@ try
 	string apk = Directory.GetFiles(Path.Combine(R, "gforce", "wydane"), "*.apk").MaxBy(f => Version.Parse(Regex.Match(f, @"(\d+\.\d+\.\d+)\.apk$").Groups[1].Value));
 	byte[] ab = File.ReadAllBytes(apk); using (JsonDocument o = JsonDocument.Parse(File.ReadAllText(Path.ChangeExtension(apk, ".json")))) if (o.RootElement.GetProperty("sha256").GetString() != Convert.ToHexStringLower(SHA256.HashData(ab))) throw new Exception("Aplikacja Android nie zgadza się z opisem.");
 	File.Copy(apk, Path.Combine(P, "SOKOL-G-FORCE.apk"), true); File.Copy(Path.ChangeExtension(apk, ".json"), Path.Combine(P, "SOKOL-G-FORCE.json"), true);
+	Kopiuj(Path.Combine(W, "materialy"), Path.Combine(P, "materialy")); // film, zdjęcia, certyfikat
+	if (File.ReadAllText(Path.Combine(W, "materialy", "wersja.txt")).Trim() != wersja) Console.WriteLine("       UWAGA: certyfikat jest z innej wersji programu. Odśwież go: node narzedzia/materialy.js");
 	string ak = Directory.CreateDirectory(Path.Combine(P, "aktualizator")).FullName;
 	File.Copy(Path.Combine(G("aktualizator"), "CCTVG Programy.exe"), Path.Combine(ak, "CCTVG Programy.exe"), true); File.Copy(Path.Combine(R, "cctvg", "windows", "aktualizator", "zespol.json"), Path.Combine(ak, "zespol.json"), true);
-	foreach (string f in new[] { "SokolGForce.exe", "SokolGForce.dll", "SokolGForce.Usluga.exe", "SokolGForce.Usluga.dll", "sqlite3.dll", "SokolGForce.Obraz.exe", "PresentationFramework.dll", "Microsoft.AspNetCore.dll", "coreclr.dll" }) if (!File.Exists(Path.Combine(P, f))) throw new Exception("Brakuje pliku " + f);
+	foreach (string f in new[] { "SokolGForce.exe", "SokolGForce.dll", "SokolGForce.Usluga.exe", "SokolGForce.Usluga.dll", "sqlite3.dll", "SokolGForce.Obraz.exe", "PresentationFramework.dll", "Microsoft.AspNetCore.dll", "coreclr.dll", "materialy/film.mp4", "materialy/film.html", "materialy/index.html", "materialy/Certyfikat.pdf" }) if (!File.Exists(Path.Combine(P, f))) throw new Exception("Brakuje pliku " + f);
 	int n = Bity32(P, "SokolGForce.exe", "SokolGForce.Usluga.exe"); Console.WriteLine($"       programów i bibliotek: {n}, wszystkie 32-bitowe");
+	bool podpis = OperatingSystem.IsWindows() && gotowe == null && Pytanie("Podpisać programy cyfrowo jako „CCTVG Konrad Szewc”? Klucz powstanie i zostanie tylko w Twoim koncie Windows.");
+	if (podpis) podpis = Podpisz(new[] { "SokolGForce.exe", "SokolGForce.dll", "SokolGForce.Usluga.exe", "SokolGForce.Usluga.dll" }.Select(f => Path.Combine(P, f)).ToArray());
 	string wy = Path.Combine(R, "wynik", $"Sokol-G-Force-V12-Instalator-32bit-{wersja}.exe"); File.Delete(wy);
 	Krok("5 z 5  Pakuję instalator (kilka minut)", nsis, "-V2", "-DWERSJA=" + wersja, "-DPLIKI=" + P, "-DWYNIK=" + wy, Path.Combine(W, "instalator", "gforce.nsi"));
 	if (!File.Exists(wy) || new FileInfo(wy).Length < 1000000) throw new Exception("Instalator nie powstał.");
+	if (podpis) Podpisz(wy);
 	Console.WriteLine($"\nGOTOWE: {wy}\nRozmiar: {new FileInfo(wy).Length / 1048576} MB\nSHA-256: {Convert.ToHexStringLower(SHA256.HashData(File.ReadAllBytes(wy)))}");
 	return 0;
 }
@@ -57,6 +62,32 @@ void Krok(string opis, string prog, params string[] a)
 	using Process p = Process.Start(i); Task<string> o = p.StandardOutput.ReadToEndAsync(), b = p.StandardError.ReadToEndAsync(); p.WaitForExit(); string t = o.Result + b.Result;
 	File.AppendAllText(log, "\n== " + opis + "\n" + t);
 	if (p.ExitCode != 0) throw new Exception(opis + "\n" + string.Join("\n", t.Split('\n').Where(x => x.Contains("error", StringComparison.OrdinalIgnoreCase)).Distinct().Take(8)));
+}
+
+static bool Pytanie(string t)
+{
+	Console.Write(t + "\n       T - tak, N - nie: ");
+	return (Console.ReadLine() ?? "").Trim().StartsWith("t", StringComparison.OrdinalIgnoreCase);
+}
+
+// Podpis własnym certyfikatem, bez urzędu: Windows pokaże wydawcę we właściwościach pliku, ale sam z siebie mu nie zaufa. Niczego nie dodaje do zaufanych.
+// Nieudany podpis nie zatrzymuje budowania: pliki zostają wtedy bez podpisu, a okno mówi o tym wprost.
+bool Podpisz(params string[] pliki)
+{
+	string skrypt = "$ErrorActionPreference='Stop';$n='CN=CCTVG Konrad Szewc';$c=Get-ChildItem Cert:\\CurrentUser\\My -CodeSigningCert|Where-Object{$_.Subject -eq $n -and $_.NotAfter -gt (Get-Date).AddDays(30)}|Sort-Object NotAfter -Descending|Select-Object -First 1;"
+		+ "if(-not $c){$c=New-SelfSignedCertificate -Type CodeSigningCert -Subject $n -KeyLength 3072 -HashAlgorithm SHA256 -NotAfter (Get-Date).AddYears(10) -CertStoreLocation Cert:\\CurrentUser\\My};"
+		+ "foreach($f in $env:SOKOL_PLIKI -split '\\|'){$null=Set-AuthenticodeSignature -LiteralPath $f -Certificate $c -HashAlgorithm SHA256;$s=Get-AuthenticodeSignature -LiteralPath $f;if(-not $s.SignerCertificate -or $s.SignerCertificate.Thumbprint -ne $c.Thumbprint -or $s.Status -eq 'HashMismatch'){throw ('Brak podpisu: '+$f)}};'Odcisk: '+$c.Thumbprint";
+	ProcessStartInfo i = new ProcessStartInfo("powershell.exe", new[] { "-NoProfile", "-NonInteractive", "-Command", skrypt }) { RedirectStandardOutput = true, RedirectStandardError = true, UseShellExecute = false };
+	i.Environment["SOKOL_PLIKI"] = string.Join("|", pliki); i.Environment.Remove("PSModulePath");
+	try
+	{
+		using Process p = Process.Start(i); Task<string> o = p.StandardOutput.ReadToEndAsync(), b = p.StandardError.ReadToEndAsync(); p.WaitForExit();
+		File.AppendAllText(log, "\n== Podpis\n" + o.Result + b.Result);
+		if (p.ExitCode == 0) { Console.WriteLine("       podpisane: " + pliki.Length + ". " + o.Result.Trim()); return true; }
+	}
+	catch (System.ComponentModel.Win32Exception e) { File.AppendAllText(log, "\n== Podpis\n" + e.Message); }
+	Console.WriteLine("       UWAGA: podpis się nie udał. Instalator powstanie bez niego.");
+	return false;
 }
 
 static void Kopiuj(string z, string cel)

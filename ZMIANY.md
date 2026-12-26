@@ -4,8 +4,11 @@
 - Nazwa „Sokół G-Force V12” w oknach, instalatorze, skrótach i telefonie. Folder, usługa i baza zostają bez zmian, więc V12 aktualizuje starsze wersje.
 - Aktualizacja telefonów ze sztabu: telefon widzi nowszą aplikację, pobiera ją ze sztabu (bez internetu), sprawdza sumę, a instalację zatwierdza człowiek. Nigdy w trakcie operacji. Opis robi `narzedzia/opis-apk.py`.
 - NOWY klucz podpisu Androida (SHA-256 certyfikatu BE:D9:B0:CB…). Wersje do 1.4.1 trzeba raz odinstalować, najpierw wysławszy meldunki. Klucz ma Konrad, nie ma go w repozytorium.
+- Ładniejszy instalator: ekran powitalny, zdjęcia zmieniające się w czasie instalacji, przyciski „Film”, „Zdjęcia” i „Certyfikat”. To samo jest potem w programie na ekranie logowania („Film i instrukcja”). Pliki: `gforce/windows/materialy` (film 1:49 bez dźwięku, 12 zdjęć, certyfikat PDF). Bez tego folderu program działa dalej.
+- Certyfikat i strony robi `narzedzia/materialy.js`, uruchamiaj przy każdej nowej wersji. To dokument wydawcy, nie atest urzędu.
+- `ZROB-INSTALATOR.bat` pyta o podpis cyfrowy „CCTVG Konrad Szewc” (certyfikat własny w koncie Windows, niczego nie dodaje do zaufanych). Podpisu NIE sprawdzono: wymaga Windows.
 - Aktualizacje Windows jak dotąd przez CCTVG Programy (`narzedzia/wydaj.py`).
-- Instalator 32-bit: `ZROB-INSTALATOR.bat` na Windows (.NET SDK 10 i NSIS). Pliki Windows nie mają podpisu cyfrowego, bo klucza „Adam Burdzy” nie było w tym środowisku.
+- Instalator 32-bit: `ZROB-INSTALATOR.bat` na Windows (.NET SDK 10 i NSIS). Klucza podpisu „Adam Burdzy” nie było w tym środowisku.
 - Sprawdzone: okna kompilują się z prawdziwymi bibliotekami WPF 10.0.15, serwer i rdzeń telefonu przechodzą testy na Linuksie, pakowanie instalatora na zastępczych plikach. NIE sprawdzone: prawdziwy Windows, prawdziwy telefon, instalacja aktualizacji na telefonie.
 
 ## G-Force 1.4.0 (Windows, robocze) i Android 1.4.2 (robocze)
