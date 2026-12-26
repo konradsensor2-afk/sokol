@@ -270,6 +270,7 @@ public sealed class MapaPanel : Grid
 				});
 			}
 		}
+		W("mapa", "Zapisz mapę na wyjazd", StrazW.Wyjazd);
 		W("kopiuj", "Kopiuj współrzędne", () =>
 		{
 			try

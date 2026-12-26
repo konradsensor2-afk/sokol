@@ -700,10 +700,62 @@ public sealed class Mapa : FrameworkElement
 		return null;
 	}
 
+	private static string PlikKafla(string k) => Path.Combine(Klient.KatUzytkownika, "mapa", k + ".img");
+
+	private static async Task<byte[]> PobierzKafel(string w, int z, int x, int y)
+	{
+		(string p, string f) = Warstwy[w];
+		double a = Math.PI * 12756274.0 / (double)(1 << z), x0 = Math.PI * -6378137.0 + (double)x * a, y1 = Math.PI * 6378137.0 - (double)y * a;
+		string u = BazaUrl + p + "?SERVICE=WMS&REQUEST=GetMap&VERSION=1.1.1&LAYERS=Raster&STYLES=&FORMAT=" + Uri.EscapeDataString(f) + "&TRANSPARENT=false&SRS=EPSG:3857&WIDTH=512&HEIGHT=512&BBOX="
+			+ string.Create(CultureInfo.InvariantCulture, $"{x0:F3},{y1 - a:F3},{x0 + a:F3},{y1:F3}");
+		using HttpResponseMessage q = await H.GetAsync(u);
+		q.EnsureSuccessStatusCode();
+		if (q.Content.Headers.ContentType?.MediaType?.StartsWith("image/") != true) throw new HttpRequestException("to nie obraz");
+		return await q.Content.ReadAsByteArrayAsync();
+	}
+
+	/// <summary>Zapisuje kwadrat o boku 2·km. Im większy, tym mniejsza dokładność, żeby nie obciążać Geoportalu. postep zwraca false, gdy trzeba przerwać.</summary>
+	public static async Task<(int ok, int razem)> ZapiszOkolice(string w, double la, double lo, int km, Func<int, int, bool> postep)
+	{
+		const double Pol = Math.PI * 6378137.0;
+		double mx = lo / 180.0 * Pol, my = Math.Log(Math.Tan((90.0 + la) * Math.PI / 360.0)) * 6378137.0, r = km * 1000 / Math.Cos(la * Math.PI / 180.0);
+		List<(int z, int x, int y)> l = new List<(int, int, int)>();
+		for (int z = 9; z <= (km <= 2 ? 17 : km <= 5 ? 16 : 15); z++)
+		{
+			double a = 2.0 * Pol / (1 << z);
+			for (int x = (int)((mx - r + Pol) / a); x <= (int)((mx + r + Pol) / a); x++) for (int y = (int)((Pol - my - r) / a); y <= (int)((Pol - my + r) / a); y++) l.Add((z, x, y));
+		}
+		int ok = 0, zle = 0; bool stop = false;
+		foreach ((int z, int x, int y)[] paczka in l.Chunk(4))
+		{
+			bool[] wyn = await Task.WhenAll(paczka.Select(async k =>
+			{
+				string plik = PlikKafla($"{w}/{k.z}/{k.x}_{k.y}");
+				if (File.Exists(plik)) return true;
+				for (int proba = 0; proba < 2; proba++)
+				{
+					try
+					{
+						byte[] b = await PobierzKafel(w, k.z, k.x, k.y);
+						Directory.CreateDirectory(Path.GetDirectoryName(plik));
+						string t = plik + "." + Guid.NewGuid().ToString("N"); await File.WriteAllBytesAsync(t, b); File.Move(t, plik, true);
+						return true;
+					}
+					catch (Exception e) when (e is HttpRequestException || e is TaskCanceledException || e is IOException || e is UnauthorizedAccessException) { if (proba == 0) await Task.Delay(1200); }
+				}
+				return false;
+			}));
+			ok += wyn.Count(q => q); zle += wyn.Count(q => !q);
+			stop = !postep(ok, l.Count) || (zle >= 12 && ok == 0);
+			if (stop) break;
+		}
+		return (ok, l.Count);
+	}
+
 	private async Task Pobierz(string k, string w, int z, int x, int y)
 	{
 		bool noc = Motyw.Nocny;
-		string plik = Path.Combine(Klient.KatUzytkownika, "mapa", k + ".img");
+		string plik = PlikKafla(k);
 		BitmapSource b = null;
 		try
 		{
@@ -720,40 +772,7 @@ public sealed class Mapa : FrameworkElement
 					{
 						return;
 					}
-					double num = Math.PI * 12756274.0 / (double)(1 << z);
-					double num2 = Math.PI * -6378137.0 + (double)x * num;
-					double num3 = Math.PI * 6378137.0 - (double)y * num;
-					(string p, string f) tuple = Warstwy[w];
-					string item = tuple.p;
-					string item2 = tuple.f;
-					IFormatProvider invariantCulture = CultureInfo.InvariantCulture;
-					DefaultInterpolatedStringHandler handler = new DefaultInterpolatedStringHandler(133, 7, invariantCulture);
-					handler.AppendFormatted(BazaUrl);
-					handler.AppendFormatted(item);
-					handler.AppendLiteral("?SERVICE=WMS&REQUEST=GetMap&VERSION=1.1.1&LAYERS=Raster&STYLES=&FORMAT=");
-					handler.AppendFormatted(Uri.EscapeDataString(item2));
-					handler.AppendLiteral("&TRANSPARENT=false&SRS=EPSG:3857&WIDTH=512&HEIGHT=512&BBOX=");
-					handler.AppendFormatted(num2, "F3");
-					handler.AppendLiteral(",");
-					handler.AppendFormatted(num3 - num, "F3");
-					handler.AppendLiteral(",");
-					handler.AppendFormatted(num2 + num, "F3");
-					handler.AppendLiteral(",");
-					handler.AppendFormatted(num3, "F3");
-					string requestUri = string.Create(invariantCulture, ref handler);
-					using HttpResponseMessage q = await H.GetAsync(requestUri);
-					q.EnsureSuccessStatusCode();
-					MediaTypeHeaderValue contentType = q.Content.Headers.ContentType;
-					if (contentType == null)
-					{
-						goto IL_03aa;
-					}
-					string? mediaType = contentType.MediaType;
-					if (mediaType == null || !mediaType.StartsWith("image/"))
-					{
-						goto IL_03aa;
-					}
-					byte[] d = await q.Content.ReadAsByteArrayAsync();
+					byte[] d = await PobierzKafel(w, z, x, y);
 					b = await Task.Run(() => Gotuj(d, noc));
 					try
 					{
@@ -763,10 +782,6 @@ public sealed class Mapa : FrameworkElement
 					catch (IOException)
 					{
 					}
-					goto end_IL_0366;
-					IL_03aa:
-					throw new HttpRequestException("to nie obraz");
-					end_IL_0366:;
 				}
 				finally
 				{
@@ -907,7 +922,8 @@ public sealed class Mapa : FrameworkElement
 			int num10 = 1;
 			while (!flag && num10 <= 4 && num - num10 >= 6)
 			{
-				BitmapSource bitmapSource3 = Kafel(num - num10, num6 >> num10, num7 >> num10, pobierz: false);
+				bool brakSieci = zle.ContainsKey($"{warstwa}/{num}/{num6}_{num7}");
+				BitmapSource bitmapSource3 = Kafel(num - num10, num6 >> num10, num7 >> num10, pobierz: brakSieci && File.Exists(PlikKafla($"{warstwa}/{num - num10}/{num6 >> num10}_{num7 >> num10}")));
 				if (bitmapSource3 != null)
 				{
 					int num11 = 1 << num10;
@@ -1036,6 +1052,43 @@ public sealed class Mapa : FrameworkElement
 		}
 	}
 
+	/// <summary>Ile procent sektora leży blisko śladów. Liczy serwer.</summary>
+	public Dictionary<string, int> Pokrycie = new Dictionary<string, int>();
+
+	/// <summary>Ludzie z radiem MeshCore.</summary>
+	public List<RadioOsD> Radiowi = new List<RadioOsD>();
+
+	/// <summary>Zielony pas 15 m po obu stronach śladów: tędy ktoś przeszedł.</summary>
+	private void Przeszukane(DrawingContext d)
+	{
+		double g = 30.0 / MetryNaPx;
+		if (g < 4.0) return;
+		StreamGeometry s = new StreamGeometry();
+		using (StreamGeometryContext c = s.Open())
+		{
+			foreach (List<double[]> l in Slady.Values)
+			{
+				if (l.Count < 2) continue;
+				c.BeginFigure(Na(l[0][0], l[0][1]), isFilled: false, isClosed: false);
+				c.PolyLineTo(l.Skip(1).Select((double[] q) => Na(q[0], q[1])).ToList(), isStroked: true, isSmoothJoin: true);
+			}
+		}
+		s.Freeze();
+		d.DrawGeometry(null, new Pen(Motyw.B("Zielony", 0.25), g) { LineJoin = PenLineJoin.Round, StartLineCap = PenLineCap.Round, EndLineCap = PenLineCap.Round }, s);
+	}
+
+	private void ZRadia(DrawingContext d)
+	{
+		foreach (RadioOsD x in Radiowi)
+		{
+			if (!x.lat.HasValue || !x.lon.HasValue) continue;
+			Point p = Na(x.lat.Value, x.lon.Value);
+			bool stare = x.pozt > 0 && DateTimeOffset.UtcNow.ToUnixTimeMilliseconds() - x.pozt > 1800000;
+			d.DrawEllipse(Motyw.B(stare ? "Mut" : "Swoj"), new Pen(Motyw.B("Tlo0"), 2.0), p, 8.0, 8.0);
+			podpisy.Add((2, "RADIO " + x.nazwa.ToUpper() + (x.pozt > 0 ? ", " + Geo.Hm(x.pozt) : ""), new Point(p.X, p.Y - 20.0), "Swoj", 13.0, 40.0));
+		}
+	}
+
 	private void Rozstawienie(DrawingContext d)
 	{
 		zajete.Clear();
@@ -1093,6 +1146,7 @@ public sealed class Mapa : FrameworkElement
 			}
 		}
 		string key;
+		Przeszukane(d);
 		foreach (ObszarD item8 in D.obszary)
 		{
 			StreamGeometry geometry = Wiel(item8.K);
@@ -1145,6 +1199,10 @@ public sealed class Mapa : FrameworkElement
 				{
 					text4 = ((item8.stan == "wtoku") ? " (W TOKU)" : "");
 				}
+				if (!flag && Pokrycie.TryGetValue(item8.id, out int proc))
+				{
+					text4 += $" {proc}%";
+				}
 				list.Add((item, text2 + text3 + text4, new Point(point4.X, num2 - 12.0), text, 14.0, num2 - 12.0 - point4.Y));
 			}
 		}
@@ -1166,6 +1224,7 @@ public sealed class Mapa : FrameworkElement
 				}, geometry2);
 			}
 		}
+		ZRadia(d);
 		foreach (PunktD item10 in D.punkty)
 		{
 			Point point5 = Na(item10.lat, item10.lon);

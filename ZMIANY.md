@@ -1,5 +1,19 @@
 # Zmiany
 
+## G-Force 1.3.0 i CCTVG 1.8.0 (sztab Windows)
+Oba programy:
+- Strażnik ratowników: ostrzega, gdy ktoś zamilknie (15 min), nie rusza się (20 min) albo jest w terenie za długo (6 h). Czasy można zmienić. Ostrzeżenie odhacza człowiek, a gdy nic się nie zmieni, wraca.
+- Odpoczynek: kto odpoczywa, tego strażnik nie pilnuje.
+- Mapa na wyjazd: teren 2, 5 albo 10 km zapisany na dysku działa w sztabie bez internetu.
+- Ludzie z radiem MeshCore widoczni na mapie z godziną pozycji.
+
+CCTVG: kręgi poszukiwań. Zasięg marszu program liczy z czasu i tempa. Promienie 25/50/75/95% wpisuje dowódca z podręcznika, bo nie mamy sprawdzonego źródła tych liczb. Nie wpisywać ich z pamięci.
+
+G-Force: zielony pas wzdłuż śladów i procent przeszukania sektora, raport z operacji (także zakończonej) do wydruku lub PDF.
+
+Sprawdzone: serwery i panel CCTVG na Linuksie, z udawanym Geoportalem i radiem. Nie sprawdzone: okna G-Force na Windows (tylko się kompilują), prawdziwy Geoportal, prawdziwe radio, telefony z aplikacją.
+Strażnik działa po stronie sztabu. Pytanie „Wszystko w porządku?” na telefonie i mapa w telefonie wymagają nowego APK, czyli klucza podpisu.
+
 ## G-Force 1.2.0 i CCTVG 1.7.0 (sztab Windows)
 - Radio MeshCore przy komputerze sztabu (USB albo Wi-Fi): wiadomości, SOS i pozycje bez internetu i bez GSM.
 - Zespół ma radia i zwykłą aplikację MeshCore. Wchodzi na prywatny kanał SOKOL po zeskanowaniu kodu QR ze sztabu.

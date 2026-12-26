@@ -494,6 +494,7 @@ public class Program
 		}));
 		endpoints.MapTeren(store);
 		endpoints.MapRaport(store);
+		endpoints.MapCzuwanie(store);
 		app.MapRozkazy(endpoints, store, radio);
 		endpoints.MapPost("/op/status", (Func<JsonElement, IResult>)((JsonElement b) =>
 		{

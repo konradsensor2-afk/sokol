@@ -529,8 +529,55 @@ public sealed class Sztab : Grid
 		return false;
 	}
 
+	private StrazD straz = new StrazD();
+
+	private DateTime strazO;
+
+	private DateTime strazD;
+
+	/// <summary>Strażnik ratowników i ludzie z radiem. Błąd nie zatrzymuje reszty programu.</summary>
+	public async Task Straznik()
+	{
+		strazO = DateTime.Now;
+		if (!D.Dowodzi || D.operacja?.stan != "trwa")
+		{
+			bool bylo = straz.ludzie.Count > 0;
+			straz = new StrazD(); Mapa.M.Pokrycie = straz.pokrycie; Mapa.M.Radiowi = new List<RadioOsD>();
+			if (bylo) Alarmy();
+			return;
+		}
+		try
+		{
+			string bylo = string.Join("|", straz.ludzie.Select((StrazO x) => x.id + x.opis));
+			straz = await StrazW.Pobierz();
+			Mapa.M.Pokrycie = straz.pokrycie;
+			if (bylo != string.Join("|", straz.ludzie.Select((StrazO x) => x.id + x.opis))) Alarmy();
+			if (straz.ludzie.Any((StrazO x) => x.alarm == "cisza" || x.alarm == "bezruch") && DateTime.Now - strazD > TimeSpan.FromSeconds(60L))
+			{
+				strazD = DateTime.Now;
+				SystemSounds.Exclamation.Play();
+			}
+		}
+		catch (BladApi)
+		{
+		}
+		try
+		{
+			Mapa.M.Radiowi = (await Klient.Api("radio")).Deserialize<RadioD>(Klient.J).ludzie;
+		}
+		catch (BladApi)
+		{
+			Mapa.M.Radiowi = new List<RadioOsD>(); // radia używa inny sztab albo serwer jest starszy
+		}
+		Mapa.M.InvalidateVisual();
+	}
+
 	private async Task Pozycje()
 	{
+		if (DateTime.Now - strazO > TimeSpan.FromSeconds(6L))
+		{
+			await Straznik();
+		}
 		if (!D.Dowodzi || D.telefony.Count == 0)
 		{
 			Mapa.M.Slady = new Dictionary<string, List<double[]>>();
@@ -585,6 +632,13 @@ public sealed class Sztab : Grid
 		foreach (AlarmD item in list)
 		{
 			alarmy.Children.Add(PasekAlarmu(item));
+		}
+		if (D.Dowodzi && D.operacja?.stan == "trwa")
+		{
+			foreach (StrazO item2 in straz.ludzie.Where((StrazO x) => x.alarm != "").OrderBy((StrazO x) => x.alarm == "zmiana" ? 1 : 0).Take(3))
+			{
+				alarmy.Children.Add(StrazW.Pasek(item2));
+			}
 		}
 		AlarmD alarmD = list.LastOrDefault((AlarmD a) => !a.potwierdzono.HasValue && a.konto != D.ja.id && !widziane.Contains(a.id));
 		if (list.Any((AlarmD a) => !a.potwierdzono.HasValue && a.konto != D.ja.id))

@@ -48,6 +48,10 @@ public sealed class Serwer : IDisposable
 
 	private readonly RadioSztabu radio;
 
+	private readonly StrazSztabu straz;
+
+	private readonly Raport raport;
+
 	private static bool Wolny(int port)
 	{
 		try
@@ -106,6 +110,8 @@ public sealed class Serwer : IDisposable
 		zro = new Zrodla(r, siec);
 		radio = new RadioSztabu(r, d1, Path.Combine(dane, "klucze", "radio.json"));
 		tel.Radio = (d1.Radio = radio);
+		straz = new StrazSztabu(r, d1, Path.Combine(dane, "klucze"));
+		raport = new Raport(r, d1, tel);
 		radio.Start();
 		Zrodla.Sprzatnij();
 		if (siec.Certyfikat != null && !Wolny(siec.U.Port))
@@ -766,6 +772,12 @@ public sealed class Serwer : IDisposable
 						return slu.Decyzja(kto, text2, text3, e);
 					}
 					throw new Blad(404, "Nieznana czynność.");
+				case "GET straz":
+					return straz.Stan(kto);
+				case "POST straz":
+					return straz.Rob(kto, text2, text3, e);
+				case "GET raport":
+					return raport.Zrob(kto, text2);
 				case "GET radio":
 					return radio.Stan(kto);
 				case "POST radio":

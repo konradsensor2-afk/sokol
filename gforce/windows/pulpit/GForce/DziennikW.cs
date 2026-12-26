@@ -1,3 +1,6 @@
+using System.Threading.Tasks;
+using System.Text.Json;
+using System.Diagnostics;
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -46,7 +49,7 @@ public sealed class DziennikW : Widok
 				{
 					Nag = false
 				},
-				(UIElement)U.Siatka("*", "auto,auto,*", U.Siatka("*,*,*,auto", null, z[0], z[1], z[2], U.P("Zapisz do pliku", "plik", Zapisz).M(8.0, 4.0, 8.0, 4.0)).M(1.0, 1.0, 1.0), wp.M(14.0, 12.0, 14.0), U.Przewin(l.M(14.0, 12.0, 14.0, 12.0)))
+				(UIElement)U.Siatka("*", "auto,auto,*", U.Siatka("*,*,*,auto,auto", null, z[0], z[1], z[2], rap.M(8.0, 4.0, 0.0, 4.0), U.P("Zapisz do pliku", "plik", Zapisz).M(8.0, 4.0, 8.0, 4.0)).M(1.0, 1.0, 1.0), wp.M(14.0, 12.0, 14.0), U.Przewin(l.M(14.0, 12.0, 14.0, 12.0)))
 			}
 		};
 		Children.Add(element);
@@ -71,6 +74,8 @@ public sealed class DziennikW : Widok
 		return "";
 	}
 
+	private readonly Przycisk rap = U.Pa("Raport", "plik", () => Raport(Widok.D.operacja.id));
+
 	public override void Odswiez()
 	{
 		for (int i = 0; i < 3; i++)
@@ -79,6 +84,7 @@ public sealed class DziennikW : Widok
 		}
 		z[1].Wid(Widok.D.Admin);
 		wp.Wid(kt == 0 && Widok.D.operacja != null);
+		rap.Wid(kt == 0 && Widok.D.Dowodzi && Widok.D.operacja != null);
 		l.Children.Clear();
 		if (kt == 0)
 		{
@@ -142,11 +148,25 @@ public sealed class DziennikW : Widok
 				obj2 = ", nierozpoczęta";
 			}
 			children2.Add(W(czas2, "Bursztyn", kryptonim, rodzaj + text + (string)obj2, Wyn(item2.Misja)));
+			string idOp = item2.id;
+			children2.Add(U.Pa("Raport", "plik", () => Raport(idOp)).Poz(HorizontalAlignment.Left).M(164.0, 0.0, 0.0, 8.0));
 		}
 		if (Widok.D.archiwum.Count == 0)
 		{
 			l.Children.Add(U.T("Nie ma jeszcze zakończonych operacji.", 16.0, "Mut"));
 		}
+	}
+
+	/// <summary>Zapisuje raport i otwiera go w przeglądarce. Tam: Drukuj, Zapisz jako PDF.</summary>
+	private static async Task Raport(string id)
+	{
+		JsonElement r = await Klient.Api("raport/" + id);
+		SaveFileDialog z = new SaveFileDialog { FileName = r.GetProperty("nazwa").GetString(), Filter = "Raport|*.html" };
+		if (z.ShowDialog() != true) return;
+		try { File.WriteAllText(z.FileName, r.GetProperty("html").GetString(), new UTF8Encoding(encoderShouldEmitUTF8Identifier: true)); }
+		catch (Exception e) when (e is IOException || e is UnauthorizedAccessException) { throw new BladApi(500, "Nie udało się zapisać raportu: " + e.Message); }
+		Okno.Ja.Komunikat("Raport zapisany. W przeglądarce wybierz Drukuj, potem Zapisz jako PDF.");
+		try { Process.Start(new ProcessStartInfo(z.FileName) { UseShellExecute = true }); } catch (System.ComponentModel.Win32Exception) { }
 	}
 
 	private void Zapisz()

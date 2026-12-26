@@ -121,9 +121,101 @@
     wyb.onchange = pokaz; add(c, add(el('div', 'sd-r k'), pole('Akcja', wyb), dr, zip), el('p', 'sd-n', 'Paczka ma raport, zdjęcia, filmy, ślady GPX i tabele do Excela. Zawiera dane osobowe, więc przekazuj ją tylko uprawnionym.'), pod); if (D.op) pokaz();
   }
 
+  // ---------- strażnik ratowników ----------
+  var ST = null, NAZWY = { cisza: 'brak kontaktu', bezruch: 'nie rusza się', zmiana: 'czas na zmianę' };
+  async function pobierzStraz() { try { ST = await (await api('/straz')).json(); } catch (e) { /* brak połączenia pokazuje panel */ } }
+  function ile(ms) { var m = Math.max(0, Math.floor(ms / 60000)); return m < 1 ? 'przed chwilą' : m < 120 ? m + ' min' : Math.floor(m / 60) + ' h ' + ('0' + m % 60).slice(-2) + ' min'; }
+  function pokazMiejsce(la, lo) { var x = window.sokolMapa; if (x) x.m.setView([la, lo], Math.max(16, x.m.getZoom())); }
+  function sprawdzone(x) { var b = btn('Sprawdzone', function () { wyslij(b, '/straz/' + x.id + '/ok', { rodzaj: x.alarm }, 'Zapisano. Jeśli nic się nie zmieni, ostrzeżenie wróci.'); }, 'go'); return b; }
+  function odpocz(x) { var b = btn(x.odpoczywa ? 'Wraca do akcji' : 'Na odpoczynek', function () { wyslij(b, '/straz/' + x.id + '/' + (x.odpoczywa ? 'powrot' : 'odpoczynek'), {}, 'Zapisano.'); }); return b; }
+  function oStrazy(c) {
+    var wl = el('input'); wl.type = 'checkbox'; var wlL = add(el('label', 'sd-p'), wl, el('span', '', 'Pilnuj ratowników'));
+    function licz(min, max) { var i = el('input'); i.type = 'number'; i.min = min; i.max = max; return i; }
+    var ci = licz(1, 240), be = licz(1, 240), zm = licz(1, 24), b = btn('Zapisz', function () { wyslij(b, '/straz/ustaw', { wl: wl.checked, cisza: +ci.value, bezruch: +be.value, zmiana: +zm.value }, 'Zapisano.'); }, 'go');
+    var det = add(el('details', 'sd-det'), el('summary', '', 'Kiedy ostrzegać'), add(el('div', 'sd-form'), wlL, add(el('div', 'sd-r'), pole('Brak kontaktu (min)', ci), pole('Bez ruchu (min)', be), pole('Zmiana po (godz.)', zm)), add(el('div', 'sd-r k'), el('span'), b))), l = el('div', 'sd-l'), pierwszy = true, znak = '';
+    add(c, el('p', 'sd-n', 'Program ostrzega, gdy ktoś zamilknie, długo się nie rusza albo za długo jest w terenie. Nie zastępuje przycisku SOS: brak ostrzeżenia nie znaczy, że wszystko jest w porządku.'), det, el('h3', '', 'Ludzie w terenie'), l);
+    return function () {
+      if (!ST) { l.textContent = 'Ładuję…'; return; }
+      if (pierwszy) { pierwszy = false; wl.checked = ST.wl; ci.value = ST.cisza; be.value = ST.bezruch; zm.value = ST.zmiana; }
+      var z = JSON.stringify(ST.ludzie) + Math.floor(ST.teraz / 30000); if (z === znak) return; znak = z; l.textContent = '';
+      if (!ST.ludzie.length) l.appendChild(el('p', 'sd-n', trwa() ? 'Nikt jeszcze nie dołączył.' : 'Nie ma otwartej akcji.'));
+      ST.ludzie.slice().sort(function (a, b) { return (b.alarm ? 1 : 0) - (a.alarm ? 1 : 0); }).forEach(function (x) {
+        var k = add(el('article', 'sd-k' + (x.alarm ? ' pilny' : x.odpoczywa ? ' off' : '')), el('small', '', x.odpoczywa ? 'odpoczywa od ' + hm(x.odpoczywa) : 'w terenie ' + ile(ST.teraz - x.wTerenie) + ' · kontakt ' + (x.kontakt ? hm(x.kontakt) : 'żaden') + (x.stoi && ST.teraz - x.stoi > 120000 ? ' · w miejscu od ' + hm(x.stoi) : '')), el('p', '', x.alarm ? x.opis : x.nazwa));
+        k.appendChild(add(el('div', 'sd-r'), x.alarm ? sprawdzone(x) : null, x.lat != null ? btn('Pokaż na mapie', function () { zamknij(); pokazMiejsce(x.lat, x.lon); }) : null, odpocz(x))); l.appendChild(k);
+      });
+    };
+  }
+  var stroz = el('div', 'sd-stroz'); stroz.hidden = true; stroz.setAttribute('role', 'alert'); var strozZnak = '', strozDzw = 0;
+  function rysujStroza() {
+    var a = ST && trwa() ? ST.ludzie.filter(function (x) { return x.alarm; }) : [], w = { cisza: 0, bezruch: 0, zmiana: 1 }; a.sort(function (p, q) { return w[p.alarm] - w[q.alarm] || p.od - q.od; }); stroz.hidden = !a.length;
+    if (a.some(function (x) { return x.alarm !== 'zmiana'; }) && Date.now() - strozDzw > 60000) { strozDzw = Date.now(); dzwiek(); }
+    var z = JSON.stringify(a.map(function (x) { return [x.id, x.opis]; })); if (z === strozZnak) return; strozZnak = z; stroz.textContent = '';
+    a.slice(0, 3).forEach(function (x) { stroz.appendChild(add(el('div'), el('span', '', x.opis), x.lat != null ? btn('Pokaż', function () { pokazMiejsce(x.lat, x.lon); }) : null, sprawdzone(x))); });
+    if (a.length > 3) stroz.appendChild(el('div', '', 'I jeszcze ' + (a.length - 3) + '. Wszyscy są w oknie „Ludzie”.'));
+  }
+
+  // ---------- kręgi poszukiwań i mapa na dysku ----------
+  var WAR = [['orto', 'Ortofotomapa'], ['topo', 'Topograficzna'], ['relief', 'Rzeźba terenu']];
+  function srodek() { var x = window.sokolMapa; if (!x) return null; var s = x.m.getCenter(); return { lat: s.lat, lon: s.lng }; }
+  function oSzukaniu(c) {
+    var k = ST && ST.krag, g = k ? { lat: k.lat, lon: k.lon } : srodek(), gdzie = el('p', 'sd-n');
+    function pisz() { gdzie.textContent = g ? 'Miejsce: ' + miejsce(g) : 'Otwórz najpierw mapę.'; } pisz();
+    var tu = btn('Weź środek mapy', function () { g = srodek() || g; pisz(); }), t = el('input'); t.type = 'datetime-local'; var d = new Date((k ? k.t : Date.now()) - new Date().getTimezoneOffset() * 60000); t.value = d.toISOString().slice(0, 16);
+    var te = lista([['1', 'Bardzo wolno, 1 km/h'], ['2', 'Wolno, 2 km/h'], ['4', 'Zwykły marsz, 4 km/h'], ['6', 'Szybko, 6 km/h'], ['0', 'Bez kręgu marszu']]); te.value = k ? String(k.tempo) : '2';
+    var pr = [25, 50, 75, 95].map(function (x, i) { var e = el('input'); e.type = 'number'; e.min = 20; e.placeholder = 'm'; if (k && k.promienie[i]) e.value = k.promienie[i]; return e; });
+    var b = btn('Narysuj', async function () { if (!g) return powiedz('Otwórz najpierw mapę.', true); var v = pr.map(function (e) { return +e.value || 0; }).filter(Boolean); if (await wyslij(b, '/kregi', { lat: g.lat, lon: g.lon, t: new Date(t.value).getTime() || 0, tempo: +te.value, promienie: v }, 'Kręgi są na mapie.')) { await pobierzStraz(); rysujMape(); zamknij(); pokazMiejsce(g.lat, g.lon); window.sokolMapa && window.sokolMapa.m.setZoom(13); } }, 'go');
+    var u = btn('Usuń kręgi', async function () { if (await wyslij(u, '/kregi', { usun: true }, 'Usunięto.')) { await pobierzStraz(); rysujMape(); zamknij(); } });
+    if (!trwa()) { c.appendChild(el('p', 'sd-n', 'Kręgi można rysować w czasie akcji.')); return; }
+    add(c, el('p', 'sd-n', 'Przesuń mapę tak, żeby jej środek był tam, gdzie osobę ostatnio widziano.'), add(el('div', 'sd-form'), add(el('div', 'sd-r k'), gdzie, tu), add(el('div', 'sd-r'), pole('Kiedy ostatnio widziana', t), pole('Jak szybko może iść', te)),
+      el('p', 'sd-n', 'Czerwony krąg to najdalsze miejsce, do którego można było dojść w linii prostej. Rośnie z czasem. Osoba mogła też gdzieś podjechać.'),
+      el('h3', '', 'Promienie z podręcznika (niekonieczne)'), el('p', 'sd-n', 'W jakiej odległości znajduje się 25, 50, 75 i 95 na 100 podobnych osób. Program nie podaje tych liczb sam: weź je z materiałów swojej grupy.'),
+      add(el('div', 'sd-r'), pole('25%', pr[0]), pole('50%', pr[1]), pole('75%', pr[2]), pole('95%', pr[3])), add(el('div', 'sd-r k'), k ? u : el('span'), b)));
+  }
+  function oMapie(c) {
+    var w = lista(WAR), km = lista([['2', '2 km, najdokładniej'], ['5', '5 km'], ['10', '10 km, mniej dokładnie']]), st = el('p', 'sd-n'), pas = el('progress'); km.value = '5';
+    var b = btn('Pobierz', async function () { var s = srodek(); if (!s) return powiedz('Otwórz najpierw mapę.', true); if (await wyslij(b, '/mapa/pobierz', { w: w.value, lat: s.lat, lon: s.lon, km: +km.value }, 'Pobieram mapę.')) await pobierzStraz(); }, 'go'), x = btn('Przerwij', function () { wyslij(x, '/mapa/stop', {}, 'Przerwano.'); });
+    var us = btn('Usuń zapisane mapy', function () { if (us.dataset.p) { delete us.dataset.p; us.textContent = 'Usuń zapisane mapy'; us.classList.remove('red'); return wyslij(us, '/mapa/usun', {}, 'Usunięto.'); } us.dataset.p = 1; us.textContent = 'Na pewno usunąć?'; us.classList.add('red'); });
+    add(c, el('p', 'sd-n', 'Zrób to przed wyjazdem, gdy masz internet. Pobrany teren będzie widać w sztabie także bez sieci. Program zapisuje też każdy kawałek mapy, który oglądasz.'), add(el('div', 'sd-r'), pole('Podkład', w), pole('Odległość od środka mapy', km)), st, pas, add(el('div', 'sd-r k'), us, add(el('div', 'sd-r'), x, b)));
+    return function () { var m = ST && ST.mapa; if (!m) return; b.disabled = m.trwa; x.hidden = !m.trwa; us.disabled = m.trwa; pas.hidden = !m.razem; pas.max = m.razem || 1; pas.value = m.gotowe; st.className = 'sd-n' + (!m.trwa && m.bledy ? ' zle' : ''); st.textContent = !m.razem ? '' : m.trwa ? 'Pobrano ' + m.gotowe + ' z ' + m.razem + '.' : m.gotowe >= m.razem ? 'Gotowe. Cały teren jest na dysku.' : 'Pobrano ' + m.gotowe + ' z ' + m.razem + '. Brakuje reszty: sprawdź internet i kliknij „Pobierz” jeszcze raz.'; };
+  }
+  /** Podkłady Geoportalu idą przez serwer sztabu, który zapisuje je na dysku. Bez sieci pokazujemy zapisane albo powiększone z mniejszej skali. */
+  async function kafel(w, z, x, y, dysk) { var r = await fetch('/api/admin/kafel?w=' + w + '&z=' + z + '&x=' + x + '&y=' + y + (dysk ? '&tylko=true' : ''), { headers: { 'X-Sokol-Admin': K } }); return r.ok ? r.blob() : null; }
+  function wlaczKafle() {
+    var S = window.sokolMapa; if (!S || S.L.sokolKafle) return; S.L.sokolKafle = 1; var W = S.L.TileLayer.WMS.prototype, stare = W.createTile;
+    W.createTile = function (c, done) {
+      var u = this._url || '', w = /ORTO\/WMS/.test(u) ? 'orto' : /guest\/TOPO/.test(u) ? 'topo' : /ShadedRelief/.test(u) ? 'relief' : ''; if (!w || !/geoportal/.test(u)) return stare.call(this, c, done);
+      var i = document.createElement('img'), z = this._getZoomForUrl() - 1, x = c.x, y = c.y; i.alt = ''; i.setAttribute('role', 'presentation');
+      function daj(b) { var a = URL.createObjectURL(b); i.onload = function () { URL.revokeObjectURL(a); done(null, i); }; i.onerror = function () { URL.revokeObjectURL(a); done(new Error('obraz'), i); }; i.src = a; }
+      (async function () {
+        try {
+          var b = await kafel(w, z, x, y); if (b) return daj(b);
+          for (var n = 1; n <= 4 && z - n >= 3; n++) { b = await kafel(w, z - n, x >> n, y >> n, true); if (!b) continue; var m = await createImageBitmap(b), s = 512 >> n, k = document.createElement('canvas'), r = (1 << n) - 1; k.width = k.height = 512; k.getContext('2d').drawImage(m, (x & r) * s, (y & r) * s, s, s, 0, 0, 512, 512); return k.toBlob(daj, 'image/jpeg', .85); }
+        } catch (e) { /* serwer nie odpowiada */ }
+        done(new Error('brak mapy'), i);
+      })(); return i;
+    };
+    S.m.eachLayer(function (l) { if (l instanceof S.L.TileLayer.WMS) l.redraw(); });
+  }
+  var wars = null, warsM = null, warsZnak = '';
+  function rysujMape() {
+    var S = window.sokolMapa; if (!S) return; wlaczKafle(); var L = S.L, k = ST && trwa() ? ST.krag : null, teraz = Date.now(), ra = trwa() && RAD ? RAD.ludzie.filter(function (x) { return x.lat != null && x.lon != null; }) : [], al = ST && trwa() ? ST.ludzie.filter(function (x) { return x.alarm && x.alarm !== 'zmiana' && x.lat != null; }) : [];
+    var z = JSON.stringify([k, k && Math.floor(teraz / 60000), ra, al.map(function (x) { return [x.id, x.lat, x.lon, x.alarm]; })]); if (warsM === S.m && z === warsZnak) return; warsZnak = z; if (wars && warsM) wars.remove(); warsM = S.m; wars = L.layerGroup().addTo(S.m);
+    function opis(t, cls) { var e = el('span', '', t); return L.divIcon({ className: 'sd-m ' + cls, iconSize: [0, 0], html: e }); }
+    if (k) {
+      var o = [k.lat, k.lon], godz = (teraz - k.t) / 3600000, zas = k.tempo * godz * 1000;
+      k.promienie.forEach(function (p, i) { L.circle(o, { radius: p, color: '#FFC04A', weight: 2, fillColor: '#FFC04A', fillOpacity: .05, interactive: false }).addTo(wars); L.marker([k.lat + p / 111320, k.lon], { icon: opis(k.promienie.length === 4 ? [25, 50, 75, 95][i] + '%' : p + ' m', 'z'), interactive: false }).addTo(wars); });
+      if (zas > 0) { L.circle(o, { radius: zas, color: '#d9483f', weight: 2, dashArray: '8 6', fill: false, interactive: false }).addTo(wars); L.marker([k.lat - zas / 111320, k.lon], { icon: opis('Zasięg marszu ' + (zas / 1000).toFixed(1).replace('.', ',') + ' km', 'c'), interactive: false }).addTo(wars); }
+      L.circleMarker(o, { radius: 6, color: '#14190f', weight: 2, fillColor: '#FFC04A', fillOpacity: 1, interactive: false }).addTo(wars);
+    }
+    ra.forEach(function (x) { var st = x.pozt && teraz - x.pozt > 1800000; L.circleMarker([x.lat, x.lon], { radius: 7, color: '#14190f', weight: 2, fillColor: st ? '#9aa08c' : '#6fd3ff', fillOpacity: 1, interactive: false }).addTo(wars); L.marker([x.lat, x.lon], { icon: opis('Radio: ' + x.nazwa + (x.pozt ? ', ' + hm(x.pozt) : ''), 'r'), interactive: false }).addTo(wars); });
+    al.forEach(function (x) { L.circleMarker([x.lat, x.lon], { radius: 17, color: '#d9483f', weight: 4, fill: false, interactive: false }).addTo(wars); });
+  }
+  window.sokolNaMape = function () { wlaczKafle(); warsZnak = ''; };
+
   // ---------- pasek przycisków ----------
-  var OKNA = [['Rozkazy', oRozkazach], ['Służby', oSluzbach], ['Pogoda', oPogodzie], ['Radio', oRadiu], ['Raport', oRaporcie, 'duze']], pasek = el('nav', 'sd-pasek'), licznik = el('b', 'sd-licz'); pasek.setAttribute('aria-label', 'Narzędzia akcji');
-  OKNA.forEach(function (o, i) { var b = btn(o[0], function () { otworz(o[0] === 'Raport' ? 'Raport z akcji' : o[0] === 'Służby' ? 'Współpraca ze służbami' : o[0] === 'Radio' ? 'Radio bez internetu (MeshCore)' : o[0], o[1], o[2]); if (strona) strona(); }); if (!i) b.appendChild(licznik); pasek.appendChild(b); });
+  var TYT = { Raport: 'Raport z akcji', 'Służby': 'Współpraca ze służbami', Radio: 'Radio bez internetu (MeshCore)', Ludzie: 'Strażnik ratowników', Szukaj: 'Gdzie szukać', 'Zapisz mapę': 'Mapa bez internetu' };
+  var OKNA = [['Rozkazy', oRozkazach], ['Ludzie', oStrazy], ['Szukaj', oSzukaniu], ['Zapisz mapę', oMapie], ['Służby', oSluzbach], ['Pogoda', oPogodzie], ['Radio', oRadiu], ['Raport', oRaporcie, 'duze']], pasek = el('nav', 'sd-pasek'), licznik = el('b', 'sd-licz'); pasek.setAttribute('aria-label', 'Narzędzia akcji');
+  OKNA.forEach(function (o, i) { var b = btn(o[0], function () { otworz(TYT[o[0]] || o[0], o[1], o[2]); if (strona) strona(); }); if (!i) b.appendChild(licznik); pasek.appendChild(b); });
   // tylko w programie na Windows: przeglądarka nie ma czego aktualizować
   if (window.chrome && chrome.webview) pasek.appendChild(btn('Aktualizacje', function () { chrome.webview.postMessage('aktualizacja'); }));
   function ustaw() {
@@ -132,7 +224,7 @@
     zg.forEach(function (e) { var q = e.getBoundingClientRect(); if (q.top < (s ? s.bottom : r.top + 60) + 50 && q.left > r.left + r.width / 2) prawa = Math.min(prawa, q.left - 10); });
     if (s) { top = s.top; if (prawa - s.right - 10 >= pasek.offsetWidth) lewa = s.right + 10; else { top = s.bottom + 8; lewa = s.left; } }
     pasek.style.left = Math.max(lewa, lewa + (prawa - lewa - pasek.offsetWidth) / 2) + 'px'; pasek.style.top = top + 'px'; pasek.style.maxWidth = Math.max(200, prawa - lewa) + 'px';
-    var pp = pasek.getBoundingClientRect(); spozn.style.left = r.left + r.width / 2 + 'px'; spozn.style.bottom = 'auto'; spozn.style.top = Math.max(pp.bottom + 10, r.top + 60) + 'px'; spozn.style.maxWidth = Math.min(620, r.width - 130) + 'px';
+    var pp = pasek.getBoundingClientRect(); spozn.style.left = r.left + r.width / 2 + 'px'; spozn.style.bottom = 'auto'; stroz.style.left = spozn.style.left; stroz.style.top = Math.max(pp.bottom + 10, r.top + 60) + 'px'; stroz.style.maxWidth = Math.min(620, r.width - 130) + 'px'; spozn.style.top = Math.max(pp.bottom + 10, r.top + 60) + (stroz.hidden ? 0 : stroz.offsetHeight + 8) + 'px'; spozn.style.maxWidth = Math.min(620, r.width - 130) + 'px';
   }
 
   // ---------- SOS po zamknięciu akcji i telefony, które nie oddały danych ----------
@@ -147,15 +239,15 @@
     spozn.textContent = malo ? 'Kończy się miejsce na dysku komputera sztabu. Zwolnij co najmniej 1 GB, bo zdjęcia i ślady mogą się nie zapisać.' : 'Te telefony nie oddały jeszcze danych: ' + l.join(', ') + '. Nie wyłączaj serwera.';
   }
   async function odswiez() {
-    await pobierzRadio();
+    await Promise.all([pobierzRadio(), pobierzStraz()]);
     try {
       var s = await (await api('/state?since=' + kursor)).json(); if (s.op && s.op.id !== opId) { opId = s.op.id; kursor = 0; } kursor = s.cursor || 0;
       D.op = s.op; D.plan = s.op && s.op.plan; D.orders = s.orders || []; D.answers = s.answers || []; D.parts = s.participants || []; D.sos = s.sos || []; D.formations = s.formations || []; D.audit = s.teren || [];
       var cz = trwa() ? D.orders.filter(function (o) { return !o.cancelled && adresaci(o).some(function (p) { return !D.answers.some(function (a) { return a.order === o.id && a.pid === p.id; }); }); }).length : 0; licznik.textContent = cz || ''; licznik.hidden = !cz; licznik.title = 'Rozkazy, na które ktoś jeszcze nie odpowiedział';
-      alarmy(s.server); if (strona) strona();
+      alarmy(s.server); rysujStroza(); rysujMape(); if (strona) strona();
     } catch (e) { /* o braku serwera mówi panel */ }
   }
-  var css = el('style'); css.textContent = '.sd-pasek{position:fixed;z-index:900;display:flex;gap:6px;flex-wrap:wrap}.sd-pasek[hidden],.sd-sos[hidden],.sd-spozn[hidden],#sd-toast[hidden],.sd-licz[hidden]{display:none}'
+  var css = el('style'); css.textContent = '.sd-pasek{position:fixed;z-index:900;display:flex;gap:6px;flex-wrap:wrap}.sd-pasek[hidden],.sd-sos[hidden],.sd-spozn[hidden],.sd-stroz[hidden],#sd-toast[hidden],.sd-licz[hidden]{display:none}'
     + '.sd-b{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:38px;padding:5px 13px;border:1px solid #11160f;border-radius:4px;cursor:pointer;background:linear-gradient(#48563d,#313d2a);color:#f3f4ea;box-shadow:inset 0 1px #ffffff38,inset 0 -2px #00000052,0 1px 2px #0006;font:700 15px/1.1 Barlow Semi Condensed,Arial Narrow,Arial,sans-serif}.sd-b:hover{filter:brightness(1.15)}.sd-b:focus-visible,.sd-okno :focus-visible{outline:2px solid #FFC04A;outline-offset:1px}.sd-b:disabled{opacity:.5;cursor:default}.sd-b.go{background:linear-gradient(#FFC24A,#DB8C18);color:#14190f}.sd-b.red{background:linear-gradient(#d9483f,#a82a23)}.sd-b.x{min-width:38px;font-size:22px;padding:0}'
     + '.sd-licz{background:#FFC04A;color:#14190f;border-radius:9px;padding:1px 6px;font-size:13px}.sd-tlo{position:fixed;inset:0;z-index:9000;background:#0a0d08b8;display:flex;align-items:center;justify-content:center;padding:18px}'
     + '.sd-okno{width:min(620px,100%);max-height:100%;display:flex;flex-direction:column;background:var(--pn,#1E261D);color:var(--ink,#EEF0E4);border:1px solid var(--k,#626D48);border-radius:6px;box-shadow:0 18px 50px #000a;font:500 15px/1.4 Barlow Semi Condensed,Arial Narrow,Arial,sans-serif}.sd-okno.duze{width:min(1120px,100%);height:100%}.sd-okno header{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 8px 8px 16px;border-bottom:1px solid var(--ln,#46523A)}.sd-okno h2{margin:0;font-size:19px}.sd-okno h3{margin:18px 0 8px;font-size:16px;color:var(--s,#D5B77A)}'
@@ -163,7 +255,7 @@
     + '.sd-n{color:var(--mut,#B0B79F);margin:4px 0}.sd-l{display:flex;flex-direction:column;gap:8px}.sd-k{background:var(--in,#121711);border:1px solid var(--ln,#46523A);border-left:5px solid var(--k,#626D48);border-radius:4px;padding:9px 12px}.sd-k.pilny{border-left-color:#FFB834}.sd-k.off{opacity:.65}.sd-k small{color:var(--mut,#B0B79F);font-size:13px}.sd-k p{margin:2px 0 6px;font-size:16px;overflow-wrap:anywhere;white-space:pre-wrap}.sd-o{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:6px}.sd-o:empty{display:none}.sd-o span{border:1px solid var(--ln,#46523A);border-radius:3px;padding:1px 7px;font-size:14px;color:var(--mut,#B0B79F)}.sd-o .przyjety{color:#FFC04A;border-color:#8d6a24}.sd-o .wykonany{color:#8fdc86;border-color:#417a3b}.sd-o .odmowa{color:#ff9b92;border-color:#93453f}'
     + '.sd-c [hidden]{display:none}.sd-n.zle{color:#ffb3ab}.sd-det{border:1px solid var(--ln,#46523A);border-radius:4px;padding:8px 12px;margin:6px 0 12px}.sd-det summary{cursor:pointer;min-height:28px}.sd-det .sd-form{margin-top:10px}.sd-qr img{display:block;width:min(280px,100%);border-radius:4px}'
     + '.sd-podglad{flex:1;min-height:320px;margin-top:8px;display:flex;flex-direction:column}.sd-podglad iframe{flex:1;border:0;background:#fff;border-radius:4px;width:100%}#sd-toast{position:fixed;z-index:9100;left:50%;bottom:26px;transform:translateX(-50%);max-width:min(560px,92vw);background:#EEF0E4;color:#14190f;border-radius:5px;padding:11px 18px;font:700 16px/1.35 Barlow Semi Condensed,Arial Narrow,Arial,sans-serif;box-shadow:0 6px 24px #000a}#sd-toast.zle{background:#ffd9d5;color:#5e130d}'
-    + '.sd-sos{position:fixed;z-index:8900;left:0;right:0;top:0;display:flex;gap:16px;align-items:center;justify-content:center;flex-wrap:wrap;padding:12px 18px;background:#b3261e;color:#fff;font:700 18px/1.3 Barlow Semi Condensed,Arial Narrow,Arial,sans-serif}.sd-spozn{position:fixed;z-index:890;left:50%;transform:translateX(-50%);bottom:10px;background:#FFC04A;color:#14190f;border-radius:4px;padding:8px 16px;max-width:min(620px,90vw);font:700 15px/1.3 Barlow Semi Condensed,Arial Narrow,Arial,sans-serif}@media print{.sd-pasek,.sd-tlo,.sd-sos,.sd-spozn{display:none!important}}';
-  function start() { document.head.appendChild(css); document.body.append(pasek, baner, spozn); odswiez(); ustaw(); setInterval(odswiez, 3000); setInterval(ustaw, 700); addEventListener('resize', ustaw); }
+    + '.sd-sos{position:fixed;z-index:8900;left:0;right:0;top:0;display:flex;gap:16px;align-items:center;justify-content:center;flex-wrap:wrap;padding:12px 18px;background:#b3261e;color:#fff;font:700 18px/1.3 Barlow Semi Condensed,Arial Narrow,Arial,sans-serif}.sd-spozn{position:fixed;z-index:890;left:50%;transform:translateX(-50%);bottom:10px;background:#FFC04A;color:#14190f;border-radius:4px;padding:8px 16px;max-width:min(620px,90vw);font:700 15px/1.3 Barlow Semi Condensed,Arial Narrow,Arial,sans-serif}.sd-stroz{position:fixed;z-index:891;transform:translateX(-50%);display:flex;flex-direction:column;gap:6px;background:#FFC04A;color:#14190f;border-radius:4px;padding:8px 12px;box-shadow:0 4px 16px #0008;font:700 16px/1.3 Barlow Semi Condensed,Arial Narrow,Arial,sans-serif}.sd-stroz div{display:flex;gap:8px;align-items:center}.sd-stroz span{flex:1}.sd-stroz .sd-b{min-height:32px}.sd-stroz .sd-b.go{background:#14190f;color:#fff}.sd-okno progress{width:100%;height:14px;accent-color:#FFB834}.sd-m span{position:absolute;white-space:nowrap;transform:translate(-50%,-50%);padding:1px 6px;border-radius:3px;background:#14190fd9;color:#fff;font:700 13px/1.3 Barlow Semi Condensed,Arial,sans-serif}.sd-m.r span{transform:translate(12px,-50%);color:#6fd3ff}.sd-m.z span{color:#FFC04A}.sd-m.c span{color:#ffb3ab}@media print{.sd-stroz,.sd-pasek,.sd-tlo,.sd-sos,.sd-spozn{display:none!important}}';
+  function start() { document.head.appendChild(css); document.body.append(pasek, baner, stroz, spozn); odswiez(); ustaw(); setInterval(odswiez, 3000); setInterval(ustaw, 700); addEventListener('resize', ustaw); }
   if (document.body) start(); else addEventListener('DOMContentLoaded', start);
 })();

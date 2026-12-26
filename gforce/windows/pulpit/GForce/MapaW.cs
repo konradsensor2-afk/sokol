@@ -153,6 +153,7 @@ public sealed class MapaW : Widok
 				Obszar("zakaz");
 			}));
 			nar.Children.Add(B("jednostki", "Formacja", "Ustaw formację na mapie", Jedn));
+			nar.Children.Add(B("tarcza", "Strażnik", "Kto zamilkł, kto się nie rusza, kogo zmienić", StrazW.Pokaz));
 		}
 		RozkazD r = Widok.D.rozkazy.FirstOrDefault((RozkazD x) => !x.odwolany.HasValue);
 		ost.Wid(r != null && (ActualWidth == 0.0 || ActualWidth > 900.0));
