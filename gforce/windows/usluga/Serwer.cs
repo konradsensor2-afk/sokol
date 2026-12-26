@@ -700,7 +700,8 @@ public sealed class Serwer : IDisposable
 					return text3 switch
 					{
 						null => k.Zmien(kto, text2, e), 
-						"decyzja" => k.Decyzja(kto, text2, e), 
+						"decyzja" => k.Decyzja(kto, text2, e),
+						"super" => k.SuperAdmin(kto, text2, e), 
 						"polacz" => tel.Polacz(kto, text2, e), 
 						_ => k.Stan(kto, text2, text3, e), 
 					};
