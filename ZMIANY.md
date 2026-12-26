@@ -8,10 +8,12 @@
 - Test SQLite `python3 testy/nfc-gforce-sql.py`: migracja 4→5, zachowanie danych, deduplikacja odczytów, izolacja sztabów, przypisanie, wycofanie i historia zaliczone; składnia JS sprawdzona. Przed wydaniem: pełna kompilacja Windows i APK, test serwera i migracji na kopii, testy prawdziwych radiotelefonów, kamer, NFC i Starlink. Brak sprzętowych testów w tym środowisku.
 
 ## G-Force 1.4.2 (telefon, do zbudowania)
-- Strażnik połączenia w istniejącej usłudze pierwszoplanowej: kontrola co 10 s, utracony odbiór po 110 s bez odpowiedzi; ponowienie po zmianie sieci po 1,5 s.
+- Strażnik połączenia w istniejącej usłudze pierwszoplanowej: kontrola co 10 s, ponowienie 1,5 s po zmianie sieci.
+- Cicha awaria łącza: po 20 s bez żadnych danych telefon pyta sztab (`/t/ping`) tą samą drogą, którą idzie odbiór. Dwie nieudane próby po 6 s zrywają martwe połączenie. W teście wykryte po 31 s (wcześniej limit wynosił 75 s, a potem 110 s, więc strażnik niczego nie przyspieszał). Wolne pobieranie liczy się jako znak życia i nie jest przerywane.
+- Limit długiego odbioru 60 s zamiast 75 s (sztab odpowiada najpóźniej co 45 s).
 - Wznawia zakończony wątek odbierania lub wysyłania bez tworzenia kopii żywego wątku. Zachowuje konto, lokalną kolejkę, dotychczasowe adresy i sprawdzanie klucza serwera.
 - W profilu widać stan strażnika, czas od ostatniej odpowiedzi i przycisk diagnostyki. Stałe powiadomienie systemowe nosi nazwę strażnika.
-- Test jednostkowy: `testy/gforce/TestStraznikPolaczenia.java`. Konieczne testy całej aplikacji na Androidzie 9–16, również po utracie Wi-Fi, przy wyłączonym ekranie i po restarcie.
+- Test: `testy/gforce/TestStraznikPolaczenia.java` (decyzje i prawdziwy rdzeń na łączu, które pada po cichu; 17/17), `TestGForce` nadal zaliczony. Zbudowany APK sprawdzono tylko pod kątem podpisu i zawartości, nie na telefonie. Konieczne testy całej aplikacji na Androidzie 9–16, również po utracie Wi-Fi, przy wyłączonym ekranie i po restarcie.
 - Numer wersji podniesiony do 1.4.2 (kod 9). Do wydania niezbędny oryginalny podpis APK.
 
 ## G-Force 1.3.1 i CCTVG 1.8.1 (sztab Windows)

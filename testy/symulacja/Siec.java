@@ -10,6 +10,7 @@ final class Siec implements Closeable {
     volatile double odmowa, zerwanie;       // szansa odrzucenia połączenia / zerwania w trakcie (na paczkę)
     volatile double zgubOdpowiedz;          // serwer dostał, telefon nie zobaczył odpowiedzi
     volatile boolean cisza;                 // brak zasięgu
+    volatile boolean dziura;                // cicha awaria: połączenia wiszą, dane nie przechodzą
     volatile int cel;
     final int port;
     private static int licznik = 1;
@@ -29,7 +30,7 @@ final class Siec implements Closeable {
 
     private void obsluz(Socket a) {
         if (cisza || los.nextDouble() < odmowa) { zamknij(a); return; }
-        otwarte.add(a);
+        otwarte.add(a); while (dziura && !a.isClosed()) spij(50);
         try {
             Socket b = new Socket(InetAddress.getByName("127.0.0.1"), cel, InetAddress.getByName(adres), 0); otwarte.add(b);
             boolean gub = los.nextDouble() < zgubOdpowiedz;
@@ -42,6 +43,7 @@ final class Siec implements Closeable {
             InputStream in = z.getInputStream(); OutputStream out = d.getOutputStream(); int n;
             while ((n = in.read(buf)) > 0) {
                 if (cisza || los.nextDouble() < zerwanie) break;
+                while (dziura && !z.isClosed()) spij(50);
                 razem += n; if (gub && razem > 2600) break; // po uzgodnieniu TLS: odpowiedź HTTP ginie
                 if (opoznienie > 0) spij(opoznienie + los.nextInt(rozrzut + 1));
                 if (bajtowNaSek > 0) spij(n * 1000L / bajtowNaSek);
