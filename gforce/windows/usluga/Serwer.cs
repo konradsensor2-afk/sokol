@@ -38,6 +38,10 @@ public sealed class Serwer : IDisposable
 
 	private readonly Zapisy zap;
 
+	private readonly Dwuskladnikowe dwa;
+
+	private readonly Diagnostyka diag;
+
 	private readonly Siec siec;
 
 	private readonly Zapas zapas;
@@ -97,7 +101,8 @@ public sealed class Serwer : IDisposable
 		tozsamosc = Tozsamosc(dane);
 		string publiczny = Klucz();
 		Nadania nad = new Nadania(r, publiczny);
-		Konta k = new Konta(r);
+		dwa = new Dwuskladnikowe(r);
+		Konta k = new Konta(r, dwa);
 		Dowodzenie d1 = new Dowodzenie(r);
 		Lobby lob = new Lobby(r, d1);
 		zap = new Zapisy(r, dane, text);
@@ -106,6 +111,7 @@ public sealed class Serwer : IDisposable
 		siec = new Siec(dane);
 		Telefony tel = new Telefony(r, d1, siec, dane, k);
 		zapas = new Zapas(r, siec, zap, k, dane);
+		diag = new Diagnostyka(r, siec, zap, dane, Wersja);
 		slu = new Sluzby(r, d1, siec, dane);
 		zro = new Zrodla(r, siec);
 		radio = new RadioSztabu(r, d1, Path.Combine(dane, "klucze", "radio.json"));
@@ -736,6 +742,12 @@ public sealed class Serwer : IDisposable
 						"zadanie" => d.Zadanie(kto, e), 
 						_ => throw new Blad(404, "Nieznana czynność."), 
 					};
+				case "GET dwa":
+					return dwa.Stan(kto);
+				case "POST dwa":
+					return dwa.Rob(kto, text2, e);
+				case "GET diagnostyka":
+					return diag.Raport(kto);
 				case "GET zapisy":
 					return zap.Lista(kto);
 				case "POST zapisy":

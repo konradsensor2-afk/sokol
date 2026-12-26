@@ -460,6 +460,9 @@ public sealed class Start : Grid
 	{
 		TextBox l = U.Tx(Ustawienia.Czytaj("login") ?? "", "", 64);
 		PasswordBox h = H();
+		TextBox k2 = U.Tx("", "6 cyfr albo kod zapasowy", 16);
+		StackPanel pk2 = U.Pole("Kod z aplikacji w telefonie", k2);
+		pk2.Visibility = Visibility.Collapsed;
 		ContentControl inf = new ContentControl();
 		Przycisk przycisk = null;
 		przycisk = U.Pa("Zaloguj", "prawo", async () =>
@@ -471,6 +474,7 @@ public sealed class Start : Grid
 				{
 					login = l.Text,
 					haslo = h.Password,
+					kod2 = k2.Text.Trim(),
 					urzadzenie = Klient.Urzadzenie,
 					nazwaurzadzenia = Environment.MachineName,
 					rodzaj = "windows"
@@ -482,15 +486,27 @@ public sealed class Start : Grid
 			}
 			catch (BladApi bladApi)
 			{
-				h.Clear();
-				h.Focus();
-				string pasek = ((bladApi.Stan == "oczekuje") ? "Bursztyn" : "Czerwony");
+				bool drugi = bladApi.Stan == "kod2";
+				bool pierwszyRaz = drugi && pk2.Visibility != Visibility.Visible;
+				k2.Text = "";
+				if (drugi)
+				{
+					// hasło było dobre: zostaje, brakuje tylko kodu
+					pk2.Visibility = Visibility.Visible;
+					k2.Focus();
+				}
+				else
+				{
+					h.Clear();
+					h.Focus();
+				}
+				string pasek = ((bladApi.Stan == "oczekuje" || pierwszyRaz) ? "Bursztyn" : "Czerwony");
 				inf.Content = U.Ramka(U.Pion(U.T(bladApi.Message, 16.0, "Tekst", gruby: true), null), "Panel2", "Linia", 13.0, pasek).M(0.0, 0.0, 0.0, 14.0);
 			}
 		}, Rodzaj.Glowny);
 		przycisk.MinHeight = 46.0;
-		Enter(przycisk, l, h);
-		Karta("logowanie", "Logowanie", "Wejdź do swojego sztabu.", inf, U.Pole("Login", l), U.Pole("Hasło", h), przycisk, U.Kreska(20.0), U.Pion(Dlugi("Załóż konto", "osoba", "Zatwierdzi je sztab", Wniosek), Dlugi("Nie pamiętam hasła", "klucz", "Jak ustawić nowe", Zapomniane), (Klient.Rola == "sztabowiec") ? Dlugi("Zmień serwer", "serwer", "Teraz: " + Klient.Gdzie, Polacz) : null), U.T("SOKÓŁ G-Force " + st.wersja, 13.0, "Mut").M(0.0, 14.0));
+		Enter(przycisk, l, h, k2);
+		Karta("logowanie", "Logowanie", "Wejdź do swojego sztabu.", inf, U.Pole("Login", l), U.Pole("Hasło", h), pk2, przycisk, U.Kreska(20.0), U.Pion(Dlugi("Załóż konto", "osoba", "Zatwierdzi je sztab", Wniosek), Dlugi("Nie pamiętam hasła", "klucz", "Jak ustawić nowe", Zapomniane), (Klient.Rola == "sztabowiec") ? Dlugi("Zmień serwer", "serwer", "Teraz: " + Klient.Gdzie, Polacz) : null), U.T("SOKÓŁ G-Force " + st.wersja, 13.0, "Mut").M(0.0, 14.0));
 	}
 
 	private static Przycisk Dlugi(string t, string i, string o, Action k)

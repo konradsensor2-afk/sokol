@@ -1,6 +1,12 @@
 # Zmiany
 
 ## G-Force 1.4.0 (Windows, robocze) i Android 1.4.2 (robocze)
+- Drugi składnik logowania na komputerze (nieobowiązkowy, włącza się w „Mojej karcie”): kod z aplikacji w telefonie (TOTP) i 8 jednorazowych kodów zapasowych. Użytego kodu nie da się powtórzyć, po 5 błędach jest 5 minut przerwy. Zgubiony telefon i kody: wyłącza administrator w „Zespole”, a administratorowi zostaje odzyskiwanie na komputerze serwera. Telefonów nie dotyczy, bo każdy nowy telefon i tak dopuszcza człowiek. Sekret leży w bazie jawnie, jak w większości takich systemów, więc folder danych trzeba chronić.
+- Zaszyfrowana kopia bazy na pendrive (`.sgk`, AES-256-GCM, hasło podaje administrator, program go nie zapisuje). Kopie co godzinę dalej są niezaszyfrowane, bo serwer musi umieć wczytać je sam po awarii. Zdjęć i nagrań w kopiach nie ma, tak jak dotąd.
+- Wczytanie starego zapisu nie wyłącza drugiego składnika i nie ożywia użytych kodów.
+- Raport diagnostyczny (Łączność): wersja, procesor, pamięć, dysk, stan bazy i łączności, rodzaje błędów. Treści z dziennika celowo pominięte. Program sam nic nie wysyła.
+- Schemat bazy 6 (dwa kroki od wydanej 1.3.1, przed zmianą powstaje kopia). Test: `node testy/bezpieczenstwo-gforce.test.js KATALOG/SokolGForce.Usluga.dll`.
+- Sprawdzone: serwer na Linuksie (z pustymi zamiennikami klas portu szeregowego i usługi Windows), przejęcie danych z 1.3.1. NIE sprawdzone: okna nie były kompilowane (brak dostępu do bibliotek WPF), nic nie uruchomiono na Windows.
 - Rejestr NFC: odczyty UID z zatwierdzonych telefonów także w lobby, kolejka offline, historia, przypisanie nazwy/opisu i wycofanie tagu wyłącznie przez głównego administratora sztabu. Zmiana schematu bazy 4 → 5 (dotychczasowa kopia przed migracją). UID nie jest zabezpieczeniem ani dowodem tożsamości. Nie programuje pamięci fizycznych tagów.
 - Radio CB/krótkofalówki: odsłuch przez zgodny interfejs audio Windows (USB/Bluetooth); wybór wejścia i wyjścia audio, zatrzymanie po zamknięciu okna. Nadawanie i PTT nadal na radiu. MeshCore pozostaje osobno.
 - Kamera Bluetooth: dodawanie urządzenia, które sterownik Windows udostępnia jako źródło wideo DirectShow; parowanie w ustawieniach Windows. Dla kamer bez takiego sterownika użyj strumienia Wi-Fi lub udostępniania ekranu aplikacji producenta. Dodano skrót do istniejącej prośby o udostępnienie aparatu/ekranu telefonu za jego zgodą.

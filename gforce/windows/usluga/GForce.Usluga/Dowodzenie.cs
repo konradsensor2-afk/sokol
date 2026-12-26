@@ -962,7 +962,7 @@ public sealed class Dowodzenie(Rdzen r)
 	public object Dane(Kto k)
 	{
 		Wiersz sztab = b.Jeden("SELECT id, nazwa, wazne, glowny FROM sztaby WHERE id=?", k.Sztab);
-		Wiersz ja = b.Jeden("SELECT id,login,imie,nazwisko,stopien,stanowisko,rola,stan,jednostka,fotowersja,foto IS NOT NULL mafoto,super,decyzjakto,decyzjaczas FROM konta WHERE id=?", k.Id);
+		Wiersz ja = b.Jeden("SELECT id,login,imie,nazwisko,stopien,stanowisko,rola,stan,jednostka,fotowersja,foto IS NOT NULL mafoto,super,EXISTS(SELECT 1 FROM dwa WHERE konto=konta.id AND wlaczono IS NOT NULL) dwa,decyzjakto,decyzjaczas FROM konta WHERE id=?", k.Id);
 		Wiersz wiersz = Biezaca(k.Sztab);
 		bool d = k.Dowodzi;
 		if (!d && wiersz != null && wiersz.S("stan") == "planowana" && wiersz["lobby"] == null)
@@ -1021,7 +1021,7 @@ public sealed class Dowodzenie(Rdzen r)
 				autorzy.Add(item4.S("autor"));
 			}
 		}
-		List<Wiersz> list4 = b.Q("SELECT id,login,imie,nazwisko,stopien,stanowisko,proponowane,organizacja,rola,stan,jednostka,fotowersja,foto IS NOT NULL mafoto,super,wersja,utworzono,decyzja,decyzjakto,decyzjaczas,powod FROM konta WHERE sztab=? ORDER BY nazwisko, imie", k.Sztab);
+		List<Wiersz> list4 = b.Q("SELECT id,login,imie,nazwisko,stopien,stanowisko,proponowane,organizacja,rola,stan,jednostka,fotowersja,foto IS NOT NULL mafoto,super,EXISTS(SELECT 1 FROM dwa WHERE konto=konta.id AND wlaczono IS NOT NULL) dwa,wersja,utworzono,decyzja,decyzjakto,decyzjaczas,powod FROM konta WHERE sztab=? ORDER BY nazwisko, imie", k.Sztab);
 		return new
 		{
 			wersja = r.Wersja(k.Sztab),

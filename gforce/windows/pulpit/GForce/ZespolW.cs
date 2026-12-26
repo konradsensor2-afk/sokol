@@ -338,6 +338,9 @@ public sealed class ZespolW : Widok
 			U.Zawin(uIElement4, uIElement5, flag2 ? U.P("Nowe hasło", "klucz", () =>
 			{
 				Haslo(o);
+			}) : null, (Widok.D.Admin && o.dwa == 1 && o.id != Widok.D.ja.id) ? U.P("Wyłącz drugi składnik", "klodka", () =>
+			{
+				Okno.Ja.Zapytaj("Wyłączyć drugi składnik?", "Zrób to tylko wtedy, gdy " + o.Nazwa + " na pewno sam o to prosi, bo zgubił telefon i kody zapasowe. Do logowania wystarczy potem samo hasło.", "Wyłącz", (string v) => Widok.Rob(() => Widok.Api("konta/" + o.id + "/dwaoff", new { }), "Drugi składnik wyłączony"), grozne: true);
 			}) : null, (flag && o.stan == "aktywne") ? U.P("Zawieś dostęp", "klodka", () =>
 			{
 				Okno.Ja.Zapytaj("Zawiesić dostęp?", o.Nazwa + " zostanie od razu wylogowany ze wszystkich urządzeń.", "Zawieś", (string v) => Widok.Rob(() => Widok.Api("konta/" + o.id + "/zawies", new

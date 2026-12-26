@@ -195,6 +195,47 @@ public sealed class Zapisy(Rdzen r, string dane, string poStarcie)
 		}
 	}
 
+	private static IEnumerable<FileInfo> Szyfrowane(string kat)
+	{
+		return !Directory.Exists(kat) ? Array.Empty<FileInfo>() : new DirectoryInfo(kat).GetFiles("*.sgk").OrderByDescending((FileInfo f) => f.LastWriteTimeUtc);
+	}
+
+	/// <summary>Świeża kopia zaszyfrowana hasłem, do wyniesienia na pendrive. Hasła program nigdzie nie zapisuje.</summary>
+	private object Eksport(Kto k, JsonElement e)
+	{
+		if (!Wolno(k))
+		{
+			throw new Blad(403, "Na tym komputerze jest kilka sztabów. Kopię robi administrator główny.");
+		}
+		r.Hamuj("eksport", 5, 60);
+		Rdzen.SprawdzHaslo(e.Tajne("haslokopii"), e.Tajne("haslokopii2"));
+		lock (brama)
+		{
+			Directory.CreateDirectory(kat);
+			string cel = Path.Combine(kat, $"szyfrowana-{DateTime.Now:yyyyMMdd-HHmmss}.sgk");
+			string jawny = Path.Combine(dane, "baza", "eksport.tmp");
+			try
+			{
+				File.Delete(jawny);
+				b.Kopia(jawny);
+				Szyfr.Zaszyfruj(jawny, cel + ".tmp", e.Tajne("haslokopii"));
+				File.Move(cel + ".tmp", cel, overwrite: true);
+			}
+			finally
+			{
+				File.Delete(jawny);
+				File.Delete(cel + ".tmp");
+			}
+			r.Hist(k.Sztab, k, "zaszyfrowana kopia", null, Path.GetFileName(cel), "wykonano");
+			r.Zmiana(k.Sztab);
+			return new
+			{
+				nazwa = Path.GetFileName(cel),
+				katalog = kat
+			};
+		}
+	}
+
 	private bool Wolno(Kto k)
 	{
 		if (!k.Super)
@@ -216,6 +257,10 @@ public sealed class Zapisy(Rdzen r, string dane, string poStarcie)
 		{
 			rodzaj = "samoczynny";
 		}
+		else if (f.Name.EndsWith(".sgk"))
+		{
+			rodzaj = "zaszyfrowany";
+		}
 		else
 		{
 			rodzaj = (f.Name.StartsWith("reczny-") ? "ręczny" : "przed wczytaniem");
@@ -234,7 +279,7 @@ public sealed class Zapisy(Rdzen r, string dane, string poStarcie)
 		return new
 		{
 			wolno = Wolno(k),
-			lista = (k.Admin ? Pliki(kat).Take(80).Select(Op).ToArray() : Array.Empty<object>()),
+			lista = (k.Admin ? Szyfrowane(kat).Take(20).Concat(Pliki(kat).Take(80)).Select(Op).ToArray() : Array.Empty<object>()),
 			czuwanie = Czuwanie.Wlaczone,
 			poStarcie = poStarcie,
 			katalog = (k.Admin ? kat : null)
@@ -270,6 +315,8 @@ public sealed class Zapisy(Rdzen r, string dane, string poStarcie)
 			{
 				ok = true
 			};
+		case "eksport":
+			return Eksport(k, e);
 		case "wczytaj":
 			return Wczytaj(k, e);
 		default:
@@ -289,8 +336,42 @@ public sealed class Zapisy(Rdzen r, string dane, string poStarcie)
 			throw new Blad(403, "Złe hasło.");
 		}
 		r.Zwolnij("wczytaj:" + k.Id);
-		FileInfo z = Pliki(kat).FirstOrDefault((FileInfo f) => f.Name == e.T("nazwa", 80)) ?? throw new Blad(404, "Nie ma takiego zapisu.");
-		if (!Dobra(z.FullName))
+		FileInfo z = Szyfrowane(kat).Concat(Pliki(kat)).FirstOrDefault((FileInfo f) => f.Name == e.T("nazwa", 80)) ?? throw new Blad(404, "Nie ma takiego zapisu.");
+		if (z.Name.EndsWith(".sgk"))
+		{
+			r.Hamuj("odszyfruj", 6, 600);
+			string jawny = Path.Combine(dane, "baza", "odszyfrowany.db");
+			string[] konce = new string[3] { "", "-wal", "-shm" };
+			lock (brama)
+			{
+				try
+				{
+					foreach (string x in konce)
+					{
+						File.Delete(jawny + x);
+					}
+					if (!Szyfr.Odszyfruj(z.FullName, jawny, e.Tajne("haslokopii")))
+					{
+						throw new Blad(403, "Złe hasło kopii albo plik jest uszkodzony.");
+					}
+					r.Zwolnij("odszyfruj");
+					return WczytajPlik(k, z.Name, jawny);
+				}
+				finally
+				{
+					foreach (string x in konce)
+					{
+						File.Delete(jawny + x);
+					}
+				}
+			}
+		}
+		return WczytajPlik(k, z.Name, z.FullName);
+	}
+
+	private object WczytajPlik(Kto k, string nazwa, string plik)
+	{
+		if (!Dobra(plik))
 		{
 			throw new Blad(409, "Ten zapis jest uszkodzony. Wybierz inny.");
 		}
@@ -302,7 +383,7 @@ public sealed class Zapisy(Rdzen r, string dane, string poStarcie)
 			{
 				File.Delete(text + text2);
 			}
-			File.Copy(z.FullName, text);
+			File.Copy(plik, text);
 			using (Baza baza = new Baza(text))
 			{
 				Schemat.Aktualizuj(baza, kat);
@@ -318,6 +399,8 @@ public sealed class Zapisy(Rdzen r, string dane, string poStarcie)
 					List<Wiersz> list2 = b.Q("SELECT * FROM urzadzenia WHERE odlaczono IS NOT NULL");
 					List<Wiersz> list3 = b.Q("SELECT * FROM prosby");
 					List<Wiersz> list4 = b.Q("SELECT id, wazne FROM sztaby");
+					List<Wiersz> dwa = b.Q("SELECT * FROM dwa WHERE wlaczono IS NOT NULL");
+					List<Wiersz> dwakody = b.Q("SELECT * FROM dwakody");
 					foreach (string item in from x in b.Q("SELECT name FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%'")
 						select x.S("name") into n
 						where (!(n == "meta") && !(n == "historia")) || 1 == 0
@@ -346,8 +429,18 @@ public sealed class Zapisy(Rdzen r, string dane, string poStarcie)
 					{
 						b.W("UPDATE sztaby SET wazne=? WHERE id=?", item5["wazne"], item5.S("id"));
 					}
+					// stary zapis nie może wyłączyć drugiego składnika ani ożywić użytych kodów
+					foreach (Wiersz x in dwa)
+					{
+						b.W("DELETE FROM dwakody WHERE konto=?", x.S("konto"));
+						b.W("INSERT INTO dwa(konto,sekret,wlaczono,krok) SELECT ?,?,?,? WHERE EXISTS(SELECT 1 FROM konta WHERE id=?) ON CONFLICT(konto) DO UPDATE SET sekret=excluded.sekret, wlaczono=excluded.wlaczono, krok=excluded.krok", x["konto"], x["sekret"], x["wlaczono"], x["krok"], x["konto"]);
+						foreach (Wiersz y in dwakody.Where((Wiersz y) => y.S("konto") == x.S("konto")))
+						{
+							b.W("INSERT INTO dwakody(konto,skrot,uzyto) SELECT ?,?,? WHERE EXISTS(SELECT 1 FROM konta WHERE id=?)", y["konto"], y["skrot"], y["uzyto"], y["konto"]);
+						}
+					}
 					b.W("UPDATE operacje SET odliczanie=NULL");
-					r.Hist(k.Sztab, k, "wczytanie zapisu serwera", null, z.Name, "wykonano");
+					r.Hist(k.Sztab, k, "wczytanie zapisu serwera", null, nazwa, "wykonano");
 					return 0;
 				});
 			}
@@ -367,7 +460,7 @@ public sealed class Zapisy(Rdzen r, string dane, string poStarcie)
 				}
 			}
 			opLast = null;
-			Log.Pisz("Wczytano zapis " + z.Name + ", polecenie: " + k.Nazwa);
+			Log.Pisz("Wczytano zapis " + nazwa + ", polecenie: " + k.Nazwa);
 			return new
 			{
 				ok = true

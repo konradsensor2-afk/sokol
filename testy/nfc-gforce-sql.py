@@ -6,9 +6,9 @@ from pathlib import Path
 root = Path(__file__).resolve().parents[1]
 src = root / "gforce/windows/usluga/GForce.Usluga"
 schema = (src / "Schemat.cs").read_text()
-migration = re.search(r'Kroki = new string\[5\]\s*\{(.*?)\};', schema, re.S).group(1)
+migration = re.search(r'Kroki = new string\[\d+\]\s*\{(.*?)\};', schema, re.S).group(1)
 steps = [json.loads(x) for x in re.findall(r'"(?:[^"\\]|\\.)*"', migration)]
-assert len(steps) == 5
+assert len(steps) >= 5
 db = sqlite3.connect(":memory:")
 db.execute("PRAGMA foreign_keys=ON")
 for step in steps[:4]:

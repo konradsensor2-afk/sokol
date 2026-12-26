@@ -1,5 +1,7 @@
 using System;
 using System.IO;
+using System.Linq;
+using System.Text.Json;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
@@ -13,10 +15,12 @@ public sealed class KartaW : Widok
 
 	private readonly StackPanel h = new StackPanel();
 
+	private readonly StackPanel dw = new StackPanel();
+
 	public KartaW()
 	{
 		Margin = new Thickness(8.0);
-		Children.Add(U.Siatka("1.2*,8,1*", null, U.Panel("Moja karta", "osoba", l, null, przewijaj: true, 20.0), null, U.Przewin(U.Pion(U.Panel("Zmiana hasła", "klucz", h, null, przewijaj: false, 20.0), U.Panel("Wielkość programu", "pelny", U.Pion(U.T("Na dużych ekranach, także 4K, program powiększa się sam. Tutaj ustawisz własną wielkość.", 16.0, "Mut").M(0.0, 0.0, 0.0, 12.0), U.Zawin(U.P("Mniejszy", "minus", () =>
+		Children.Add(U.Siatka("1.2*,8,1*", null, U.Panel("Moja karta", "osoba", l, null, przewijaj: true, 20.0), null, U.Przewin(U.Pion(U.Panel("Zmiana hasła", "klucz", h, null, przewijaj: false, 20.0), U.Panel("Drugi składnik logowania", "tarcza", dw, null, przewijaj: false, 20.0).M(0.0, 8.0), U.Panel("Wielkość programu", "pelny", U.Pion(U.T("Na dużych ekranach, także 4K, program powiększa się sam. Tutaj ustawisz własną wielkość.", 16.0, "Mut").M(0.0, 0.0, 0.0, 12.0), U.Zawin(U.P("Mniejszy", "minus", () =>
 		{
 			Okno.Ja.Powieksz(-10);
 		}), U.P("Większy", "plus", () =>
@@ -117,6 +121,60 @@ public sealed class KartaW : Widok
 				l.Children.Add(uIElement);
 			}
 		}
+		Dwa(j.dwa == 1);
+	}
+
+	private void Dwa(bool wlaczony)
+	{
+		dw.Children.Clear();
+		dw.Children.Add(U.T(wlaczony ? "Włączony. Przy logowaniu na komputerze podajesz też kod z telefonu." : "Wyłączony. Po włączeniu samo hasło nie wystarczy: trzeba będzie podać kod z aplikacji w telefonie, na przykład Google Authenticator. Działa bez internetu.", 16.0, "Mut").M(0.0, 0.0, 0.0, 12.0));
+		dw.Children.Add(wlaczony ? U.P("Wyłącz", "klodka", DwaWylacz) : U.P("Włącz", "tarcza", DwaWlacz, Rodzaj.Glowny));
+	}
+
+	private static void DwaWlacz()
+	{
+		PasswordBox p = new PasswordBox
+		{
+			MaxLength = 128
+		};
+		Okno.Ja.Dialog("Drugi składnik logowania", "tarcza", U.Pion(U.Pole("Twoje hasło", p), U.Zawin(U.Pa("Dalej", "prawo", async () =>
+		{
+			JsonElement s = await Klient.Api("dwa/start", new
+			{
+				haslo = p.Password
+			});
+			TextBox k = U.Tx("", "6 cyfr", 6);
+			Okno.Ja.Dialog("Zeskanuj kod w aplikacji", "qr", U.Pion(new Qr(s.GetProperty("uri").GetString(), 260.0).Poz(HorizontalAlignment.Center), U.T("Nie da się zeskanować? Wpisz w aplikacji ten klucz:", 15.0, "Mut").M(0.0, 12.0, 0.0, 4.0), U.Mono(s.GetProperty("sekret").GetString()), U.Pole("Kod, który pokazuje aplikacja", k).M(0.0, 12.0), U.Zawin(U.Pa("Włącz", "ok", async () =>
+			{
+				JsonElement w = await Klient.Api("dwa/wlacz", new
+				{
+					kod = k.Text.Trim()
+				});
+				string kody = string.Join(Environment.NewLine, w.GetProperty("zapasowe").EnumerateArray().Select((JsonElement x) => x.GetString()));
+				Okno.Ja.Dialog("Zapisz kody zapasowe", "klucz", U.Pion(U.T("Drugi składnik działa. Gdy zgubisz telefon, zalogujesz się jednym z tych kodów. Każdy działa raz. Wydrukuj je i schowaj, nie trzymaj ich na tym komputerze. Więcej ich nie pokażemy.").M(0.0, 0.0, 0.0, 12.0), Start.Udostepnij(kody, "kody-zapasowe.txt")));
+				await Widok.S.Pobierz(pelne: true);
+			}, Rodzaj.Glowny), U.P("Anuluj", null, Okno.Ja.ZamknijDialog))));
+		}, Rodzaj.Glowny), U.P("Anuluj", null, Okno.Ja.ZamknijDialog))));
+	}
+
+	private static void DwaWylacz()
+	{
+		PasswordBox p = new PasswordBox
+		{
+			MaxLength = 128
+		};
+		TextBox k = U.Tx("", "6 cyfr albo kod zapasowy", 16);
+		Okno.Ja.Dialog("Wyłączyć drugi składnik?", "klodka", U.Pion(U.T("Do logowania wystarczy potem samo hasło.").M(0.0, 0.0, 0.0, 12.0), U.Pole("Twoje hasło", p), U.Pole("Kod z aplikacji", k), U.Zawin(U.Pa("Wyłącz", "alarm", async () =>
+		{
+			await Klient.Api("dwa/wylacz", new
+			{
+				haslo = p.Password,
+				kod = k.Text.Trim()
+			});
+			Okno.Ja.ZamknijDialog();
+			Okno.Ja.Komunikat("Drugi składnik wyłączony.");
+			await Widok.S.Pobierz(pelne: true);
+		}, Rodzaj.Grozny), U.P("Anuluj", null, Okno.Ja.ZamknijDialog))));
 	}
 
 	public static async Task ZmienFoto(string id, string plik = null)
