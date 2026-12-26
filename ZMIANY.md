@@ -1,5 +1,12 @@
 # Zmiany
 
+## G-Force 1.4.0 (Windows, robocze) i Android 1.4.2 (robocze)
+- Rejestr NFC: odczyty UID z zatwierdzonych telefonów także w lobby, kolejka offline, historia, przypisanie nazwy/opisu i wycofanie tagu wyłącznie przez głównego administratora sztabu. Zmiana schematu bazy 4 → 5 (dotychczasowa kopia przed migracją). UID nie jest zabezpieczeniem ani dowodem tożsamości. Nie programuje pamięci fizycznych tagów.
+- Radio CB/krótkofalówki: odsłuch przez zgodny interfejs audio Windows (USB/Bluetooth); wybór wejścia i wyjścia audio, zatrzymanie po zamknięciu okna. Nadawanie i PTT nadal na radiu. MeshCore pozostaje osobno.
+- Kamera Bluetooth: dodawanie urządzenia, które sterownik Windows udostępnia jako źródło wideo DirectShow; parowanie w ustawieniach Windows. Dla kamer bez takiego sterownika użyj strumienia Wi-Fi lub udostępniania ekranu aplikacji producenta. Dodano skrót do istniejącej prośby o udostępnienie aparatu/ekranu telefonu za jego zgodą.
+- Panel Starlink/anteny/repeatery: lokalny profil rozszerzenia, wykaz kart, stan i parametry, próba bramy, diagnostyka Wi-Fi Windows. Nie zmienia mocy radiowej, nie zarządza firmware ani nie mierzy przepustowości Starlink.
+- Test SQLite `python3 testy/nfc-gforce-sql.py`: migracja 4→5, zachowanie danych, deduplikacja odczytów, izolacja sztabów, przypisanie, wycofanie i historia zaliczone; składnia JS sprawdzona. Przed wydaniem: pełna kompilacja Windows i APK, test serwera i migracji na kopii, testy prawdziwych radiotelefonów, kamer, NFC i Starlink. Brak sprzętowych testów w tym środowisku.
+
 ## G-Force 1.4.2 (telefon, do zbudowania)
 - Strażnik połączenia w istniejącej usłudze pierwszoplanowej: kontrola co 10 s, utracony odbiór po 110 s bez odpowiedzi; ponowienie po zmianie sieci po 1,5 s.
 - Wznawia zakończony wątek odbierania lub wysyłania bez tworzenia kopii żywego wątku. Zachowuje konto, lokalną kolejkę, dotychczasowe adresy i sprawdzanie klucza serwera.
