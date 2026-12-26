@@ -1,5 +1,12 @@
 # Zmiany
 
+## G-Force 1.4.2 (telefon, do zbudowania)
+- Strażnik połączenia w istniejącej usłudze pierwszoplanowej: kontrola co 10 s, utracony odbiór po 110 s bez odpowiedzi; ponowienie po zmianie sieci po 1,5 s.
+- Wznawia zakończony wątek odbierania lub wysyłania bez tworzenia kopii żywego wątku. Zachowuje konto, lokalną kolejkę, dotychczasowe adresy i sprawdzanie klucza serwera.
+- W profilu widać stan strażnika, czas od ostatniej odpowiedzi i przycisk diagnostyki. Stałe powiadomienie systemowe nosi nazwę strażnika.
+- Test jednostkowy: `testy/gforce/TestStraznikPolaczenia.java`. Konieczne testy całej aplikacji na Androidzie 9–16, również po utracie Wi-Fi, przy wyłączonym ekranie i po restarcie.
+- Numer wersji podniesiony do 1.4.2 (kod 9). Do wydania niezbędny oryginalny podpis APK.
+
 ## G-Force 1.3.1 i CCTVG 1.8.1 (sztab Windows)
 - Podpis cyfrowy „Adam Burdzy - wykonawca CCTVG” na programach, usłudze i serwerze, instalatorach i deinstalatorze CCTVG. Certyfikat własny, bez urzędu: Windows nadal może ostrzegać o nieznanym wydawcy. APK, Upgrader i cudze biblioteki nie mają tego podpisu.
 
