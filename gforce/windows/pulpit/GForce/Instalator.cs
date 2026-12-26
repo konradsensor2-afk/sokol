@@ -420,7 +420,7 @@ public sealed class Instalator : Grid
 	{
 		Pracuje = true;
 		string[] nz = Silnik.Kroki(rola);
-		TextBlock proc = U.N("0%", 74.0, "Bursztyn");
+		Radar radar = new Radar(nz.Length);
 		Pasek pas = new Pasek();
 		(ContentControl i, TextBlock t)[] wi = nz.Select((string t) => (i: new ContentControl(), t: U.T(t, 20.0, "Mut", gruby: true))).ToArray();
 		StackPanel stackPanel = U.Pion();
@@ -431,7 +431,7 @@ public sealed class Instalator : Grid
 			stackPanel.Children.Add(U.Siatka("44,*", null, contentControl, e.Srodek()).M(0.0, 0.0, 0.0, 16.0));
 		}
 		St(0, 0.0);
-		Ekran(2, (byla.wersja != null) ? "Aktualizuję" : "Instaluję", "Nie wyłączaj komputera. To potrwa kilka minut.", U.Pion(U.Siatka("auto,30,*", null, proc, null, pas.Srodek()).M(0.0, 0.0, 0.0, 24.0), U.Siatka("1*,30,1.25*", null, stackPanel, null, new PokazZdjec(Materialy.Pakiet))));
+		Ekran(2, (byla.wersja != null) ? "Aktualizuję" : "Instaluję", "Nie wyłączaj komputera. To potrwa kilka minut.", U.Pion(U.Siatka("auto,34,1*,24,1.35*", null, radar.Srodek(), null, stackPanel.Srodek(), null, new PokazZdjec(Materialy.Pakiet)), pas.M(0.0, 18.0, 0.0, 0.0)));
 		Silnik s = new Silnik(rola, folder, pulpit);
 		long ost = 0L;
 		s.Postep = (int k, double p) =>
@@ -506,7 +506,7 @@ public sealed class Instalator : Grid
 				item.Content = e2.Kol(k2).Poz(HorizontalAlignment.Left);
 				wi[i].t.Kol((i <= k) ? "Tekst" : "Mut");
 			}
-			proc.Text = $"{p * 100.0:F0}%";
+			radar.Ustaw(k, p);
 			pas.Ile = p;
 		}
 	}

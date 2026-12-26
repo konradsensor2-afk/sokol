@@ -1,0 +1,7 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <PropertyGroup><AssemblyName>SokolGForce.Usluga</AssemblyName><RootNamespace /><GenerateAssemblyInfo>false</GenerateAssemblyInfo><OutputType>Exe</OutputType><TargetFramework>net10.0</TargetFramework><LangVersion>14.0</LangVersion><ImplicitUsings>disable</ImplicitUsings><Nullable>disable</Nullable><UseAppHost>false</UseAppHost><NuGetAudit>false</NuGetAudit><DebugType>none</DebugType><AllowMissingPrunePackageData>true</AllowMissingPrunePackageData><EnableDefaultItems>false</EnableDefaultItems>
+    <NoWarn>$(NoWarn);CS8632;CS0649;CS4014;CS1998;CS0618;CA1416;CA2022;SYSLIB0057;ASP0019</NoWarn><G>$(MSBuildThisFileDirectory)../../gforce/windows/</G><WS>$(MSBuildThisFileDirectory)../../wspolne/</WS></PropertyGroup>
+  <ItemGroup><Compile Include="$(G)usluga/**/*.cs" Exclude="$(G)usluga/obj/**;$(G)usluga/bin/**" /><Compile Include="$(G)wspolne/*.cs;$(WS)MeshCore.cs;$(WS)Straz.cs;$(WS)Pokrycie.cs;$(MSBuildThisFileDirectory)SerialPort.cs" />
+    <EmbeddedResource Include="$(G)usluga/super.pub" LogicalName="super.pub" /><EmbeddedResource Include="$(G)usluga/www/*" LogicalName="www/%(Filename)%(Extension)" />
+    <Reference Include="System.ServiceProcess.ServiceController"><HintPath>$(BAZA)/System.ServiceProcess.ServiceController.dll</HintPath><Private>false</Private></Reference></ItemGroup>
+</Project>

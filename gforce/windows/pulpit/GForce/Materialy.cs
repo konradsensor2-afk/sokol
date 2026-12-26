@@ -118,12 +118,14 @@ public sealed class PokazZdjec : Grid
 		}
 		podpisy.TryGetValue(Path.GetFileName(pliki[nr]), out string podpis);
 		Children.Clear();
-		Children.Add(U.Pion(U.Ramka(new Image
+		Image obraz = new Image
 		{
 			Source = b,
 			Stretch = Stretch.Uniform,
-			MaxHeight = 330.0
-		}, "Pole", "Bursztyn", 3.0), U.T(podpis ?? "", 16.0, "Mut").M(2.0, 8.0)));
+			MaxHeight = 380.0
+		};
+		RenderOptions.SetBitmapScalingMode(obraz, BitmapScalingMode.HighQuality);
+		Children.Add(U.Pion(U.Ramka(obraz, "Pole", "Bursztyn", 3.0), U.T(podpis ?? "", 16.0, "Mut").M(2.0, 8.0)));
 		U.Pojaw(this, 500.0);
 	}
 }

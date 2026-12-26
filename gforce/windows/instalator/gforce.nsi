@@ -5,6 +5,7 @@ SetCompressor /SOLID lzma
 RequestExecutionLevel admin
 !include LogicLib.nsh
 !include WinVer.nsh
+!include x64.nsh
 !include FileFunc.nsh
 Name "Sokół G-Force V12"
 Caption "Sokół G-Force V12: instalator"
@@ -32,6 +33,13 @@ Function .onInit
     SetErrorLevel 2
     Quit
   ${EndIf}
+!ifdef BITY64
+  ${IfNot} ${RunningX64}
+    MessageBox MB_OK|MB_ICONSTOP "Ten instalator jest dla 64-bitowego Windows 10 lub 11. Na tym komputerze potrzebna jest wersja 32-bitowa." /SD IDOK
+    SetErrorLevel 2
+    Quit
+  ${EndIf}
+!endif
   ${GetParameters} $0
   ClearErrors
   ${GetOptions} $0 "--cicho" $1

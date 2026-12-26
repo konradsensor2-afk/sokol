@@ -8,6 +8,9 @@
 - Certyfikat i strony robi `narzedzia/materialy.js`, uruchamiaj przy każdej nowej wersji. To dokument wydawcy, nie atest urzędu.
 - `ZROB-INSTALATOR.bat` pyta o podpis cyfrowy „CCTVG Konrad Szewc” (certyfikat własny w koncie Windows, niczego nie dodaje do zaufanych). Podpisu NIE sprawdzono: wymaga Windows.
 - Aktualizacje Windows jak dotąd przez CCTVG Programy (`narzedzia/wydaj.py`).
+- Nowa ikona (tarcza z sokołem i V12) i radar na ekranie instalacji.
+- Gotowy instalator 32-bit bez NuGet i bez Windows: `narzedzia/bez-nuget/buduj.sh` (pliki .NET 10.0.16 z wydanego 1.1.1). Port szeregowy radia jest w nim własny (`SerialPort.cs`), nie sprawdzony z prawdziwym radiem.
+- Sprawdzone w Wine: 32-bit cicha instalacja od zera i aktualizacja (kod 0, usługa i baza działają); 64-bit klikana instalacja, konto, logowanie, okna Sztab i Logistyka. Okna 32-bitowe wieszają się w Wine tak samo jak w wydanym 1.1.1. Szyfrowanie sieci w Wine nie działa w żadnej wersji, więc połączenia telefonów trzeba sprawdzić na prawdziwym Windows.
 - Instalator 32-bit: `ZROB-INSTALATOR.bat` na Windows (.NET SDK 10 i NSIS). Klucza podpisu „Adam Burdzy” nie było w tym środowisku.
 - Sprawdzone: okna kompilują się z prawdziwymi bibliotekami WPF 10.0.15, serwer i rdzeń telefonu przechodzą testy na Linuksie, pakowanie instalatora na zastępczych plikach. NIE sprawdzone: prawdziwy Windows, prawdziwy telefon, instalacja aktualizacji na telefonie.
 

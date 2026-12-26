@@ -21,3 +21,5 @@ Pisz do Konrada po polsku, krótko i prosto. Najpierw pokaż wygląd, potem kod.
 - Bez wyraźnej zgody: żadnych zmian w bazie licencji, wdrożeń ani wysyłania do klientów.
 - Zawsze pisz wprost, co sprawdzono na prawdziwym Windows i telefonie, a czego nie.
 - Film, zdjęcia i certyfikat instalatora: `gforce/windows/materialy`. Nowa wersja = `node narzedzia/materialy.js "data"`. Nazwy plików bez polskich liter, podpisy w `zdjecia/podpisy.txt`.
+- Wine 9 działa tu tylko z czystym środowiskiem: `env -i HOME=/root PATH=/usr/bin:/bin LANG=C.UTF-8 DISPLAY=… wine …`, z czcionkami w `windows/Fonts` i menedżerem okien (openbox). Okna sprawdzaj wersją 64-bitową, instalację 32-bitową przez `/S`.
+- Instalator bez NuGet: `narzedzia/bez-nuget/buduj.sh STARY-INSTALATOR.exe`.
