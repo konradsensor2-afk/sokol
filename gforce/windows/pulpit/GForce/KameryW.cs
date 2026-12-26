@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.Linq;
 using System.Runtime.InteropServices;
 using System.Threading.Tasks;
@@ -11,13 +12,14 @@ namespace GForce;
 
 public sealed class KameryW : Widok
 {
-	public static readonly (string, string)[] Rodzaje = new (string, string)[6]
+	public static readonly (string, string)[] Rodzaje = new (string, string)[7]
 	{
 		("dron", "Dron"),
 		("gopro", "Kamera GoPro"),
 		("termowizja", "Kamera termowizyjna"),
 		("noktowizor", "Noktowizor"),
 		("kamera", "Kamera sieciowa (IP)"),
+		("bluetooth", "Kamera Bluetooth"),
 		("inne", "Inne urządzenie")
 	};
 
@@ -102,7 +104,7 @@ public sealed class KameryW : Widok
 	private void Lista()
 	{
 		l.Children.Clear();
-		l.Children.Add(U.P("Dodaj urządzenie", "plus", Dodaj, Rodzaj.Glowny).M(0.0, 0.0, 0.0, 12.0));
+		l.Children.Add(U.Zawin(U.P("Dodaj urządzenie", "plus", Dodaj, Rodzaj.Glowny), U.P("Ekran / aparat telefonu", "telefon", TelefonObraz)).M(0.0, 0.0, 0.0, 12.0));
 		if (Widok.D.zrodla.Count > 0)
 		{
 			l.Children.Add(U.T("Urządzenia", 14.0, "Mut", gruby: true).M(4.0, 0.0, 0.0, 4.0));
@@ -278,6 +280,13 @@ public sealed class KameryW : Widok
 				("usb", "Kabel USB lub HDMI do tego komputera"),
 				("adres", "Kamera w sieci (RTSP lub HTTP)")
 			};
+		case "bluetooth":
+			return new (string, string)[3]
+			{
+				("usb", "Sparowane urządzenie wideo rozpoznane przez Windows"),
+				("telefon", "Aplikacja producenta na telefonie (udostępnianie ekranu)"),
+				("adres", "Strumień kamery przez Wi-Fi (RTSP lub HTTP)")
+			};
 		case "kamera":
 			return new (string, string)[2]
 			{
@@ -369,6 +378,11 @@ public sealed class KameryW : Widok
 					}
 					if (text == "usb")
 					{
+						if (r.Wyb() == "bluetooth")
+						{
+							pola.Children.Add(U.T("Sparuj kamerę w Windows. Obraz działa tylko wtedy, gdy sterownik udostępnia urządzenie wideo; samo parowanie Bluetooth nie przesyła obrazu.",14,"Mut"));
+							pola.Children.Add(U.Zawin(U.P("Ustawienia Bluetooth","telefon",()=>{try{Process.Start(new ProcessStartInfo("ms-settings:bluetooth"){UseShellExecute=true});}catch(Exception){Okno.Ja.Komunikat("Otwórz ustawienia Bluetooth w Windows.",blad:true);}}), U.Pa("Odśwież kamery","ponow",Usb)).M(0,6,0,6));
+						}
 						pola.Children.Add(U.Pole("Urządzenie w tym komputerze", ur, "Program na tym komputerze musi być włączony, żeby obraz szedł do sztabu."));
 						Usb();
 					}
@@ -418,11 +432,23 @@ public sealed class KameryW : Widok
 			{
 				ur.Items.Add(new ComboBoxItem
 				{
-					Content = "Nie widać żadnej kamery USB"
+					Content = "Windows nie udostępnia żadnej kamery wideo"
 				});
 			}
 			ur.SelectedIndex = 0;
 		}
+	}
+
+	private static void TelefonObraz()
+	{
+		var p=U.Pion(U.T("Poproś o obraz. Użytkownik telefonu sam wybiera aparat albo udostępnianie ekranu i wyraża zgodę. Może zakończyć udostępnianie w dowolnym momencie.",15,"Mut").M(0,0,0,10));
+		if(Widok.D.operacja==null) p.Children.Add(U.T("Najpierw utwórz operację, żeby wysyłać prośby do telefonów.",15,"Bursztyn"));
+		foreach(var t in Widok.D.telefony.Where(x=>Widok.D.operacja!=null&&x.zgoda!=0&&!x.odlaczono.HasValue))
+		{
+			p.Children.Add(U.Siatka("*,auto",null,U.T(t.znak,16),U.Pa("Poproś o obraz","kamera",async()=>{await Klient.Api("kamera/"+t.id+"/prosba",new{});Okno.Ja.Komunikat("Wysłano prośbę. Czekaj na zgodę użytkownika.");})).M(0,4,0,4));
+		}
+		p.Children.Add(U.T("Na Androidzie: Profil → Kamera → Kamera telefonu lub Ekran telefonu.",14,"Mut").M(0,8,0,0));
+		Okno.Ja.Dialog("Udostępnianie ekranu i aparatu telefonu","kamera",new ScrollViewer{Content=p,VerticalScrollBarVisibility=ScrollBarVisibility.Auto,MaxHeight=520},560);
 	}
 
 	private static string Telefon(string r)
