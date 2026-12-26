@@ -75,6 +75,23 @@ public final class Usluga extends Service implements Rdzen.Sluchacz, LocationLis
     private SharedPreferences ust;
     private Intent zgodaEkranu;
     private final Handler h = new Handler(Looper.getMainLooper());
+    private final Runnable kontrolaLacza = new Runnable() {
+        @Override public void run() {
+            if (Usluga.ja != Usluga.this) return;
+            rdzen(Usluga.this).kontrolujLacze();
+            odswiezLacze();
+            h.postDelayed(this, StraznikPolaczenia.OKRES_MS);
+        }
+    };
+    private final Runnable zmianaSieci = () -> {
+        if (Usluga.ja == Usluga.this) rdzen(Usluga.this).zmienionoSiec();
+    };
+
+    private void zaplanujZmianeSieci() {
+        h.removeCallbacks(zmianaSieci);
+        h.postDelayed(zmianaSieci, 1500L);
+    }
+
     private String opisLacza = "";
     private int rodzaj = -1;
     private boolean gpsTlo = true;
@@ -119,7 +136,7 @@ public final class Usluga extends Service implements Rdzen.Sluchacz, LocationLis
         String str = stan0.equals("czeka") ? "Konto czeka na akceptację sztabu" : (stan0.equals("off") || stan0.equals("brak")) ? "Sztab odebrał dostęp" : rdzen2.lacze() ? "Połączony ze sztabem" : "Brak łączności. Meldunki czekają w telefonie.";
         String str2 = (wAkcji() ? !this.ust.getBoolean("lok", true) ? "W operacji, bez pozycji" : this.gpsTlo ? "W operacji, podaje pozycję" : "Otwórz aplikację, aby podawać pozycję" : "Lobby, bez pozycji") + (this.obraz == null ? "" : ", sztab widzi obraz");
         this.opisLacza = str + str2;
-        Notification.Builder addAction = Nowe.powiadomienie(this, "lacze").setSmallIcon(R.drawable.znak).setColor(-7693266).setContentTitle(str).setContentText(str2).setOngoing(true).setOnlyAlertOnce(true).setShowWhen(false).setContentIntent(otworz(null, 0)).addAction(0, "Skróty", otworz("skroty", 2)).addAction(0, "Rozkazy", otworz("rozkazy", 3));
+        Notification.Builder addAction = Nowe.powiadomienie(this, "lacze").setSmallIcon(R.drawable.znak).setColor(-7693266).setContentTitle("Strażnik połączenia: " + str).setContentText(str2).setOngoing(true).setOnlyAlertOnce(true).setShowWhen(false).setContentIntent(otworz(null, 0)).addAction(0, "Skróty", otworz("skroty", 2)).addAction(0, "Rozkazy", otworz("rozkazy", 3));
         Nowe.odrazu(addAction);
         return addAction.build();
     }
@@ -523,7 +540,12 @@ public final class Usluga extends Service implements Rdzen.Sluchacz, LocationLis
         this.siec = new ConnectivityManager.NetworkCallback() { // from class: org.konradszewcctvg.gforce.Usluga.3
             @Override // android.net.ConnectivityManager.NetworkCallback
             public void onAvailable(Network network) {
-                Usluga.rdzen(Usluga.this).siec();
+                zaplanujZmianeSieci();
+            }
+
+            @Override
+            public void onLost(Network network) {
+                zaplanujZmianeSieci();
             }
         };
         connectivityManager.registerNetworkCallback(new NetworkRequest.Builder().addCapability(12).build(), this.siec);
@@ -531,7 +553,7 @@ public final class Usluga extends Service implements Rdzen.Sluchacz, LocationLis
             @Override // android.net.ConnectivityManager.NetworkCallback
             public void onAvailable(Network network) {
                 Network unused = Usluga.wifi = network;
-                Usluga.rdzen(Usluga.this).siec();
+                zaplanujZmianeSieci();
             }
 
             @Override // android.net.ConnectivityManager.NetworkCallback
@@ -539,7 +561,7 @@ public final class Usluga extends Service implements Rdzen.Sluchacz, LocationLis
                 if (network.equals(Usluga.wifi)) {
                     Network unused = Usluga.wifi = null;
                 }
-                Usluga.rdzen(Usluga.this).siec();
+                zaplanujZmianeSieci();
             }
         };
         connectivityManager.registerNetworkCallback(new NetworkRequest.Builder().addTransportType(1).removeCapability(12).build(), this.siecWifi);
@@ -548,6 +570,8 @@ public final class Usluga extends Service implements Rdzen.Sluchacz, LocationLis
     @Override // android.app.Service
     public void onDestroy() {
         ja = null;
+        this.h.removeCallbacks(kontrolaLacza);
+        this.h.removeCallbacks(zmianaSieci);
         rdzen(this).stop();
         if (this.obraz != null) {
             this.obraz.stop();
@@ -620,6 +644,8 @@ public final class Usluga extends Service implements Rdzen.Sluchacz, LocationLis
             return 2;
         }
         rdzen2.start();
+        this.h.removeCallbacks(kontrolaLacza);
+        this.h.postDelayed(kontrolaLacza, StraznikPolaczenia.OKRES_MS);
         lokalizacja();
         String action = intent == null ? START : intent.getAction();
         String stringExtra = intent == null ? null : intent.getStringExtra("ref");
