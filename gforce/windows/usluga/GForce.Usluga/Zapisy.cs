@@ -403,7 +403,7 @@ public sealed class Zapisy(Rdzen r, string dane, string poStarcie)
 					List<Wiersz> dwakody = b.Q("SELECT * FROM dwakody");
 					foreach (string item in from x in b.Q("SELECT name FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%'")
 						select x.S("name") into n
-						where (!(n == "meta") && !(n == "historia")) || 1 == 0
+						where n != "meta" && n != "historia" && n != "przekazania"
 						select n)
 					{
 						b.W("DELETE FROM main." + item);
@@ -411,6 +411,8 @@ public sealed class Zapisy(Rdzen r, string dane, string poStarcie)
 							select x.S("name"));
 						b.W($"INSERT INTO main.{item}({value}) SELECT {value} FROM zapis.{item}");
 					}
+					// wydane protokoły zostają, żeby numer nigdy się nie powtórzył
+					b.W("INSERT OR IGNORE INTO main.przekazania SELECT * FROM zapis.przekazania");
 					b.W("DELETE FROM sesje");
 					b.W("DELETE FROM kody");
 					foreach (Wiersz item2 in list)

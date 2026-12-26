@@ -749,6 +749,10 @@ public sealed class Serwer : IDisposable
 						"zadanie" => d.Zadanie(kto, e), 
 						_ => throw new Blad(404, "Nieznana czynność."), 
 					};
+				case "GET przekazanie":
+					return raport.Przekazania(kto, text2);
+				case "POST przekazanie":
+					return raport.Przekaz(kto, text2, e);
 				case "GET odtworz":
 					return odt.Strona(kto, text2);
 				case "GET ocena":
