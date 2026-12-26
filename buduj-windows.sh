@@ -14,10 +14,12 @@ cp wynik/windows/serwer/System.IO.Ports.dll $P/server/; mkdir -p $P/server/runti
 SDK=${ANDROID_HOME:-/opt/android-sdk}; "$(ls -d $SDK/build-tools/* | tail -1)/aapt2" dump badging "$APK" | sed -n "s/.*versionName='\([^']*\)'.*/\1/p" | head -1 > $P/server/sokol-wersja.txt
 cp wynik/windows/okno/Sokol.exe wynik/windows/okno/Sokol.exe.config $W/lib/* $P/; mkdir -p $P/web; cp -r $W/web/. $P/web/
 dotnet build $W/aktualizator -c Release -o wynik/windows/aktualizator 2>&1 | grep -E ' error |rror\(s\)' | sort -u
+NAZWA="SOKÓŁ CCTVG" narzedzia/podpisz.sh $P/Sokol.exe $P/server/Sokol.Server.dll
 [ "$1" = instalator ] || { echo "Pliki programu: $P. Instalatora nie robię – uruchom: ./buduj-windows.sh instalator"; exit 0; }
 (cd $W/instalator && makensis -V2 -DWERSJA=$WERSJA -DPLIKI="$OLDPWD/$P" -DAKTUALIZATOR="$OLDPWD/wynik/windows/aktualizator/CCTVG Programy.exe" -DWERSJA_PROGRAMOW=$(sed -n 's/.*AssemblyFileVersion("\([0-9.]*\)").*/\1/p' ../aktualizator/Program.cs) -DWYNIK="$OLDPWD/wynik/windows/SOKOL-CCTVG-Instalator-$WERSJA.exe" sokol.nsi)
 # kontrola: w instalatorze ma być dokładnie to, co ma trafić na dysk, i komplet plików z ostatniej wydanej wersji
-E="wynik/windows/SOKOL-CCTVG-Instalator-$WERSJA.exe"; T=$(mktemp -d); 7z x -y -o"$T" "$E" > /dev/null
+E="wynik/windows/SOKOL-CCTVG-Instalator-$WERSJA.exe"; NAZWA="Instalator SOKÓŁ CCTVG" narzedzia/podpisz.sh "$E"; T=$(mktemp -d); 7z x -y -o"$T" "$E" > /dev/null
+narzedzia/podpisz.sh --sprawdz "$E" "$T/Sokol.exe" "$T/Odinstaluj.exe" "$T/server/Sokol.Server.dll"
 R=$(diff -r "$T" $P | grep -v 'PLUGINSDIR\|Odinstaluj.exe\|LOCALAPPDATA' || true); [ -z "$R" ] || { echo "BŁĄD: instalator różni się od plików programu:"; echo "$R"; exit 1; }
 for f in Sokol.exe web/index.html web/assets web/tel/index.html server/Sokol.Server.dll server/sokol.apk; do [ -e "$T/$f" ] || { echo "BŁĄD: w instalatorze brakuje $f"; exit 1; }; done
 ls -la wynik/windows/*.exe; echo "APK w środku: $(cat $P/server/sokol-wersja.txt)"

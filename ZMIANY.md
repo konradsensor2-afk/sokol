@@ -1,5 +1,8 @@
 # Zmiany
 
+## G-Force 1.3.1 i CCTVG 1.8.1 (sztab Windows)
+- Podpis cyfrowy „Adam Burdzy - wykonawca CCTVG” na programach, usłudze i serwerze, instalatorach i deinstalatorze CCTVG. Certyfikat własny, bez urzędu: Windows nadal może ostrzegać o nieznanym wydawcy. APK, Upgrader i cudze biblioteki nie mają tego podpisu.
+
 ## G-Force 1.3.0 i CCTVG 1.8.0 (sztab Windows)
 Oba programy:
 - Strażnik ratowników: ostrzega, gdy ktoś zamilknie (15 min), nie rusza się (20 min) albo jest w terenie za długo (6 h). Czasy można zmienić. Ostrzeżenie odhacza człowiek, a gdy nic się nie zmieni, wraca.

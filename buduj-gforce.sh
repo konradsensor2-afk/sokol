@@ -13,8 +13,11 @@ cp -r $B/usluga/. $P/; cp -r $B/pulpit/. $P/; rm -f $P/web.config $P/*.pdb
 cp $W/lib/* $W/LICENCJE.txt $P/; cp "$APK" $P/SOKOL-G-FORCE.apk
 mkdir -p $P/aktualizator; cp "wynik/windows/aktualizator/CCTVG Programy.exe" cctvg/windows/aktualizator/zespol.json $P/aktualizator/
 python3 -I narzedzia/pe32.py $P SokolGForce.exe SokolGForce.Usluga.exe
+# podpis dopiero po pe32.py, bo ono zmienia nagłówek programów
+NAZWA="SOKÓŁ G-Force" narzedzia/podpisz.sh $P/SokolGForce.exe $P/SokolGForce.dll $P/SokolGForce.Usluga.exe $P/SokolGForce.Usluga.dll
 [ "$1" = instalator ] || { echo "Pliki: $P, wersja $WERSJA"; exit 0; }
 E="$PWD/$B/SOKOL-GForce-Instalator-$WERSJA.exe"
 (cd $W/instalator && makensis -V2 -DWERSJA=$WERSJA -DPLIKI="$OLDPWD/$P" -DWYNIK="$E" gforce.nsi)
-T=$(mktemp -d); 7z x -y -o"$T" "$E" > /dev/null; diff -r "$T/\$PLUGINSDIR/pakiet" $P || { echo "BŁĄD: instalator różni się od plików programu"; exit 1; }; rm -r "$T"
+NAZWA="Instalator SOKÓŁ G-Force" narzedzia/podpisz.sh "$E"
+T=$(mktemp -d); 7z x -y -o"$T" "$E" > /dev/null; narzedzia/podpisz.sh --sprawdz "$E" "$T/\$PLUGINSDIR/pakiet/"SokolGForce{,.Usluga}.{exe,dll}; diff -r "$T/\$PLUGINSDIR/pakiet" $P || { echo "BŁĄD: instalator różni się od plików programu"; exit 1; }; rm -r "$T"
 ls -la "$E"

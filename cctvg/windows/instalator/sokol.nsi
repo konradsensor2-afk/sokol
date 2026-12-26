@@ -13,6 +13,7 @@ RequestExecutionLevel user
 !define KLUCZ "Software\Microsoft\Windows\CurrentVersion\Uninstall\SokolCCTVG"
 Name "SOKÓŁ CCTVG ${WERSJA}"
 OutFile "${WYNIK}"
+!uninstfinalize '"../../../narzedzia/podpisz.sh" "%1"' = 0
 InstallDir "$LOCALAPPDATA\Programs\SokolCCTVG"
 InstallDirRegKey HKCU "${KLUCZ}" "InstallLocation"
 ManifestDPIAware true
