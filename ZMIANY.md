@@ -1,5 +1,13 @@
 # Zmiany
 
+## Sokół G-Force V12 (12.0.0): sztab Windows 32-bit i Android
+- Nazwa „Sokół G-Force V12” w oknach, instalatorze, skrótach i telefonie. Folder, usługa i baza zostają bez zmian, więc V12 aktualizuje starsze wersje.
+- Aktualizacja telefonów ze sztabu: telefon widzi nowszą aplikację, pobiera ją ze sztabu (bez internetu), sprawdza sumę, a instalację zatwierdza człowiek. Nigdy w trakcie operacji. Opis robi `narzedzia/opis-apk.py`.
+- NOWY klucz podpisu Androida (SHA-256 certyfikatu BE:D9:B0:CB…). Wersje do 1.4.1 trzeba raz odinstalować, najpierw wysławszy meldunki. Klucz ma Konrad, nie ma go w repozytorium.
+- Aktualizacje Windows jak dotąd przez CCTVG Programy (`narzedzia/wydaj.py`).
+- Instalator 32-bit: `ZROB-INSTALATOR.bat` na Windows (.NET SDK 10 i NSIS). Pliki Windows nie mają podpisu cyfrowego, bo klucza „Adam Burdzy” nie było w tym środowisku.
+- Sprawdzone: okna kompilują się z prawdziwymi bibliotekami WPF 10.0.15, serwer i rdzeń telefonu przechodzą testy na Linuksie, pakowanie instalatora na zastępczych plikach. NIE sprawdzone: prawdziwy Windows, prawdziwy telefon, instalacja aktualizacji na telefonie.
+
 ## G-Force 1.4.0 (Windows, robocze) i Android 1.4.2 (robocze)
 - Drugi składnik logowania na komputerze (nieobowiązkowy, włącza się w „Mojej karcie”): kod z aplikacji w telefonie (TOTP) i 8 jednorazowych kodów zapasowych. Użytego kodu nie da się powtórzyć, po 5 błędach jest 5 minut przerwy. Zgubiony telefon i kody: wyłącza administrator w „Zespole”, a administratorowi zostaje odzyskiwanie na komputerze serwera. Telefonów nie dotyczy, bo każdy nowy telefon i tak dopuszcza człowiek. Sekret leży w bazie jawnie, jak w większości takich systemów, więc folder danych trzeba chronić.
 - Zaszyfrowana kopia bazy na pendrive (`.sgk`, AES-256-GCM, hasło podaje administrator, program go nie zapisuje). Kopie co godzinę dalej są niezaszyfrowane, bo serwer musi umieć wczytać je sam po awarii. Zdjęć i nagrań w kopiach nie ma, tak jak dotąd.
@@ -13,7 +21,7 @@
 - Test: `node testy/odtworz-gforce.test.js KATALOG/SokolGForce.Usluga.dll [zrzut.png]`.
 - Raport do druku: przycisk „Drukuj albo zapisz PDF”, numery stron, format A4, zgłoszenia służb i miejsca z mapy. Pozycje sprzed startu nie psują już mapy i kilometrów.
 - „Przekaż służbom”: numerowany protokół z ustaleniami, zaleceniami, sprawami niezakończonymi i miejscem na podpisy, a za nim cała dokumentacja. Bez czatu i wewnętrznej oceny. Numer się nie powtarza, także po wczytaniu kopii. Program niczego sam nie wysyła.
-- Kompilacja na Windows: `.github/workflows/gforce-windows.yml` (na razie nie rusza przez rozliczenia konta GitHub) albo `narzedzia/sprawdz-windows.bat` na własnym komputerze.
+- Kompilacja na Windows: `.github/workflows/gforce-windows.yml` (na razie nie rusza przez rozliczenia konta GitHub) albo `ZROB-INSTALATOR.bat` na własnym komputerze (robi od razu instalator 32-bit; potrzebne .NET SDK 10 i NSIS).
 - Schemat bazy 9 (pięć kroków od wydanej 1.3.1, przed zmianą powstaje kopia). Test: `node testy/bezpieczenstwo-gforce.test.js KATALOG/SokolGForce.Usluga.dll`.
 - Sprawdzone: serwer na Linuksie (z pustymi zamiennikami klas portu szeregowego i usługi Windows), przejęcie danych z 1.3.1. NIE sprawdzone: okna nie były kompilowane (brak dostępu do bibliotek WPF), nic nie uruchomiono na Windows.
 - Rejestr NFC: odczyty UID z zatwierdzonych telefonów także w lobby, kolejka offline, historia, przypisanie nazwy/opisu i wycofanie tagu wyłącznie przez głównego administratora sztabu. Zmiana schematu bazy 4 → 5 (dotychczasowa kopia przed migracją). UID nie jest zabezpieczeniem ani dowodem tożsamości. Nie programuje pamięci fizycznych tagów.

@@ -50,6 +50,7 @@ public class Rdzen {
     private static final int MAX_PLIK = 15728640;
     private JSONArray adresy;
     private JSONObject akcja;
+    private volatile JSONObject apk = new JSONObject();
     private volatile HttpsURLConnection czeka;
     private volatile boolean dziala;
     private SSLSocketFactory fabryka;
@@ -442,6 +443,7 @@ public class Rdzen {
                 this.pv = jSONObject.getLong("pv");
                 this.ja = jSONObject.getJSONObject("me");
                 this.kamera = jSONObject.optBoolean("cam");
+                this.apk = obj(jSONObject, "apk");
                 this.roznica = jSONObject.getLong("now") - System.currentTimeMillis();
                 if (optBoolean) {
                     this.poz.clear();
@@ -1018,6 +1020,30 @@ public class Rdzen {
         return zadanie.b;
     }
 
+    /** Pobiera ze sztabu nowszą aplikację i sprawdza sumę. Podpis i tak sprawdza jeszcze sam Android. */
+    public byte[] nowaAplikacja() throws IOException {
+        JSONObject a = this.apk;
+        if (a.optInt("kod") <= 0) {
+            throw new IOException("Sztab nie ma nowszej aplikacji.");
+        }
+        Odp odp = zadanie("GET", "/t/apk", null, null, 60000);
+        if (odp.kod != 200) {
+            throw new IOException("Sztab nie wydał aplikacji. Spróbuj za chwilę.");
+        }
+        try {
+            StringBuilder s = new StringBuilder();
+            for (byte b : MessageDigest.getInstance("SHA-256").digest(odp.b)) {
+                s.append(String.format("%02x", b & 255));
+            }
+            if (odp.b.length != a.optInt("bajty") || !s.toString().equals(a.optString("sha256"))) {
+                throw new IOException("Plik pobrał się z błędem. Spróbuj jeszcze raz.");
+            }
+        } catch (NoSuchAlgorithmException e) {
+            throw new IllegalStateException(e);
+        }
+        return odp.b;
+    }
+
     public File plikLokalny(String str) throws IOException {
         if (str.matches("[A-Za-z0-9_-]{8,40}")) {
             return new File(this.pliki, str);
@@ -1187,7 +1213,7 @@ public class Rdzen {
                     jSONArray.put(it.next());
                 }
                 JSONObject optJSONObject = this.adresy.length() > 0 ? this.adresy.optJSONObject(this.ktory % this.adresy.length()) : null;
-                jSONObject = new JSONObject().put("st", this.st).put("me", this.ja).put("id", this.id).put("act", this.akcja).put("teams", this.zespoly).put("mates", this.koledzy).put("pos", jSONArray).put("n", this.n).put("ofs", this.roznica).put("cam", this.kamera).put("q", new JSONArray(kolejka)).put("link", new JSONObject().put("ok", this.polaczony).put("err", this.blad).put("last", this.ostatnio).put("adr", optJSONObject == null ? "" : optJSONObject.optString("url")).put("ile", this.adresy.length()).put("straznik", pilnowac()));
+                jSONObject = new JSONObject().put("st", this.st).put("me", this.ja).put("id", this.id).put("act", this.akcja).put("teams", this.zespoly).put("mates", this.koledzy).put("pos", jSONArray).put("n", this.n).put("ofs", this.roznica).put("cam", this.kamera).put("apk", this.apk).put("q", new JSONArray(kolejka)).put("link", new JSONObject().put("ok", this.polaczony).put("err", this.blad).put("last", this.ostatnio).put("adr", optJSONObject == null ? "" : optJSONObject.optString("url")).put("ile", this.adresy.length()).put("straznik", pilnowac()));
             } catch (JSONException e) {
                 jSONObject = new JSONObject();
             }

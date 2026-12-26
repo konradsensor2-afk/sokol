@@ -433,6 +433,9 @@ public sealed class Serwer : IDisposable
 			JsonElement e3 = El(await Cialo(800000L));
 			return await Task.Run(() => t.Przyjmij(q, e3));
 		}
+		case "GET apk":
+			t.Wymagaj(q);
+			return (200, await Task.Run(() => Aplikacja.Bajty()));
 		case "GET file":
 			if (p.Length > 2)
 			{

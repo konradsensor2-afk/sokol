@@ -986,6 +986,10 @@ public sealed class Telefony(Rdzen r, Dowodzenie d, Siec siec, string dane, Kont
 		dictionary["me"] = value;
 		dictionary["now"] = T;
 		dictionary["cam"] = kam.Wlaczona;
+		if (Aplikacja.Opis() is { } apk)
+		{
+			dictionary["apk"] = apk;
+		}
 		Dictionary<string, object> dictionary2 = dictionary;
 		if (num2 != rv)
 		{

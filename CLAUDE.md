@@ -14,6 +14,8 @@ Pisz do Konrada po polsku, krótko i prosto. Najpierw pokaż wygląd, potem kod.
 - Serwer: odpowiedzi JSON zawsze przez `Odp.Json(...)` pod blokadą, nigdy `Results.Json/Ok(new ...)` – inaczej panel dostaje urwane dane.
 - Dwa zestawy `uruchom.sh` naraz: `PORT` co najmniej 3000 od siebie (serwer bierze też port +1000).
 - Testy: `testy/uruchom.sh [scenariusz]` (telefon + serwer w złych warunkach), `testy/okno.sh` (Sokol.exe w Mono), `node testy/panel.test.js`, `testy/gforce/TestGForce.java` (kopiuje `Siec.java` do swojego pakietu, wymaga json.jar), `testy/instalator.sh` (Wine; w kontenerze Ubuntu 24.04 Wine się nie uruchamia).
+- Od V12 (12.0.0) Android ma nowy klucz podpisu, który trzyma Konrad. Każde APK do `gforce/wydane` razem z opisem: `python3 narzedzia/opis-apk.py plik.apk`. Nazwa widoczna dla ludzi: „Sokół G-Force V12”.
+- Test bez NuGet: okna da się skompilować Roslynem z bibliotekami WPF wyjętymi z dowolnego wydanego instalatora.
 - Bez oryginalnego klucza APK nie zaktualizuje zainstalowanej aplikacji. Do instalatora trafia ostatni wydany APK z `cctvg/wydane`.
 - Klucze, hasła i tokeny nigdy nie trafiają do repozytorium ani do instalatora. Ten kod nie trafia do publicznych repozytoriów.
 - Bez wyraźnej zgody: żadnych zmian w bazie licencji, wdrożeń ani wysyłania do klientów.

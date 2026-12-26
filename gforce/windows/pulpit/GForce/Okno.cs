@@ -118,7 +118,7 @@ public sealed class Okno : Window
 	public Okno(Func<UIElement> tresc0 = null)
 	{
 		Ja = this;
-		Title = "SOKÓŁ G-Force";
+		Title = "Sokół G-Force V12";
 		Width = 1440.0;
 		Height = 860.0;
 		MinWidth = 900.0;
@@ -144,7 +144,7 @@ public sealed class Okno : Window
 		{
 			WindowState = ((WindowState != WindowState.Maximized) ? WindowState.Maximized : WindowState.Normal);
 		});
-		Grid grid = U.Siatka("auto,*,auto", null, U.Poziom(new Sokol(28.0).Kol("Aktywny").M(12.0, 0.0, 10.0).Srodek(), U.T("SOKÓŁ G-Force", 15.0, "Tekst", gruby: true), U.T("  Sztab Dowodzenia", 15.0, "Mut")), null, U.Poziom((tresc0 != null) ? null : B("ponow", "Aktualizacje (masz wersję " + App.Wersja + ")", () => _ = Upgrader.Recznie()), B("minus", "Minimalizuj", () =>
+		Grid grid = U.Siatka("auto,*,auto", null, U.Poziom(new Sokol(28.0).Kol("Aktywny").M(12.0, 0.0, 10.0).Srodek(), U.T("SOKÓŁ G-Force V12", 15.0, "Tekst", gruby: true), U.T("  Sztab Dowodzenia", 15.0, "Mut")), null, U.Poziom((tresc0 != null) ? null : B("ponow", "Aktualizacje (masz wersję " + App.Wersja + ")", () => _ = Upgrader.Recznie()), B("minus", "Minimalizuj", () =>
 		{
 			WindowState = WindowState.Minimized;
 		}), maks, B("x", "Zamknij", Close)));
@@ -279,7 +279,7 @@ public sealed class Okno : Window
 		WindowState = WindowState.Maximized;
 		goto IL_0496;
 		IL_0496:
-		Title = "SOKÓŁ G-Force: instalator";
+		Title = "Sokół G-Force V12: instalator";
 		Tresc(tresc0());
 		Closing += (object? _, CancelEventArgs e) =>
 		{

@@ -347,11 +347,16 @@ public sealed class Silnik(string rola, string folder, bool pulpit)
 				Krok(exe2, "start");
 			}
 			S(++num4, 0.0);
-			Skrot(Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.CommonPrograms), "SOKÓŁ G-Force.lnk"), Path.Combine(Program, "SokolGForce.exe"), "Sztab dowodzenia SOKÓŁ G-Force");
-			string text3 = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.CommonDesktopDirectory), "SOKÓŁ G-Force.lnk");
+			// skróty ze starszych wersji miały inną nazwę
+			foreach (Environment.SpecialFolder sf in new[] { Environment.SpecialFolder.CommonPrograms, Environment.SpecialFolder.CommonDesktopDirectory })
+			{
+				File.Delete(Path.Combine(Environment.GetFolderPath(sf), "SOKÓŁ G-Force.lnk"));
+			}
+			Skrot(Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.CommonPrograms), "Sokół G-Force V12.lnk"), Path.Combine(Program, "SokolGForce.exe"), "Sztab dowodzenia Sokół G-Force V12");
+			string text3 = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.CommonDesktopDirectory), "Sokół G-Force V12.lnk");
 			if (pulpit)
 			{
-				Skrot(text3, Path.Combine(Program, "SokolGForce.exe"), "Sztab dowodzenia SOKÓŁ G-Force");
+				Skrot(text3, Path.Combine(Program, "SokolGForce.exe"), "Sztab dowodzenia Sokół G-Force V12");
 			}
 			else if (File.Exists(text3))
 			{
@@ -363,7 +368,7 @@ public sealed class Silnik(string rola, string folder, bool pulpit)
 				string text4 = Path.Combine(Program, "SokolGForce.exe");
 				(string, string)[] array2 = new (string, string)[8]
 				{
-					("DisplayName", "SOKÓŁ G-Force"),
+					("DisplayName", "Sokół G-Force V12"),
 					("DisplayVersion", App.Wersja),
 					("Publisher", "CCTVG Konrad Szewc"),
 					("DisplayIcon", text4),
@@ -525,6 +530,7 @@ public sealed class Silnik(string rola, string folder, bool pulpit)
 		for (int i = 0; i < array.Length; i++)
 		{
 			File.Delete(Path.Combine(Environment.GetFolderPath(array[i]), "SOKÓŁ G-Force.lnk"));
+			File.Delete(Path.Combine(Environment.GetFolderPath(array[i]), "Sokół G-Force V12.lnk"));
 		}
 		using RegistryKey registryKey = Hklm;
 		registryKey.DeleteSubKeyTree("Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\SokolGForce", throwOnMissingSubKey: false);

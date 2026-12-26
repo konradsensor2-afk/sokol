@@ -59,7 +59,7 @@ public final class Glowna extends Activity implements Usluga.Ekran, NfcAdapter.R
     private static final String DOM = "https://gf.local/";
     private static final int EKRAN = 5;
     private static final int SKAN = 2;
-    private static final String UA = "SokolGForce/1.4.2 (Android; +https://konradszewcctvg.org)";
+    private static final String UA = "SokolGForce/12.0.0 (Android; +https://konradszewcctvg.org)";
     private static final int ZDJECIE = 1;
     private static final int ZGODA = 4;
     private String celZdjecia = "";
@@ -145,6 +145,11 @@ public final class Glowna extends Activity implements Usluga.Ekran, NfcAdapter.R
                     }
                 }
             });
+        }
+
+        @JavascriptInterface
+        public void aktualizuj() {
+            Aktualizacja.zacznij(Glowna.this, r());
         }
 
         @JavascriptInterface
@@ -335,7 +340,7 @@ public final class Glowna extends Activity implements Usluga.Ekran, NfcAdapter.R
                 }
                 Obraz obraz = usluga == null ? null : usluga.obraz;
                 NfcAdapter defaultAdapter = NfcAdapter.getDefaultAdapter(Glowna.this);
-                stan.put("bat", usluga == null ? -1 : usluga.bateria()).put("obraz", obraz != null ? Integer.valueOf(Glowna.ZDJECIE) : false).put("obrot", obraz == null ? 0 : obraz.obrot()).put("obrazErr", obraz == null ? "" : obraz.blad()).put("obrazZr", obraz == null ? "" : obraz.rodzaj).put("obrazSt", obraz == null ? "" : obraz.stan()).put("set", new JSONObject().put("lok", Glowna.this.ust.getBoolean("lok", true)).put("glos", Glowna.this.ust.getBoolean("glos", true)).put("blokada", Glowna.this.ust.getBoolean("blokada", false)).put("swieci", Glowna.this.ust.getBoolean("swieci", false))).put("zg", new JSONObject().put("lok", Glowna.this.zgoda("android.permission.ACCESS_FINE_LOCATION")).put("apar", Glowna.this.zgoda("android.permission.CAMERA")).put("bt", Build.VERSION.SDK_INT < 31 ? Glowna.this.zgoda("android.permission.ACCESS_FINE_LOCATION") : (Glowna.this.zgoda("android.permission.BLUETOOTH_SCAN") && Glowna.this.zgoda("android.permission.BLUETOOTH_CONNECT")) ? Glowna.ZDJECIE : false).put("mikr", Glowna.this.zgoda("android.permission.RECORD_AUDIO")).put("pow", (Build.VERSION.SDK_INT < 33 || Glowna.this.zgoda("android.permission.POST_NOTIFICATIONS")) ? Integer.valueOf(Glowna.ZDJECIE) : false).put("bat", ((PowerManager) Glowna.this.getSystemService("power")).isIgnoringBatteryOptimizations(Glowna.this.getPackageName())).put("pelny", Nowe.pelnyEkran(Glowna.this)).put("nfc", defaultAdapter == null ? -1 : defaultAdapter.isEnabled() ? Glowna.ZDJECIE : 0)).put("model", Build.MANUFACTURER + " " + Build.MODEL).put("and", Build.VERSION.RELEASE).put("sdk", Build.VERSION.SDK_INT).put("ver", Glowna.this.getPackageManager().getPackageInfo(Glowna.this.getPackageName(), 0).versionName);
+                stan.put("bat", usluga == null ? -1 : usluga.bateria()).put("obraz", obraz != null ? Integer.valueOf(Glowna.ZDJECIE) : false).put("obrot", obraz == null ? 0 : obraz.obrot()).put("obrazErr", obraz == null ? "" : obraz.blad()).put("obrazZr", obraz == null ? "" : obraz.rodzaj).put("obrazSt", obraz == null ? "" : obraz.stan()).put("set", new JSONObject().put("lok", Glowna.this.ust.getBoolean("lok", true)).put("glos", Glowna.this.ust.getBoolean("glos", true)).put("blokada", Glowna.this.ust.getBoolean("blokada", false)).put("swieci", Glowna.this.ust.getBoolean("swieci", false))).put("zg", new JSONObject().put("lok", Glowna.this.zgoda("android.permission.ACCESS_FINE_LOCATION")).put("apar", Glowna.this.zgoda("android.permission.CAMERA")).put("bt", Build.VERSION.SDK_INT < 31 ? Glowna.this.zgoda("android.permission.ACCESS_FINE_LOCATION") : (Glowna.this.zgoda("android.permission.BLUETOOTH_SCAN") && Glowna.this.zgoda("android.permission.BLUETOOTH_CONNECT")) ? Glowna.ZDJECIE : false).put("mikr", Glowna.this.zgoda("android.permission.RECORD_AUDIO")).put("pow", (Build.VERSION.SDK_INT < 33 || Glowna.this.zgoda("android.permission.POST_NOTIFICATIONS")) ? Integer.valueOf(Glowna.ZDJECIE) : false).put("bat", ((PowerManager) Glowna.this.getSystemService("power")).isIgnoringBatteryOptimizations(Glowna.this.getPackageName())).put("pelny", Nowe.pelnyEkran(Glowna.this)).put("nfc", defaultAdapter == null ? -1 : defaultAdapter.isEnabled() ? Glowna.ZDJECIE : 0)).put("model", Build.MANUFACTURER + " " + Build.MODEL).put("and", Build.VERSION.RELEASE).put("sdk", Build.VERSION.SDK_INT).put("ver", Glowna.this.getPackageManager().getPackageInfo(Glowna.this.getPackageName(), 0).versionName).put("kod", Glowna.this.getPackageManager().getPackageInfo(Glowna.this.getPackageName(), 0).versionCode);
                 return stan.toString();
             } catch (PackageManager.NameNotFoundException e) {
                 return "{}";
@@ -802,6 +807,10 @@ public final class Glowna extends Activity implements Usluga.Ekran, NfcAdapter.R
     protected void onNewIntent(Intent intent) {
         super.onNewIntent(intent);
         setIntent(intent);
+        if (Aktualizacja.WYNIK.equals(intent.getAction())) {
+            Aktualizacja.wynik(this, intent);
+            return;
+        }
         String stringExtra = intent.getStringExtra("otworz");
         if (stringExtra != null) {
             js("otworz", JSONObject.quote(stringExtra));
