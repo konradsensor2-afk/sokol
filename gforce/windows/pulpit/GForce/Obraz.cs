@@ -150,7 +150,7 @@ public static class Obraz
 				string p2 = "zrodla/" + id + "/klatka";
 				await Klient.Api(p2, new
 				{
-					blad = (((await bl).Contains("I/O error") || bl.Result.Contains("Could not run graph")) ? "Urządzenia używa inny program. Zamknij go." : ("Windows nie widzi urządzenia „" + urz + "”. Sprawdź kabel USB."))
+					blad = (((await bl).Contains("I/O error") || bl.Result.Contains("Could not run graph")) ? "Urządzenia używa inny program. Zamknij go." : ("Windows nie widzi urządzenia „" + urz + "”. Sprawdź sterownik, kabel lub połączenie Bluetooth."))
 				});
 			}
 		}
