@@ -8,7 +8,10 @@
 - Magazyn (Logistyka): sprzęt, pojazdy, apteczki i ich zawartość. Wydania i zwroty, przeglądy, terminy ważności, najmniejszy zapas, historia każdej rzeczy, zapis do Excela. Przypomina 30 dni przed terminem. Niesprawnego nie da się wydać. Przeterminowane albo bez przeglądu można wydać dopiero po potwierdzeniu, a decyzja zostaje w historii. Dostęp: administrator i sztabowiec. Test: `node testy/magazyn-gforce.test.js KATALOG/SokolGForce.Usluga.dll`.
 - Instrukcji pierwszej pomocy NIE dodano: treść musi dać albo zatwierdzić ratownik medyczny. Nie pisać jej z pamięci.
 - Naprawione okno NFC: nie skompilowałoby się (wołało niedostępną metodę).
-- Schemat bazy 7 (trzy kroki od wydanej 1.3.1, przed zmianą powstaje kopia). Test: `node testy/bezpieczenstwo-gforce.test.js KATALOG/SokolGForce.Usluga.dll`.
+- Odtwarzanie zakończonej operacji (Dziennik, zakończone operacje): jeden plik HTML z mapą śladów, zdarzeniami, SOS i czatem. Prędkość 1–600×, pomijanie cisz, działa bez internetu. Prywatnych wiadomości w nim nie ma. Plik zawiera nazwy i pozycje ludzi, więc nie publikować.
+- Wyniki liczy program (czas odbioru SOS, rozkazy, sektory, droga, zadania), a ocenę 1–5 i uwagi wpisuje prowadzący. Oba są też w raporcie. Czasu reakcji na rozkazy nie podajemy, bo baza pamięta tylko ostatnią odpowiedź.
+- Test: `node testy/odtworz-gforce.test.js KATALOG/SokolGForce.Usluga.dll [zrzut.png]`.
+- Schemat bazy 8 (cztery kroki od wydanej 1.3.1, przed zmianą powstaje kopia). Test: `node testy/bezpieczenstwo-gforce.test.js KATALOG/SokolGForce.Usluga.dll`.
 - Sprawdzone: serwer na Linuksie (z pustymi zamiennikami klas portu szeregowego i usługi Windows), przejęcie danych z 1.3.1. NIE sprawdzone: okna nie były kompilowane (brak dostępu do bibliotek WPF), nic nie uruchomiono na Windows.
 - Rejestr NFC: odczyty UID z zatwierdzonych telefonów także w lobby, kolejka offline, historia, przypisanie nazwy/opisu i wycofanie tagu wyłącznie przez głównego administratora sztabu. Zmiana schematu bazy 4 → 5 (dotychczasowa kopia przed migracją). UID nie jest zabezpieczeniem ani dowodem tożsamości. Nie programuje pamięci fizycznych tagów.
 - Radio CB/krótkofalówki: odsłuch przez zgodny interfejs audio Windows (USB/Bluetooth); wybór wejścia i wyjścia audio, zatrzymanie po zamknięciu okna. Nadawanie i PTT nadal na radiu. MeshCore pozostaje osobno.

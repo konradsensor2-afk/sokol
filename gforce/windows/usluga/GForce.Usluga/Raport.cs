@@ -37,7 +37,7 @@ public sealed class Raport
 	}
 
 	/// <summary>Długość śladu bez drgań na postoju i bez skoków GPS.</summary>
-	private static double Droga(List<(long t, double la, double lo)> p)
+	internal static double Droga(List<(long t, double la, double lo)> p)
 	{
 		double s = 0; if (p.Count == 0) return 0; var k = p[0];
 		foreach (var x in p) { double m = M(k, x), dt = Math.Max(1, (x.t - k.t) / 1000.0); if (m <= 8) continue; if (m > 200 && m / dt > 70) continue; s += m; k = x; }
@@ -64,6 +64,17 @@ public sealed class Raport
 		if (zad != "") s.Append("<p>").Append(E(zad)).Append("</p>");
 		s.Append("<div class=k>"); foreach (var (a, c) in new[] { (Hm(start), "początek"), (o.N("koniec") > 0 ? Hm(kon) : "trwa", "koniec"), (start > 0 ? Ile(kon - start) : "–", "czas"), (slady.Count.ToString(), "osób ze śladem"), (Km(slady.Values.Sum(Droga)), "przeszli razem"), (alarmy.Count.ToString(), "alarmów") }) s.Append($"<div><b>{E(a)}</b><span>{E(c)}</span></div>"); s.Append("</div>");
 		foreach (var a in alarmy.Where(x => x["potwierdzono"] == null && x["odwolano"] == null)) s.Append($"<p class=a><b>Niepotwierdzony alarm:</b> {E(a.S("nazwa"))}, {Hm(a.N("czas"))}, {E(a.S("tresc"))}</p>");
+		if (o.S("stan") == "zakończona" && start > 0)
+		{
+			s.Append("<h2>Wyniki</h2>").Append(Tab(new[] { "Co", "Wynik" }, Odtworz.Wyniki(b, o), ""));
+			if (Odtworz.Ocena(b, op) is { } oc)
+			{
+				s.Append("<h2>Ocena prowadzącego</h2>").Append(Tab(new[] { "Co", "Ocena" }, oc.punkty.Select(x => new[] { (string)x[0], (int)x[1] > 0 ? x[1] + " z 5" : "nie oceniano" }), ""));
+				if (oc.dobrze != "") s.Append("<p><b>Co poszło dobrze:</b> ").Append(E(oc.dobrze)).Append("</p>");
+				if (oc.poprawic != "") s.Append("<p><b>Co poprawić:</b> ").Append(E(oc.poprawic)).Append("</p>");
+				s.Append("<p class=n>Ocenił: ").Append(E(oc.autor)).Append("</p>");
+			}
+		}
 		s.Append("<h2>Mapa</h2>").Append(Mapa(slady, obszary, punkty, alarmy, Znak));
 		s.Append("<h2>Sektory</h2>").Append(Tab(new[] { "Nazwa", "Formacja", "Stan", "Powierzchnia", "Blisko śladu" }, obszary.Where(x => x.S("rodzaj") != "zakaz").Select(x => { var (ha, p) = Pokrycie.Licz(StrazSztabu.Ring(x.S("ksztalt")), slady.Values); return new[] { x.S("nazwa"), jedn.GetValueOrDefault(x.S("jednostka") ?? "", "–"), x.S("stan") switch { "gotowy" => "przeszukany", "wtoku" => "w toku", _ => "nieprzeszukany" }, ha.ToString("0.0", Inv).Replace('.', ',') + " ha", p + "%" }; }), "Nie narysowano sektorów."));
 		s.Append("<p class=n>„Blisko śladu” to część sektora do 15 m od czyjegoś śladu GPS. To szacunek. Nie dowodzi, że w terenie nikogo nie ma.</p>");

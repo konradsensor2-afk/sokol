@@ -44,6 +44,8 @@ public sealed class Serwer : IDisposable
 
 	private readonly Magazyn mag;
 
+	private readonly Odtworz odt;
+
 	private readonly Siec siec;
 
 	private readonly Zapas zapas;
@@ -121,6 +123,7 @@ public sealed class Serwer : IDisposable
 		tel.Radio = (d1.Radio = radio);
 		straz = new StrazSztabu(r, d1, Path.Combine(dane, "klucze"));
 		raport = new Raport(r, d1, tel);
+		odt = new Odtworz(r, d1);
 		radio.Start();
 		Zrodla.Sprzatnij();
 		if (siec.Certyfikat != null && !Wolny(siec.U.Port))
@@ -746,6 +749,12 @@ public sealed class Serwer : IDisposable
 						"zadanie" => d.Zadanie(kto, e), 
 						_ => throw new Blad(404, "Nieznana czynność."), 
 					};
+				case "GET odtworz":
+					return odt.Strona(kto, text2);
+				case "GET ocena":
+					return odt.Pokaz(kto, text2);
+				case "POST ocena":
+					return odt.Ocen(kto, text2, e);
 				case "GET magazyn":
 					return text2 == null ? mag.Lista(kto) : mag.Historia(kto, text2);
 				case "POST magazyn":
