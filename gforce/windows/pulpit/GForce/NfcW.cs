@@ -8,7 +8,7 @@ using System.Windows.Threading;
 
 namespace GForce;
 
-public static class NfcW
+public abstract class NfcW : Widok
 {
     private sealed class Rejestr
     {
@@ -37,7 +37,7 @@ public static class NfcW
     }
 
     private static async Task<Rejestr> Pobierz() => (await Klient.Api("nfc")).Deserialize<Rejestr>(Klient.J);
-    public static void Pokaz() => Widok.Rob(async () => Buduj(await Pobierz()));
+    public static void Pokaz() => Rob(async () => Buduj(await Pobierz()));
 
     private static void Buduj(Rejestr r)
     {

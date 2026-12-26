@@ -42,6 +42,8 @@ public sealed class Serwer : IDisposable
 
 	private readonly Diagnostyka diag;
 
+	private readonly Magazyn mag;
+
 	private readonly Siec siec;
 
 	private readonly Zapas zapas;
@@ -102,6 +104,7 @@ public sealed class Serwer : IDisposable
 		string publiczny = Klucz();
 		Nadania nad = new Nadania(r, publiczny);
 		dwa = new Dwuskladnikowe(r);
+		mag = new Magazyn(r);
 		Konta k = new Konta(r, dwa);
 		Dowodzenie d1 = new Dowodzenie(r);
 		Lobby lob = new Lobby(r, d1);
@@ -680,6 +683,7 @@ public sealed class Serwer : IDisposable
 							serwery = siec.Wszystkie(),
 							odcisk = siec.Odcisk,
 							tuserwer = !zdalne,
+							magazyn = mag.Skrot(kto),
 							serwer = zapas.Stan(kto.Admin && !zdalne)
 						};
 						return Scal(array);
@@ -742,6 +746,10 @@ public sealed class Serwer : IDisposable
 						"zadanie" => d.Zadanie(kto, e), 
 						_ => throw new Blad(404, "Nieznana czynność."), 
 					};
+				case "GET magazyn":
+					return text2 == null ? mag.Lista(kto) : mag.Historia(kto, text2);
+				case "POST magazyn":
+					return mag.Rob(kto, text2, text3, e);
 				case "GET dwa":
 					return dwa.Stan(kto);
 				case "POST dwa":
