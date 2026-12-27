@@ -1,6 +1,7 @@
 # Zmiany
 
 ## G-Force 12.1.0, gogle VR (W TRAKCIE, nie wydawać)
+- ZMIANA KIERUNKU (Konrad, 27.12.2026): gogle mają działać na komputerze sztabowym i pokazywać operację ze sztabu, bez telefonu. Parowanie telefonu i klasy `Vr*.java` powstały przed tą decyzją i nie są docelowe. Podgląd wyglądu: `gforce/vr/podglad-sztab` (mapa © autorzy OpenStreetMap, dane ćwiczebne), jeszcze niepodłączony do serwera ani do gogli.
 - Gotowe, sprawdzone na Linuksie: serwer VR (parowanie kodem na 120 s, sesje, strumień zmian, cofanie dostępu, wyłącznik LIVE) i instalacja opcjonalnego modułu `.sgm` z podpisem. Test: `node testy/vr-gforce.test.js KATALOG/SokolGForce.Usluga.dll modul.sgm` (70/70). Stare testy serwera bez zmian (161/161).
 - Napisane i skompilowane, NIE uruchomione na Windows: zakładka „Gogle VR”, skrót w trwającej operacji. Kolejność przycisków sprawdza `dotnet run --project testy/vr-krok` (19/19).
 - Zaczęte: logika telefonu (`VrScena`, `VrOptyka`, `VrGlowa`, `VrWejscie`, `VrJakosc`). Kompiluje się, ale NIE jest podpięta do aplikacji ani przetestowana.
