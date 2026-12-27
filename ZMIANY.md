@@ -3,6 +3,7 @@
 ## G-Force 12.1.0, gogle VR (W TRAKCIE, nie wydawać)
 - ZMIANA KIERUNKU (Konrad, 27.12.2026): gogle działają przy komputerze sztabu, bez aplikacji na telefon, z dowolnymi goglami. Widok ma być stroną w przeglądarce (WebXR). Klasy `Vr*.java` i podgląd `podglad-sztab` usunięte (są w historii).
 - Symulacja do oglądania: `gforce/vr/symulacja` (zmyślone zdarzenia, polecenia dla jednostek, mapa © autorzy OpenStreetMap). Nie łączy się z serwerem. Panel HTML do wydawania poleceń (przyciski, własna treść, stany: wysłane, potwierdzone, wykonane, odmowa, odwołane). Próby: `proba.js` 9/9, `proba-panel.js` 11/11 w Chrome bez karty graficznej. NIE sprawdzona w goglach.
+- Jeden plik do wysłania (bez internetu): `zloz.py`, potem `plik.py` (esbuild i three 0.180.0 z npm). Obie próby przechodzą na nim z odciętą siecią. Gogle (WebXR) nie włączą się z pliku na dysku, potrzebny adres https.
 - Serwer VR przepisany pod przeglądarkę (`/vr`, `/api/vr`, kod jednorazowy, zgoda na komputerze, mapa z Geoportalu przez serwer): kompiluje się, NIE ma jeszcze testu. `testy/vr-gforce.test.js` i `testy/vr-krok` dotyczą starego parowania telefonu i nie pasują. Stare testy serwera: 161/161.
 - Zakładka „Gogle VR” w programie nadal woła stare adresy, do przerobienia.
 - Brakuje: strona `gforce/vr/strona` podłączona do serwera, zaufany certyfikat HTTPS dla gogli przez Wi-Fi, instalator, instrukcja, próby na Windows i w goglach.
