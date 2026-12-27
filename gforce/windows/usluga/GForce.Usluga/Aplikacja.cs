@@ -16,20 +16,8 @@ public static class Aplikacja
 
 	private static string Plik => Path.Combine(AppContext.BaseDirectory, "SOKOL-G-FORCE.apk");
 
-	/// <summary>Certyfikat, którym podpisano wydaną aplikację (klucz ma Konrad). Z innym podpisem Android odrzuci aktualizację.</summary>
-	public const string PodpisWydania = "bed9b0cbcf3ddf2150f2680f792f4e80f21567fd222cbf21b47357f44b5aa9cf";
-
-	/// <summary>Aplikacja z modułu VR, gdy jest zainstalowany, włączony i ma ten sam podpis.</summary>
-	public static Func<(string plik, Dane opis)?> ZModulu;
-
 	/// <summary>null, gdy pliku nie ma albo nie zgadza się z opisem. Wtedy telefony nic nie proponują.</summary>
 	public static Dane Opis()
-	{
-		Dane p = ZProgramu(), m = ZModulu?.Invoke()?.opis;
-		return m != null && (p == null || m.kod > p.kod) ? m : p;
-	}
-
-	private static Dane ZProgramu()
 	{
 		lock (brama)
 		{
@@ -52,9 +40,5 @@ public static class Aplikacja
 		}
 	}
 
-	public static byte[] Bajty()
-	{
-		Dane o = Opis() ?? throw new Blad(404, "Sztab nie ma aplikacji do wydania.");
-		return File.ReadAllBytes(o == ZProgramu() ? Plik : ZModulu().Value.plik);
-	}
+	public static byte[] Bajty() => Opis() == null ? throw new Blad(404, "Sztab nie ma aplikacji do wydania.") : File.ReadAllBytes(Plik);
 }

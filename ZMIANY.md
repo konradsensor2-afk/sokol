@@ -1,12 +1,13 @@
 # Zmiany
 
 ## G-Force 12.1.0, gogle VR (W TRAKCIE, nie wydawać)
-- ZMIANA KIERUNKU (Konrad, 27.12.2026): gogle mają działać na komputerze sztabowym i pokazywać operację ze sztabu, bez telefonu. Parowanie telefonu i klasy `Vr*.java` powstały przed tą decyzją i nie są docelowe. Podgląd wyglądu: `gforce/vr/podglad-sztab` (mapa © autorzy OpenStreetMap, dane ćwiczebne), jeszcze niepodłączony do serwera ani do gogli.
-- Gotowe, sprawdzone na Linuksie: serwer VR (parowanie kodem na 120 s, sesje, strumień zmian, cofanie dostępu, wyłącznik LIVE) i instalacja opcjonalnego modułu `.sgm` z podpisem. Test: `node testy/vr-gforce.test.js KATALOG/SokolGForce.Usluga.dll modul.sgm` (70/70). Stare testy serwera bez zmian (161/161).
-- Napisane i skompilowane, NIE uruchomione na Windows: zakładka „Gogle VR”, skrót w trwającej operacji. Kolejność przycisków sprawdza `dotnet run --project testy/vr-krok` (19/19).
-- Zaczęte: logika telefonu (`VrScena`, `VrOptyka`, `VrGlowa`, `VrWejscie`, `VrJakosc`). Kompiluje się, ale NIE jest podpięta do aplikacji ani przetestowana.
-- Brakuje: obraz 3D w telefonie, ekran VR i parowania w aplikacji, ćwiczenia, APK, instalator, instrukcja, próby na telefonie i w goglach.
-- Schemat bazy bez zmian (9). Zaufane telefony są w `klucze/vr.json`, moduł w `moduly/vr`. Odczyt dla gogli niczego nie zapisuje i nie potwierdza rozkazów.
+- ZMIANA KIERUNKU (Konrad, 27.12.2026): gogle działają przy komputerze sztabu, bez aplikacji na telefon, z dowolnymi goglami. Widok ma być stroną w przeglądarce (WebXR). Klasy `Vr*.java` i podgląd `podglad-sztab` usunięte (są w historii).
+- Symulacja do oglądania: `gforce/vr/symulacja` (zmyślone zdarzenia, polecenia dla jednostek, mapa © autorzy OpenStreetMap). Nie łączy się z serwerem. Próba: `proba.js` (9/9 w Chrome bez karty graficznej). NIE sprawdzona w goglach.
+- Serwer VR przepisany pod przeglądarkę (`/vr`, `/api/vr`, kod jednorazowy, zgoda na komputerze, mapa z Geoportalu przez serwer): kompiluje się, NIE ma jeszcze testu. `testy/vr-gforce.test.js` i `testy/vr-krok` dotyczą starego parowania telefonu i nie pasują. Stare testy serwera: 161/161.
+- Zakładka „Gogle VR” w programie nadal woła stare adresy, do przerobienia.
+- Brakuje: strona `gforce/vr/strona` podłączona do serwera, zaufany certyfikat HTTPS dla gogli przez Wi-Fi, instalator, instrukcja, próby na Windows i w goglach.
+- Polecenia wydawane z gogli są TYLKO w symulacji. Widok prawdziwej akcji jest do odczytu, zmiana wymaga decyzji Konrada.
+- Schemat bazy bez zmian (9). Wyłącznik LIVE jest w `klucze/vr.json`, moduł w `moduly/vr`. Odczyt dla gogli niczego nie zapisuje i nie potwierdza rozkazów.
 - Meldunek z terenu trafia do gogli po „Przyjmij” w sztabie. Punkt dodany przez uczestnika na mapie G-Force pokazuje od razu, bo program nie ma dla niego akceptacji.
 - Klucz modułów: `narzedzia/modul-vr.py klucz KATALOG_POZA_REPO`. Bez `gforce/windows/usluga/modul.pub` program odmówi instalacji modułu.
 

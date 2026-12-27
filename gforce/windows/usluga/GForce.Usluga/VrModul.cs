@@ -23,9 +23,7 @@ public sealed class VrModul
 
 	public sealed record PlikM(string nazwa, string sha256, long bajty);
 
-	public sealed record ApkM(int kod, string nazwa, string plik, string podpis);
-
-	public sealed record Opis(string kod, string wersja, string host_od, string host_do, int protokol, string kanal, string[] architektury, string zmiany, ApkM apk, PlikM[] pliki);
+	public sealed record Opis(string kod, string wersja, string host_od, string host_do, int protokol, string kanal, string[] architektury, string zmiany, PlikM[] pliki);
 
 	private sealed record Wybor(string aktywny, string poprzedni, bool wylaczony);
 
@@ -58,14 +56,14 @@ public sealed class VrModul
 
 	public object Stan()
 	{
-		lock (brama) return new { jest = akt != null, wylaczony = wyb.wylaczony, wersja = akt?.wersja, kanal = akt?.kanal, poprzednia = wyb.poprzedni, zmiany = akt?.zmiany, apk = akt?.apk, bajty = akt?.pliki.Sum(p => p.bajty) ?? 0, host = Serwer.Wersja, protokol = Protokol };
+		lock (brama) return new { jest = akt != null, wylaczony = wyb.wylaczony, wersja = akt?.wersja, kanal = akt?.kanal, poprzednia = wyb.poprzedni, zmiany = akt?.zmiany, bajty = akt?.pliki.Sum(p => p.bajty) ?? 0, host = Serwer.Wersja, protokol = Protokol };
 	}
 
 	/// <summary>Sprawdza paczkę, ale nic nie zapisuje. Program pokazuje wynik przed pytaniem o zgodę.</summary>
 	public object Sprawdz(byte[] zip)
 	{
 		(Opis o, _, _) = Otworz(zip);
-		return new { o.wersja, o.kanal, o.zmiany, o.apk, bajty = o.pliki.Sum(p => p.bajty), wolne = Wolne(), wymagania = $"Sokół G-Force {o.host_od}–{o.host_do}, Windows 10 lub 11 ({string.Join(", ", o.architektury)}). Telefon z Androidem 8 lub nowszym." };
+		return new { o.wersja, o.kanal, o.zmiany, bajty = o.pliki.Sum(p => p.bajty), wolne = Wolne(), wymagania = $"Sokół G-Force {o.host_od}–{o.host_do}, Windows 10 lub 11 ({string.Join(", ", o.architektury)}). Gogle z przeglądarką (WebXR), pudełko na telefon albo zwykły monitor." };
 	}
 
 	public object Instaluj(byte[] zip)
@@ -126,19 +124,14 @@ public sealed class VrModul
 		}
 	}
 
-	public byte[] Apk()
-	{
-		lock (brama) return akt?.apk == null ? throw new Blad(404, "Moduł nie zawiera aplikacji na telefon.") : File.ReadAllBytes(Path.Combine(kat, wyb.aktywny, akt.apk.plik));
-	}
-
-	/// <summary>Aplikacja z modułu do wydania telefonom. Tylko z tym samym podpisem, co aplikacja z programu: innej Android i tak by nie przyjął.</summary>
-	public (string plik, Aplikacja.Dane opis)? ApkDlaTelefonow()
+	/// <summary>Plik strony VR z modułu. null, gdy modułu nie ma, jest wyłączony albo nie ma w nim takiego pliku.</summary>
+	public (string typ, byte[] b)? Strona(string nazwa)
 	{
 		lock (brama)
 		{
-			if (akt?.apk == null || wyb.wylaczony || akt.apk.podpis != Aplikacja.PodpisWydania) return null;
-			PlikM p = akt.pliki.First(x => x.nazwa == akt.apk.plik);
-			return (Path.Combine(kat, wyb.aktywny, p.nazwa), new Aplikacja.Dane(akt.apk.kod, akt.apk.nazwa, p.sha256, p.bajty));
+			if (akt == null || wyb.wylaczony || !akt.pliki.Any(p => p.nazwa == nazwa)) return null;
+			string typ = Path.GetExtension(nazwa) switch { ".html" => "text/html; charset=utf-8", ".js" => "text/javascript; charset=utf-8", ".ttf" => "font/ttf", ".txt" => "text/plain; charset=utf-8", _ => null };
+			return typ == null ? null : (typ, File.ReadAllBytes(Path.Combine(kat, wyb.aktywny, nazwa)));
 		}
 	}
 
@@ -187,7 +180,7 @@ public sealed class VrModul
 		Version h = Version.Parse(Serwer.Wersja);
 		if (h < Version.Parse(o.host_od) || h > Version.Parse(o.host_do)) throw new Blad(409, $"Moduł {o.wersja} wymaga programu {o.host_od}–{o.host_do}, a tu jest {Serwer.Wersja}.");
 		if (OperatingSystem.IsWindows() && !o.architektury.Contains(Environment.Is64BitOperatingSystem ? "x64" : "x86")) throw new Blad(409, "Moduł nie obsługuje tego rodzaju Windows.");
-		if (o.apk != null && !o.pliki.Any(p => p.nazwa == o.apk.plik)) throw new Blad(400, "Moduł jest niekompletny.");
+		if (!o.pliki.Any(p => p.nazwa == "vr.html")) throw new Blad(400, "Moduł jest niekompletny.");
 		return o;
 	}
 

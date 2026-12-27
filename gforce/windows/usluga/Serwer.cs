@@ -129,9 +129,7 @@ public sealed class Serwer : IDisposable
 		raport = new Raport(r, d1, tel);
 		odt = new Odtworz(r, d1);
 		vrModul = new VrModul(dane);
-		Aplikacja.ZModulu = vrModul.ApkDlaTelefonow;
 		vr = new Vr(r, d1, siec, dane, vrModul);
-		tel.Vr = vr;
 		radio.Start();
 		Zrodla.Sprzatnij();
 		if (siec.Certyfikat != null && !Wolny(siec.U.Port))
@@ -221,6 +219,11 @@ public sealed class Serwer : IDisposable
 				{
 					throw new Blad(403, "Z internetu działa tylko link dla służb.");
 				}
+				if (array2[0] == "vr")
+				{
+					await serwer.Gogle(c, array2, ip, zdalne, hosty);
+					return;
+				}
 				if (zdalne && array2[0] == "s")
 				{
 					await serwer.slu.Obsluz(c, array2, ip);
@@ -235,7 +238,7 @@ public sealed class Serwer : IDisposable
 				}
 				else if (zdalne && array2[0] == "t")
 				{
-					(int, object) tuple = await Telefon(c, array2, tel, serwer.siec, ip, serwer.vr);
+					(int, object) tuple = await Telefon(c, array2, tel, serwer.siec, ip);
 					int item = tuple.Item1;
 					object item2 = tuple.Item2;
 					kod = item;
@@ -388,6 +391,69 @@ public sealed class Serwer : IDisposable
 		});
 	}
 
+	/// <summary>Widok VR w przeglądarce: /vr (strona z modułu) i /vr/dane, /vr/mapa... (tylko z kluczem widoku).</summary>
+	private async Task Gogle(HttpContext c, string[] p, string ip, bool zdalne, string[] hosty)
+	{
+		HttpRequest q = c.Request;
+		// obca strona otwarta w tej samej przeglądarce nie może wołać serwera
+		string pochodzenie = q.Headers.Origin.ToString();
+		if ((!zdalne && !hosty.Contains(q.Host.Value)) || (pochodzenie != "" && pochodzenie != (zdalne ? "https://" : "http://") + q.Host.Value))
+		{
+			throw new Blad(403, "Niedozwolone połączenie.");
+		}
+		c.Response.Headers["X-Content-Type-Options"] = "nosniff";
+		c.Response.Headers["Referrer-Policy"] = "no-referrer";
+		string co = p.Length > 1 ? p[1] : "";
+		if (q.Method == "GET" && p.Length <= 2 && (co == "" || co.Contains('.')))
+		{
+			(string typ, byte[] b) = vrModul.Strona(co == "" ? "vr.html" : co) ?? throw new Blad(404, "Widok VR nie jest zainstalowany albo jest wyłączony. Włącz moduł VR w programie sztabu.");
+			c.Response.ContentType = typ;
+			c.Response.Headers.CacheControl = "no-cache";
+			c.Response.Headers.ContentSecurityPolicy = "default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'";
+			await c.Response.Body.WriteAsync(b);
+			return;
+		}
+		string token = Nagl(q);
+		if (q.Method == "GET" && co == "mapa" && p.Length == 6)
+		{
+			(string typ, byte[] b) = await vr.Kafel(token, p[2], p[3], p[4], p[5], c.RequestAborted);
+			c.Response.ContentType = typ;
+			await c.Response.Body.WriteAsync(b);
+			return;
+		}
+		object o;
+		if (q.Method == "POST" && (co is "wejdz" or "stan"))
+		{
+			c.Features.Get<IHttpMaxRequestBodySizeFeature>().MaxRequestBodySize = 5000L;
+			JsonElement e;
+			try
+			{
+				using JsonDocument d = await JsonDocument.ParseAsync(q.Body);
+				e = d.RootElement.Clone();
+			}
+			catch (JsonException)
+			{
+				throw new Blad(400, "Błędne żądanie.");
+			}
+			if (e.ValueKind != JsonValueKind.Object)
+			{
+				throw new Blad(400, "Błędne żądanie.");
+			}
+			o = co == "wejdz" ? vr.Wejdz(e, ip, zdalne) : vr.Zapisz(token, e);
+		}
+		else if (q.Method == "GET" && co == "dane")
+		{
+			long.TryParse(q.Query["od"], out long od);
+			o = await vr.Dane(token, od, q.Query["epoka"], q.Query["czekaj"] == "1", c.RequestAborted);
+		}
+		else
+		{
+			throw new Blad(404, "Nie ma takiego adresu.");
+		}
+		c.Response.ContentType = "application/json; charset=utf-8";
+		await c.Response.Body.WriteAsync(JsonSerializer.SerializeToUtf8Bytes(o, o.GetType(), J));
+	}
+
 	private static object Po(object o, Action a)
 	{
 		a();
@@ -418,7 +484,7 @@ public sealed class Serwer : IDisposable
 		return text2.Substring(7, text2.Length - 7);
 	}
 
-	private static async Task<(int, object)> Telefon(HttpContext c, string[] p, Telefony t, Siec s, string ip, Vr vr)
+	private static async Task<(int, object)> Telefon(HttpContext c, string[] p, Telefony t, Siec s, string ip)
 	{
 		HttpRequest q = c.Request;
 		if (!s.Czynny)
@@ -426,12 +492,6 @@ public sealed class Serwer : IDisposable
 			throw new Blad(503, "Ten serwer teraz nie prowadzi.");
 		}
 		string text = ((p.Length > 1) ? p[1] : "");
-		if (text == "vr" && p.Length == 3)
-		{
-			(string id, string znak, string model, Kto kto) = await Task.Run(() => t.DlaVr(q));
-			JsonElement cialo = q.Method == "POST" ? El(await Cialo(20000L)) : default;
-			return (200, await vr.Telefon(q.Method, p[2], kto, id, znak, model, () => cialo, (string n) => q.Query[n].ToString(), c.RequestAborted));
-		}
 		switch (q.Method + " " + text)
 		{
 		case "POST join":
