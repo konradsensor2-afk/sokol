@@ -60,6 +60,10 @@ public sealed class Serwer : IDisposable
 
 	private readonly Raport raport;
 
+	private readonly Vr vr;
+
+	private readonly VrModul vrModul;
+
 	private static bool Wolny(int port)
 	{
 		try
@@ -124,6 +128,10 @@ public sealed class Serwer : IDisposable
 		straz = new StrazSztabu(r, d1, Path.Combine(dane, "klucze"));
 		raport = new Raport(r, d1, tel);
 		odt = new Odtworz(r, d1);
+		vrModul = new VrModul(dane);
+		Aplikacja.ZModulu = vrModul.ApkDlaTelefonow;
+		vr = new Vr(r, d1, siec, dane, vrModul);
+		tel.Vr = vr;
 		radio.Start();
 		Zrodla.Sprzatnij();
 		if (siec.Certyfikat != null && !Wolny(siec.U.Port))
@@ -227,7 +235,7 @@ public sealed class Serwer : IDisposable
 				}
 				else if (zdalne && array2[0] == "t")
 				{
-					(int, object) tuple = await Telefon(c, array2, tel, serwer.siec, ip);
+					(int, object) tuple = await Telefon(c, array2, tel, serwer.siec, ip, serwer.vr);
 					int item = tuple.Item1;
 					object item2 = tuple.Item2;
 					kod = item;
@@ -263,6 +271,10 @@ public sealed class Serwer : IDisposable
 					JsonElement e = default;
 					if (q.Method == "POST")
 					{
+						if (!zdalne && q.Path.Value.StartsWith("/api/vr/modul/"))
+						{
+							c.Features.Get<IHttpMaxRequestBodySizeFeature>().MaxRequestBodySize = 90000000L;
+						}
 						try
 						{
 							using JsonDocument jsonDocument = await JsonDocument.ParseAsync(q.Body);
@@ -406,7 +418,7 @@ public sealed class Serwer : IDisposable
 		return text2.Substring(7, text2.Length - 7);
 	}
 
-	private static async Task<(int, object)> Telefon(HttpContext c, string[] p, Telefony t, Siec s, string ip)
+	private static async Task<(int, object)> Telefon(HttpContext c, string[] p, Telefony t, Siec s, string ip, Vr vr)
 	{
 		HttpRequest q = c.Request;
 		if (!s.Czynny)
@@ -414,6 +426,12 @@ public sealed class Serwer : IDisposable
 			throw new Blad(503, "Ten serwer teraz nie prowadzi.");
 		}
 		string text = ((p.Length > 1) ? p[1] : "");
+		if (text == "vr" && p.Length == 3)
+		{
+			(string id, string znak, string model, Kto kto) = await Task.Run(() => t.DlaVr(q));
+			JsonElement cialo = q.Method == "POST" ? El(await Cialo(20000L)) : default;
+			return (200, await vr.Telefon(q.Method, p[2], kto, id, znak, model, () => cialo, (string n) => q.Query[n].ToString(), c.RequestAborted));
+		}
 		switch (q.Method + " " + text)
 		{
 		case "POST join":
@@ -818,6 +836,9 @@ public sealed class Serwer : IDisposable
 					return NfcSztabu.Lista(r, kto);
 				case "POST nfc":
 					return NfcSztabu.Rob(r, kto, text2, e);
+				case "GET vr":
+				case "POST vr":
+					return vr.Rob(kto, m, text2, text3, e, zdalne);
 				case "GET radio":
 					return radio.Stan(kto);
 				case "POST radio":

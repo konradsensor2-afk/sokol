@@ -24,6 +24,8 @@
     <ApplicationIcon>app.ico</ApplicationIcon>
     <EnableDefaultContentItems>false</EnableDefaultContentItems>
   </PropertyGroup>
+  <!-- klucz publiczny wydawcy modułów (narzedzia/modul-vr.py klucz); próbny podaje się przez -p:MODUL_PUB=plik -->
+  <PropertyGroup><MODUL_PUB Condition="'$(MODUL_PUB)' == '' And Exists('$(MSBuildThisFileDirectory)modul.pub')">$(MSBuildThisFileDirectory)modul.pub</MODUL_PUB></PropertyGroup>
   <ItemGroup>
     <Compile Include="../wspolne/*.cs" LinkBase="GForce.Wspolne" />
     <Compile Include="../../../wspolne/MeshCore.cs" LinkBase="wspolne" />
@@ -31,6 +33,7 @@
     <Compile Include="../../../wspolne/Pokrycie.cs" LinkBase="wspolne" />
     <PackageReference Include="System.IO.Ports" Version="10.0.16" />
     <EmbeddedResource Include="super.pub" LogicalName="super.pub" />
+    <EmbeddedResource Include="$(MODUL_PUB)" LogicalName="modul.pub" Condition="'$(MODUL_PUB)' != ''" />
     <EmbeddedResource Include="www/*" LogicalName="www/%(Filename)%(Extension)" />
     <PackageReference Include="System.ServiceProcess.ServiceController" Version="10.0.16" />
   </ItemGroup>

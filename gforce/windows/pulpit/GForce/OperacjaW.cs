@@ -323,7 +323,7 @@ public sealed class OperacjaW : Widok
 		Operacja o = Widok.D.operacja;
 		if (o?.stan == "trwa" && !edycja)
 		{
-			(string, string, Action)[] array = new (string, string, Action)[3]
+			(string, string, Action)[] array = new (string, string, Action)[4]
 			{
 				("Pokaż na mapie", "mapa", () =>
 				{
@@ -336,6 +336,10 @@ public sealed class OperacjaW : Widok
 				("Dziennik", "dziennik", () =>
 				{
 					Widok.S.Idz("dziennik");
+				}),
+				("Gogle VR", "gogle", () =>
+				{
+					Widok.S.Idz("vr");
 				})
 			};
 			for (int num = 0; num < array.Length; num++)

@@ -814,6 +814,11 @@ public sealed class Telefony(Rdzen r, Dowodzenie d, Siec siec, string dane, Kont
 		long.TryParse(q.Query["rv"], out var rv);
 		long.TryParse(q.Query["pv"], out var pv);
 		bool fg = q.Query["fg"] == "1";
+		// vv podaje dopiero aplikacja, która zna gogle VR; starsze telefony działają bez zmian
+		if (!long.TryParse(q.Query["vv"], out var vv))
+		{
+			vv = -1L;
+		}
 		long kon = T + 45000;
 		long wer = -1L;
 		string pierwszy = t.St;
@@ -832,7 +837,7 @@ public sealed class Telefony(Rdzen r, Dowodzenie d, Siec siec, string dane, Kont
 			{
 				wer = num;
 				t = Stan(b.Jeden("SELECT * FROM telefony WHERE id=?", t.Id) ?? t.W);
-				object obj = await Task.Run(() => Odp(t, act, n, rv, pv, koniec, fg));
+				object obj = await Task.Run(() => Odp(t, act, n, rv, pv, koniec, fg, vv));
 				if (obj != null)
 				{
 					return (200, obj);
@@ -851,7 +856,7 @@ public sealed class Telefony(Rdzen r, Dowodzenie d, Siec siec, string dane, Kont
 		});
 	}
 
-	private object Odp(Tel t, string act, long n, long rv, long pv, bool koniec, bool fg)
+	private object Odp(Tel t, string act, long n, long rv, long pv, bool koniec, bool fg, long vv)
 	{
 		if (t.St != "ok")
 		{
@@ -964,7 +969,8 @@ public sealed class Telefony(Rdzen r, Dowodzenie d, Siec siec, string dane, Kont
 		}, J))) & 0xFFFFFFFFFFFFL;
 		long num3 = Pv(t.Sztab);
 		bool flag2 = num3 > pv && (fg | koniec | flag);
-		if (!((flag || list.Count > 0 || num2 != rv || (flag2 & fg)) | koniec))
+		(long v, object o) gogle = vv < 0 ? (-1L, null) : Vr.DlaTelefonu(t.Id, t.Sztab);
+		if (!((flag || list.Count > 0 || num2 != rv || (flag2 & fg) || gogle.v != vv) | koniec))
 		{
 			return null;
 		}
@@ -989,6 +995,10 @@ public sealed class Telefony(Rdzen r, Dowodzenie d, Siec siec, string dane, Kont
 		if (Aplikacja.Opis() is { } apk)
 		{
 			dictionary["apk"] = apk;
+		}
+		if (gogle.o != null)
+		{
+			dictionary["vr"] = gogle.o;
 		}
 		Dictionary<string, object> dictionary2 = dictionary;
 		if (num2 != rv)
@@ -1638,6 +1648,19 @@ public sealed class Telefony(Rdzen r, Dowodzenie d, Siec siec, string dane, Kont
 	}
 
 	public RadioSztabu Radio;
+
+	public Vr Vr;
+
+	/// <summary>Kto pyta z gogli. Uprawnienia są takie, jak konta zalogowanego w telefonie, a nie operatora przy komputerze.</summary>
+	public (string id, string znak, string model, Kto kto) DlaVr(HttpRequest q)
+	{
+		Tel t = Kto(q.Headers.Authorization);
+		if (t == null || t.St != "ok")
+		{
+			throw new Blad(401, "Brak dostępu.", new { stan = "koniec" });
+		}
+		return (t.Id, t.W.S("znak"), t.W.S("model"), r.Jako(t.Konto));
+	}
 
 	public object Alarm(Kto k, string id, string co, JsonElement e)
 	{

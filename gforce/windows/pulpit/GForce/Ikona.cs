@@ -75,6 +75,7 @@ public sealed class Ikona : FrameworkElement
 		["trofeum"] = "M7 4h10v5a5 5 0 01-10 0zM7 5H3c0 4 2 5 4 5M17 5h4c0 4-2 5-4 5M12 14v4M8 21h8M9 18h6",
 		["kropki"] = "M5 12h.01M12 12h.01M19 12h.01",
 		["klucz2"] = "M12 21a9 9 0 100-18 9 9 0 000 18zM9.500 9.500a2.500 2.500 0 015 0c0 1.700-2.500 2-2.500 4M12 17v.01",
+		["gogle"] = "M3 7h18v10h-5.500l-2-3h-3l-2 3H3zM6 11h3.500M14.500 11H18",
 		["menu"] = "M3 6h18M3 12h18M3 18h18",
 		["dom"] = "M4 11l8-7 8 7v9H4zM10 20v-6h4v6"
 	}.ToDictionary((KeyValuePair<string, string> x) => x.Key, (KeyValuePair<string, string> x) =>

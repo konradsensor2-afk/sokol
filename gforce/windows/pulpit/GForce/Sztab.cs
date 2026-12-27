@@ -89,7 +89,7 @@ public sealed class Sztab : Grid
 
 	private HashSet<string> odmowy;
 
-	private static readonly (string k, string t, string i, int dla)[] Menu = new (string, string, string, int)[15]
+	private static readonly (string k, string t, string i, int dla)[] Menu = new (string, string, string, int)[16]
 	{
 		("sztab", "Sztab", "sztab", 0),
 		("mapa", "Mapa", "mapa", 0),
@@ -105,7 +105,8 @@ public sealed class Sztab : Grid
 		("zespol", "Zespół", "zespol", 1),
 		("logistyka", "Logistyka", "logistyka", 1),
 		("lacznosc", "Łączność", "lacznosc", 0),
-		("dziennik", "Dziennik", "dziennik", 1)
+		("dziennik", "Dziennik", "dziennik", 1),
+		("vr", "Gogle VR", "gogle", 1)
 	};
 
 	private readonly StackPanel alarmy = new StackPanel();
@@ -427,6 +428,7 @@ public sealed class Sztab : Grid
 				"logistyka" => new LogistykaW(), 
 				"lacznosc" => new Lacznosc(), 
 				"dziennik" => new DziennikW(), 
+				"vr" => new VrW(), 
 				_ => new KartaW(), 
 			};
 			Widok widok2 = (dictionary[key] = widok);

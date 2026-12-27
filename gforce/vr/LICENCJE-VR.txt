@@ -1,0 +1,1 @@
+Wersja robocza. Moduł nie zawiera na razie obcych bibliotek poza tymi z aplikacji SOKÓŁ G-FORCE.

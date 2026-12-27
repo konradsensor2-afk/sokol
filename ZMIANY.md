@@ -1,5 +1,14 @@
 # Zmiany
 
+## G-Force 12.1.0, gogle VR (W TRAKCIE, nie wydawać)
+- Gotowe, sprawdzone na Linuksie: serwer VR (parowanie kodem na 120 s, sesje, strumień zmian, cofanie dostępu, wyłącznik LIVE) i instalacja opcjonalnego modułu `.sgm` z podpisem. Test: `node testy/vr-gforce.test.js KATALOG/SokolGForce.Usluga.dll modul.sgm` (70/70). Stare testy serwera bez zmian (161/161).
+- Napisane i skompilowane, NIE uruchomione na Windows: zakładka „Gogle VR”, skrót w trwającej operacji. Kolejność przycisków sprawdza `dotnet run --project testy/vr-krok` (19/19).
+- Zaczęte: logika telefonu (`VrScena`, `VrOptyka`, `VrGlowa`, `VrWejscie`, `VrJakosc`). Kompiluje się, ale NIE jest podpięta do aplikacji ani przetestowana.
+- Brakuje: obraz 3D w telefonie, ekran VR i parowania w aplikacji, ćwiczenia, APK, instalator, instrukcja, próby na telefonie i w goglach.
+- Schemat bazy bez zmian (9). Zaufane telefony są w `klucze/vr.json`, moduł w `moduly/vr`. Odczyt dla gogli niczego nie zapisuje i nie potwierdza rozkazów.
+- Meldunek z terenu trafia do gogli po „Przyjmij” w sztabie. Punkt dodany przez uczestnika na mapie G-Force pokazuje od razu, bo program nie ma dla niego akceptacji.
+- Klucz modułów: `narzedzia/modul-vr.py klucz KATALOG_POZA_REPO`. Bez `gforce/windows/usluga/modul.pub` program odmówi instalacji modułu.
+
 ## Sokół G-Force V12 (12.0.0): sztab Windows 32-bit i Android
 - Nazwa „Sokół G-Force V12” w oknach, instalatorze, skrótach i telefonie. Folder, usługa i baza zostają bez zmian, więc V12 aktualizuje starsze wersje.
 - Aktualizacja telefonów ze sztabu: telefon widzi nowszą aplikację, pobiera ją ze sztabu (bez internetu), sprawdza sumę, a instalację zatwierdza człowiek. Nigdy w trakcie operacji. Opis robi `narzedzia/opis-apk.py`.
