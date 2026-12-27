@@ -1,0 +1,7 @@
+node_modules/
+index.html
+wejscie.mjs
+paczka.js
+*.png
+Sokol-G-Force-symulacja-VR.html
+package-lock.json

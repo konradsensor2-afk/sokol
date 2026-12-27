@@ -6,6 +6,7 @@
 - Jeden plik do wysłania (bez internetu): `zloz.py`, potem `plik.py` (esbuild i three 0.180.0 z npm). Obie próby przechodzą na nim z odciętą siecią. Gogle (WebXR) nie włączą się z pliku na dysku, potrzebny adres https.
 - Serwer VR przepisany pod przeglądarkę (`/vr`, `/api/vr`, kod jednorazowy, zgoda na komputerze, mapa z Geoportalu przez serwer): kompiluje się, NIE ma jeszcze testu. `testy/vr-gforce.test.js` i `testy/vr-krok` dotyczą starego parowania telefonu i nie pasują. Stare testy serwera: 161/161.
 - Zakładka „Gogle VR” w programie nadal woła stare adresy, do przerobienia.
+- Paczka do dalszej pracy: `narzedzia/paczka-vr.sh`, opis i kolejność prac w `gforce/vr/CZYTAJ.md`.
 - Brakuje: strona `gforce/vr/strona` podłączona do serwera, zaufany certyfikat HTTPS dla gogli przez Wi-Fi, instalator, instrukcja, próby na Windows i w goglach.
 - Polecenia wydawane z gogli są TYLKO w symulacji. Widok prawdziwej akcji jest do odczytu, zmiana wymaga decyzji Konrada.
 - Schemat bazy bez zmian (9). Wyłącznik LIVE jest w `klucze/vr.json`, moduł w `moduly/vr`. Odczyt dla gogli niczego nie zapisuje i nie potwierdza rozkazów.

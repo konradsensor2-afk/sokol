@@ -1,1 +1,3 @@
-Wersja robocza. Moduł nie zawiera na razie obcych bibliotek poza tymi z aplikacji SOKÓŁ G-FORCE.
+three.js 0.180.0: licencja MIT, (c) 2010-2025 three.js authors. https://github.com/mrdoob/three.js
+Mapa (mapa.jpg): (c) autorzy OpenStreetMap, licencja ODbL. https://www.openstreetmap.org/copyright
+Czcionki Barlow i Black Ops One: licencja SIL Open Font License 1.1.
