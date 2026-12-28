@@ -2,10 +2,11 @@ name: Ratownik 2.0 PRO Android build
 on:
   workflow_dispatch:
   push:
-    branches:
-      - ratownik-2.0-pro
+    branches: [ratownik-2.0-pro]
     paths:
       - '.github/workflows/cctvg-android-test.yml'
+      - 'buduj-apk.sh'
+      - 'cctvg/android/**'
 permissions:
   contents: read
 jobs:
@@ -17,10 +18,24 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
+      - uses: android-actions/setup-android@v3
       - name: Install Android SDK
-        run: sdkmanager "platforms;android-36" "build-tools;36.0.0"
-      - name: Build original CCTVG Android test APK
-        run: bash buduj-apk.sh cctvg
+        run: |
+          sdkmanager "platforms;android-36" "build-tools;36.0.0"
+          command -v zip
+          java -version
+      - name: Build Android test APK
+        shell: bash
+        run: |
+          set -o pipefail
+          mkdir -p wynik
+          bash -x buduj-apk.sh cctvg 2>&1 | tee wynik/build.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: Ratownik-build-diagnostics
+          path: wynik/build.log
+          if-no-files-found: warn
       - uses: actions/upload-artifact@v4
         with:
           name: Ratownik-2.0-PRO-Android-TEST
