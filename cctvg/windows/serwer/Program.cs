@@ -188,6 +188,13 @@ public class Program
 				case "/j":
 				case "/g":
 				case "/centrum":
+					if (text4 != "/centrum")
+					{
+						c.Response.Headers["Cache-Control"] = "no-store";
+						c.Response.Headers["Referrer-Policy"] = "no-referrer";
+						c.Response.Headers["X-Content-Type-Options"] = "nosniff";
+						c.Response.Headers["X-Frame-Options"] = "DENY";
+					}
 					flag = true;
 					break;
 				default:
@@ -597,6 +604,8 @@ public class Program
 					Id = invite.Id,
 					Expires = invite.Expires,
 					joinUrl = $"http://{value}:{httpPort}/j#{text5}",
+					secureJoinUrl = $"https://{value}:{tlsPort}/j#{text5}",
+					secureDownloadUrl = $"https://{value}:{tlsPort}/pobierz",
 					appLink = "sokol://join?" + text5
 				});
 			}
