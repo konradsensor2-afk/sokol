@@ -20,7 +20,7 @@ find "$T/cls" -name '*.class' > "$T/kl"
 if [ -n "${SOKOL_KEYSTORE:-}" ]; then
   O="$W/$A.apk"; "$BT/apksigner" sign --ks "$SOKOL_KEYSTORE" --ks-key-alias "$SOKOL_ALIAS" --ks-pass "file:$SOKOL_HASLO_PLIK" --out "$O" "$T/a.apk"
 else
-  K="$R/wynik/test.keystore"; [ -f "$K" ] || keytool -genkeypair -keystore "$K" -storepass testowy -alias test -keyalg RSA -keysize 2048 -validity 3650 -dname "CN=SOKOL TEST" 2>/dev/null
+  K="$R/wynik/test.keystore"; [ -f "$K" ] || keytool -genkeypair -keystore "$K" -storepass testowy -alias test -keyalg RSA -keysize 2048 -validity 3650 -dname "CN=Konrad Szewc - CCTVG,O=CCTVG,C=PL" 2>/dev/null
   O="$W/$A-TEST.apk"; "$BT/apksigner" sign --ks "$K" --ks-pass pass:testowy --out "$O" "$T/a.apk"
   echo "UWAGA: podpis testowy – ten plik nie zainstaluje się na wydanej wersji."
 fi
