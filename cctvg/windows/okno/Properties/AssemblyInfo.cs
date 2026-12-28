@@ -2,8 +2,8 @@ using System.Diagnostics;
 using System.Reflection;
 using System.Runtime.CompilerServices;
 
-[assembly: AssemblyTitle("Sokół CCTVG Command Center")]
-[assembly: AssemblyProduct("Sokół CCTVG")]
+[assembly: AssemblyTitle("Ratownicy Stalowa Wola 2.0 PRO")]
+[assembly: AssemblyProduct("Ratownicy Stalowa Wola 2.0 PRO")]
 [assembly: AssemblyCompany("CCTVG")]
-[assembly: AssemblyFileVersion("1.8.1.0")]
-[assembly: AssemblyVersion("1.8.1.0")]
+[assembly: AssemblyFileVersion("2.0.0.0")]
+[assembly: AssemblyVersion("2.0.0.0")]
