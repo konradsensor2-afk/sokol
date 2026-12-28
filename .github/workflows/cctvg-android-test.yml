@@ -1,7 +1,9 @@
-name: CCTVG Android test build
+name: Ratownik 2.0 PRO Android build
 on:
   workflow_dispatch:
   push:
+    branches:
+      - ratownik-2.0-pro
     paths:
       - '.github/workflows/cctvg-android-test.yml'
 permissions:
@@ -21,6 +23,6 @@ jobs:
         run: bash buduj-apk.sh cctvg
       - uses: actions/upload-artifact@v4
         with:
-          name: Sokol-CCTVG-Android-TEST
+          name: Ratownik-2.0-PRO-Android-TEST
           path: wynik/cctvg/cctvg-TEST.apk
           if-no-files-found: error
