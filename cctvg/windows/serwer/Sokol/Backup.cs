@@ -57,6 +57,10 @@ public class Backup
 			where x.Length == 2
 			select x).ToDictionary((string[] x) => x[0], (string[] x) => Uri.UnescapeDataString(x[1]));
 		Url = dictionary["u"].TrimEnd('/');
+		if (!Uri.TryCreate(Url, UriKind.Absolute, out var endpoint) || endpoint.Scheme != Uri.UriSchemeHttps || !string.IsNullOrEmpty(endpoint.UserInfo) || !string.IsNullOrEmpty(endpoint.Query) || !string.IsNullOrEmpty(endpoint.Fragment))
+		{
+			throw new FormatException("Serwer zapasowy wymaga poprawnego adresu HTTPS.");
+		}
 		Pin = dictionary["f"].ToLowerInvariant();
 		key = dictionary["k"];
 		http = Client(30);
@@ -69,6 +73,7 @@ public class Backup
 		{
 			ConnectTimeout = TimeSpan.FromSeconds(5L),
 			UseProxy = false,
+			AllowAutoRedirect = false,
 			SslOptions = 
 			{
 				RemoteCertificateValidationCallback = (object _, X509Certificate? c, X509Chain? _, SslPolicyErrors _) => c != null && Convert.ToHexString(SHA256.HashData(c.GetRawCertData())).Equals(Pin, StringComparison.OrdinalIgnoreCase)
