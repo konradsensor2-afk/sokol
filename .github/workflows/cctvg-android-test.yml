@@ -1,6 +1,9 @@
 name: CCTVG Android test build
 on:
   workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/cctvg-android-test.yml'
 permissions:
   contents: read
 jobs:
@@ -13,12 +16,10 @@ jobs:
           distribution: temurin
           java-version: '17'
       - name: Install Android SDK
-        run: |
-          sdkmanager "platforms;android-36" "build-tools;36.0.0"
+        run: sdkmanager "platforms;android-36" "build-tools;36.0.0"
       - name: Build original CCTVG Android test APK
         run: bash buduj-apk.sh cctvg
-      - name: Upload test APK
-        uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v4
         with:
           name: Sokol-CCTVG-Android-TEST
           path: wynik/cctvg/cctvg-TEST.apk
