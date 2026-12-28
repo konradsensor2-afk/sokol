@@ -1,0 +1,42 @@
+name: Ratownicy PRO test build
+on:
+  push:
+    branches: [ratownicy-2.0-pro]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  android:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: android-actions/setup-android@v3
+      - run: sdkmanager "platforms;android-36" "build-tools;36.0.0"
+      - run: bash buduj-apk.sh cctvg
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Ratownicy-Android-TEST
+          path: wynik/cctvg/cctvg-TEST.apk
+          if-no-files-found: error
+  windows-compile:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - run: dotnet build cctvg/windows/serwer -c Release -p:UseAppHost=false -o wynik/server
+      - run: dotnet build cctvg/windows/okno -c Release -p:PlatformTarget=x86 -o wynik/x86
+      - run: dotnet build cctvg/windows/okno -c Release -p:PlatformTarget=x64 -o wynik/x64
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Ratownicy-Windows-compiled-files-TEST
+          path: |
+            wynik/server/
+            wynik/x86/
+            wynik/x64/
+          if-no-files-found: error
