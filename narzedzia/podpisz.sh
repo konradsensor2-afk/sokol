@@ -2,7 +2,9 @@
 # Podpis cyfrowy programów Windows: „Adam Burdzy - wykonawca CCTVG”. Użycie: narzedzia/podpisz.sh plik.exe [plik.dll ...]
 # Klucz: katalog SOKOL_PODPIS (domyślnie ~/klucz-podpisu-sokol): podpis.key, podpis.crt. NIGDY w repozytorium ani w instalatorze.
 # Nowy klucz: narzedzia/podpisz.sh --nowy-klucz. To certyfikat własny, bez urzędu: Windows pokazuje nazwisko we właściwościach pliku, ale nie ufa mu sam z siebie.
-set -e; K=${SOKOL_PODPIS:-$HOME/klucz-podpisu-sokol}
+set -e
+if [ "${CCTVG_UNSIGNED_BUILD:-0}" = 1 ]; then echo "Unsigned Windows build; signing deferred"; exit 0; fi
+K=${SOKOL_PODPIS:-$HOME/klucz-podpisu-sokol}
 if [ "$1" = --nowy-klucz ]; then
   [ ! -e "$K/podpis.key" ] || { echo "Klucz już jest: $K"; exit 1; }
   umask 077; mkdir -p "$K"
