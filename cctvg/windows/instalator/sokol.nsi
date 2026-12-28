@@ -21,7 +21,7 @@ VIProductVersion "${WERSJA}.0"
 VIAddVersionKey /LANG=1045 "ProductName" "SOKÓŁ POSZUKIWACZ"
 VIAddVersionKey /LANG=1045 "FileDescription" "Instalator SOKÓŁ POSZUKIWACZ"
 VIAddVersionKey /LANG=1045 "FileVersion" "${WERSJA}.0"
-VIAddVersionKey /LANG=1045 "CompanyName" "Konrad Szewc - CCTVG"
+VIAddVersionKey /LANG=1045 "CompanyName" "Adam Burdzy / Konrad Szewc - CCTVG"
 VIAddVersionKey /LANG=1045 "LegalCopyright" "CCTVG"
 
 !define MUI_ICON "..\okno\app.ico"
@@ -92,7 +92,7 @@ Section "SOKÓŁ POSZUKIWACZ (wymagane)" S1
   WriteUninstaller "$INSTDIR\Odinstaluj.exe"
   WriteRegStr HKCU "${KLUCZ}" "DisplayName" "SOKÓŁ POSZUKIWACZ"
   WriteRegStr HKCU "${KLUCZ}" "DisplayVersion" "${WERSJA}"
-  WriteRegStr HKCU "${KLUCZ}" "Publisher" "Konrad Szewc - CCTVG"
+  WriteRegStr HKCU "${KLUCZ}" "Publisher" "Adam Burdzy / Konrad Szewc - CCTVG"
   WriteRegStr HKCU "${KLUCZ}" "InstallLocation" "$INSTDIR"
   WriteRegStr HKCU "${KLUCZ}" "DisplayIcon" "$INSTDIR\Sokol.exe"
   WriteRegStr HKCU "${KLUCZ}" "UninstallString" '"$INSTDIR\Odinstaluj.exe"'
