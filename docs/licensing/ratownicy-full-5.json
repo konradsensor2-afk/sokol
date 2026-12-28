@@ -1,0 +1,12 @@
+{
+  "product": "RSW2",
+  "edition": "FULL",
+  "validity": "PERPETUAL",
+  "windowsSeats": 5,
+  "androidParticipants": 90,
+  "offlineAfterActivation": true,
+  "activationStatus": "pending",
+  "enforcement": "not implemented",
+  "identifierStorage": "external private issuer registry",
+  "safety": "Never interrupt active mission or SOS"
+}
