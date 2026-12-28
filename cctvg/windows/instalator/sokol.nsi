@@ -1,4 +1,4 @@
-; Instalator SOKÓŁ CCTVG dla Windows. Te same foldery i wpisy co w 1.4.2, więc zastępuje starą wersję, a dane akcji zostają.
+; Instalator SOKÓŁ POSZUKIWACZ dla Windows. Te same foldery i wpisy co w 1.4.2, więc zastępuje starą wersję, a dane akcji zostają.
 ; Buduje: buduj-windows.sh (makensis -DWERSJA=... -DPLIKI=folder -DWYNIK=plik.exe)
 Unicode true
 SetCompressor /SOLID lzma
@@ -11,17 +11,17 @@ RequestExecutionLevel user
 !include WordFunc.nsh
 !define PROGRAMY "$LOCALAPPDATA\Programs\CCTVG Programy"
 !define KLUCZ "Software\Microsoft\Windows\CurrentVersion\Uninstall\SokolCCTVG"
-Name "SOKÓŁ CCTVG ${WERSJA}"
+Name "SOKÓŁ POSZUKIWACZ ${WERSJA}"
 OutFile "${WYNIK}"
 !uninstfinalize '"../../../narzedzia/podpisz.sh" "%1"' = 0
 InstallDir "$LOCALAPPDATA\Programs\SokolCCTVG"
 InstallDirRegKey HKCU "${KLUCZ}" "InstallLocation"
 ManifestDPIAware true
 VIProductVersion "${WERSJA}.0"
-VIAddVersionKey /LANG=1045 "ProductName" "SOKÓŁ CCTVG"
-VIAddVersionKey /LANG=1045 "FileDescription" "Instalator SOKÓŁ CCTVG"
+VIAddVersionKey /LANG=1045 "ProductName" "SOKÓŁ POSZUKIWACZ"
+VIAddVersionKey /LANG=1045 "FileDescription" "Instalator SOKÓŁ POSZUKIWACZ"
 VIAddVersionKey /LANG=1045 "FileVersion" "${WERSJA}.0"
-VIAddVersionKey /LANG=1045 "CompanyName" "CCTVG"
+VIAddVersionKey /LANG=1045 "CompanyName" "Konrad Szewc - CCTVG"
 VIAddVersionKey /LANG=1045 "LegalCopyright" "CCTVG"
 
 !define MUI_ICON "..\okno\app.ico"
@@ -30,12 +30,12 @@ VIAddVersionKey /LANG=1045 "LegalCopyright" "CCTVG"
 !define MUI_UNWELCOMEFINISHPAGE_BITMAP "bok.bmp"
 !define MUI_HEADERIMAGE
 !define MUI_HEADERIMAGE_BITMAP "naglowek.bmp"
-!define MUI_WELCOMEPAGE_TITLE "Instalacja SOKÓŁ CCTVG ${WERSJA}"
+!define MUI_WELCOMEPAGE_TITLE "Instalacja SOKÓŁ POSZUKIWACZ ${WERSJA}"
 !define MUI_WELCOMEPAGE_TEXT "Kreator zainstaluje centrum dowodzenia akcją poszukiwawczą: program z mapą, serwer dla telefonów i aplikację na Androida do pobrania kodem QR.$\r$\n$\r$\nJeśli masz starszą wersję, zostanie zastąpiona. Dane akcji i konta członków zostają.$\r$\n$\r$\nNie aktualizuj w trakcie akcji.$\r$\n$\r$\nNaciśnij Dalej."
 !define MUI_FINISHPAGE_TITLE "Gotowe"
 !define MUI_FINISHPAGE_TEXT "Przy pierwszym uruchomieniu SOKÓŁ zapyta o pobranie składnika Microsoftu. To jednorazowe i wymaga internetu.$\r$\n$\r$\nNowe przyciski nad mapą: Rozkazy, Służby, Pogoda, Raport."
 !define MUI_FINISHPAGE_RUN "$INSTDIR\Sokol.exe"
-!define MUI_FINISHPAGE_RUN_TEXT "Uruchom SOKÓŁ CCTVG"
+!define MUI_FINISHPAGE_RUN_TEXT "Uruchom SOKÓŁ POSZUKIWACZ"
 !insertmacro MUI_PAGE_WELCOME
 !insertmacro MUI_PAGE_COMPONENTS
 !insertmacro MUI_PAGE_DIRECTORY
@@ -53,7 +53,7 @@ Function ${U}CzyDziala
   System::Call 'kernel32::OpenMutex(i 0x100000, i 0, t "SokolCCTVG_CommandCenter") p .r0'
   ${If} $0 P<> 0
     System::Call 'kernel32::CloseHandle(p r0)'
-    MessageBox MB_RETRYCANCEL|MB_ICONEXCLAMATION "SOKÓŁ CCTVG jest uruchomiony. Zamknij program i naciśnij Ponów próbę." /SD IDCANCEL IDRETRY ponow
+    MessageBox MB_RETRYCANCEL|MB_ICONEXCLAMATION "SOKÓŁ POSZUKIWACZ jest uruchomiony. Zamknij program i naciśnij Ponów próbę." /SD IDCANCEL IDRETRY ponow
     SetErrorLevel 2
     Abort
   ${EndIf}
@@ -64,7 +64,7 @@ FunctionEnd
 
 Function .onInit
   ${IfNot} ${AtLeastWin10}
-    MessageBox MB_OK|MB_ICONSTOP "SOKÓŁ CCTVG wymaga systemu Windows 10 lub 11." /SD IDOK
+    MessageBox MB_OK|MB_ICONSTOP "SOKÓŁ POSZUKIWACZ wymaga systemu Windows 10 lub 11." /SD IDOK
     Abort
   ${EndIf}
   Call CzyDziala
@@ -78,7 +78,7 @@ Function un.onInit
   Call un.CzyDziala
 FunctionEnd
 
-Section "SOKÓŁ CCTVG (wymagane)" S1
+Section "SOKÓŁ POSZUKIWACZ (wymagane)" S1
   SectionIn RO
   ; stare pliki programu; dane akcji są w innym folderze ($LOCALAPPDATA\SokolCCTVG) i nikt ich tu nie rusza
   RMDir /r "$INSTDIR\web\assets"
@@ -87,12 +87,12 @@ Section "SOKÓŁ CCTVG (wymagane)" S1
   File /r "${PLIKI}/*"
   SetOutPath "$INSTDIR"
   ${If} $Aktualizacja = 0
-    CreateShortCut "$SMPROGRAMS\Sokół CCTVG.lnk" "$INSTDIR\Sokol.exe"
+    CreateShortCut "$SMPROGRAMS\Sokół Poszukiwacz.lnk" "$INSTDIR\Sokol.exe"
   ${EndIf}
   WriteUninstaller "$INSTDIR\Odinstaluj.exe"
-  WriteRegStr HKCU "${KLUCZ}" "DisplayName" "SOKÓŁ CCTVG"
+  WriteRegStr HKCU "${KLUCZ}" "DisplayName" "SOKÓŁ POSZUKIWACZ"
   WriteRegStr HKCU "${KLUCZ}" "DisplayVersion" "${WERSJA}"
-  WriteRegStr HKCU "${KLUCZ}" "Publisher" "CCTVG"
+  WriteRegStr HKCU "${KLUCZ}" "Publisher" "Konrad Szewc - CCTVG"
   WriteRegStr HKCU "${KLUCZ}" "InstallLocation" "$INSTDIR"
   WriteRegStr HKCU "${KLUCZ}" "DisplayIcon" "$INSTDIR\Sokol.exe"
   WriteRegStr HKCU "${KLUCZ}" "UninstallString" '"$INSTDIR\Odinstaluj.exe"'
@@ -134,7 +134,7 @@ SectionEnd
 
 Section "Skrót na pulpicie" S3
   ${If} $Aktualizacja = 0
-    CreateShortCut "$DESKTOP\SOKÓŁ CCTVG.lnk" "$INSTDIR\Sokol.exe"
+    CreateShortCut "$DESKTOP\SOKÓŁ POSZUKIWACZ.lnk" "$INSTDIR\Sokol.exe"
   ${EndIf}
 SectionEnd
 
@@ -180,7 +180,9 @@ Section "Uninstall"
   Delete "$INSTDIR\Odinstaluj.exe"
   RMDir "$INSTDIR"
   Delete "$SMPROGRAMS\Sokół CCTVG.lnk"
-  ; CCTVG Programy zostaje, bo mogą z niego korzystać inne programy CCTVG
   Delete "$DESKTOP\SOKÓŁ CCTVG.lnk"
+  Delete "$SMPROGRAMS\Sokół Poszukiwacz.lnk"
+  ; CCTVG Programy zostaje, bo mogą z niego korzystać inne programy CCTVG
+  Delete "$DESKTOP\SOKÓŁ POSZUKIWACZ.lnk"
   DeleteRegKey HKCU "${KLUCZ}"
 SectionEnd
