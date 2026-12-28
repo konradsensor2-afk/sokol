@@ -11,15 +11,15 @@ RequestExecutionLevel user
 !include WordFunc.nsh
 !define PROGRAMY "$LOCALAPPDATA\Programs\CCTVG Programy"
 !define KLUCZ "Software\Microsoft\Windows\CurrentVersion\Uninstall\SokolCCTVG"
-Name "SOKÓŁ CCTVG ${WERSJA}"
+Name "RATOWNICY STALOWA WOLA PRO ${WERSJA}"
 OutFile "${WYNIK}"
 !uninstfinalize '"../../../narzedzia/podpisz.sh" "%1"' = 0
 InstallDir "$LOCALAPPDATA\Programs\SokolCCTVG"
 InstallDirRegKey HKCU "${KLUCZ}" "InstallLocation"
 ManifestDPIAware true
 VIProductVersion "${WERSJA}.0"
-VIAddVersionKey /LANG=1045 "ProductName" "SOKÓŁ CCTVG"
-VIAddVersionKey /LANG=1045 "FileDescription" "Instalator SOKÓŁ CCTVG"
+VIAddVersionKey /LANG=1045 "ProductName" "RATOWNICY STALOWA WOLA PRO"
+VIAddVersionKey /LANG=1045 "FileDescription" "Instalator RATOWNICY STALOWA WOLA PRO"
 VIAddVersionKey /LANG=1045 "FileVersion" "${WERSJA}.0"
 VIAddVersionKey /LANG=1045 "CompanyName" "CCTVG"
 VIAddVersionKey /LANG=1045 "LegalCopyright" "CCTVG"
@@ -30,12 +30,12 @@ VIAddVersionKey /LANG=1045 "LegalCopyright" "CCTVG"
 !define MUI_UNWELCOMEFINISHPAGE_BITMAP "bok.bmp"
 !define MUI_HEADERIMAGE
 !define MUI_HEADERIMAGE_BITMAP "naglowek.bmp"
-!define MUI_WELCOMEPAGE_TITLE "Instalacja SOKÓŁ CCTVG ${WERSJA}"
+!define MUI_WELCOMEPAGE_TITLE "Ratownicy Stalowa Wola PRO ${WERSJA}"
 !define MUI_WELCOMEPAGE_TEXT "Kreator zainstaluje centrum dowodzenia akcją poszukiwawczą: program z mapą, serwer dla telefonów i aplikację na Androida do pobrania kodem QR.$\r$\n$\r$\nJeśli masz starszą wersję, zostanie zastąpiona. Dane akcji i konta członków zostają.$\r$\n$\r$\nNie aktualizuj w trakcie akcji.$\r$\n$\r$\nNaciśnij Dalej."
-!define MUI_FINISHPAGE_TITLE "Gotowe"
-!define MUI_FINISHPAGE_TEXT "Przy pierwszym uruchomieniu SOKÓŁ zapyta o pobranie składnika Microsoftu. To jednorazowe i wymaga internetu.$\r$\n$\r$\nNowe przyciski nad mapą: Rozkazy, Służby, Pogoda, Raport."
+!define MUI_FINISHPAGE_TITLE "Centrum dowodzenia — instalacja zakończona"
+!define MUI_FINISHPAGE_TEXT "Przy pierwszym uruchomieniu SOKÓŁ zapyta o pobranie składnika Microsoftu. To jednorazowe i wymaga internetu.$\r$\n$\r$\nPrzed rozpoczęciem akcji sprawdź połączenie telefonów i dostępność map."
 !define MUI_FINISHPAGE_RUN "$INSTDIR\Sokol.exe"
-!define MUI_FINISHPAGE_RUN_TEXT "Uruchom SOKÓŁ CCTVG"
+!define MUI_FINISHPAGE_RUN_TEXT "Uruchom centrum dowodzenia"
 !insertmacro MUI_PAGE_WELCOME
 !insertmacro MUI_PAGE_COMPONENTS
 !insertmacro MUI_PAGE_DIRECTORY
@@ -90,7 +90,7 @@ Section "SOKÓŁ CCTVG (wymagane)" S1
     CreateShortCut "$SMPROGRAMS\Sokół CCTVG.lnk" "$INSTDIR\Sokol.exe"
   ${EndIf}
   WriteUninstaller "$INSTDIR\Odinstaluj.exe"
-  WriteRegStr HKCU "${KLUCZ}" "DisplayName" "SOKÓŁ CCTVG"
+  WriteRegStr HKCU "${KLUCZ}" "DisplayName" "RATOWNICY STALOWA WOLA PRO by CCTVG"
   WriteRegStr HKCU "${KLUCZ}" "DisplayVersion" "${WERSJA}"
   WriteRegStr HKCU "${KLUCZ}" "Publisher" "CCTVG"
   WriteRegStr HKCU "${KLUCZ}" "InstallLocation" "$INSTDIR"
