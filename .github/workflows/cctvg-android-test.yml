@@ -6,6 +6,7 @@ on:
       - '.github/workflows/cctvg-android-test.yml'
       - 'cctvg/android/**'
       - 'buduj-apk.sh'
+      - 'buduj-windows.sh'
 permissions:
   contents: read
 jobs:
@@ -21,6 +22,10 @@ jobs:
         run: sdkmanager "platforms;android-36" "build-tools;36.0.0"
       - name: Build original CCTVG Android test APK
         run: bash buduj-apk.sh cctvg
+      - name: Verify APK signature and checksum
+        run: |
+          "$ANDROID_HOME/build-tools/36.0.0/apksigner" verify --verbose --print-certs wynik/cctvg/cctvg-TEST.apk
+          sha256sum wynik/cctvg/cctvg-TEST.apk
       - uses: actions/upload-artifact@v4
         with:
           name: Sokol-CCTVG-Android-TEST
