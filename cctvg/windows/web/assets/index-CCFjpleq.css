@@ -2,3 +2,6 @@
 
 /* Ratownik 2.0 PRO – high resolution visual layer */
 :root:not([data-m=dzien]):not([data-m=kontrast]){--g:#141d24;--pn:#1c2933;--pn2:#263845;--ln:#435b6b;--in:#101a22;--ink:#f1f5f8;--mut:#b8c8d2;--s:#ffd080;--o:#344e60;--k:#526e80}.top{background:linear-gradient(145deg,#344d60,#182630)}.b,.li,.box,.opb{border-radius:8px}.nav button:focus-visible,.b:focus-visible{outline:3px solid var(--s);outline-offset:-3px}.bd{scrollbar-gutter:stable}.brand b{font-size:clamp(18px,1.3vw,26px)}@media(min-width:1800px){:root{font-size:17px}.nav button{font-size:15px}.b{min-height:42px}.pn>header h2{font-size:19px}}@media(min-width:3000px){:root{font-size:20px}.nav button{font-size:17px}.b{min-height:48px}.pn>header h2{font-size:22px}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+/* Rescue red / graphite */
+:root:not([data-m=dzien]):not([data-m=kontrast]){--g:#10151a;--pn:#171e25;--pn2:#222b34;--ln:#52606b;--in:#0e1318;--ink:#f5f7fa;--mut:#c2cbd3;--s:#ff8c8c;--o:#78151c;--k:#bd3039}.top{background:linear-gradient(#29333d,#12181e)}.nav .on{background:linear-gradient(#c72d36,#791019)}.b:not(.red):not(.go):not(.on):not(.ghost){background:linear-gradient(#39444e,#1c252d)}
