@@ -1,0 +1,47 @@
+name: CCTVG Windows x86 test installer
+on:
+  workflow_dispatch:
+  push:
+    branches: ['security/1.8.2-cctvg']
+    paths:
+      - '.github/workflows/cctvg-windows-test.yml'
+      - 'cctvg/windows/**'
+      - 'buduj-windows.sh'
+permissions:
+  contents: read
+jobs:
+  windows-x86:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: android-actions/setup-android@v3
+        with:
+          packages: 'platform-tools platforms;android-36 build-tools;36.0.0'
+      - name: Install build dependencies
+        run: sudo apt-get update && sudo apt-get install -y nsis osslsigncode p7zip-full
+      - name: Create ephemeral TEST-only signing certificate
+        run: |
+          umask 077
+          mkdir -p "$RUNNER_TEMP/sokol-test-signing"
+          openssl req -x509 -newkey rsa:3072 -sha256 -nodes -days 7 -subj "/CN=SOKOL CI TEST ONLY" -addext "basicConstraints=critical,CA:FALSE" -addext "keyUsage=critical,digitalSignature" -addext "extendedKeyUsage=critical,codeSigning" -keyout "$RUNNER_TEMP/sokol-test-signing/podpis.key" -out "$RUNNER_TEMP/sokol-test-signing/podpis.crt"
+          echo "SOKOL_PODPIS=$RUNNER_TEMP/sokol-test-signing" >> "$GITHUB_ENV"
+      - name: Build original Windows installer
+        run: bash buduj-windows.sh instalator
+      - name: Hash test installer
+        run: |
+          cd wynik/windows
+          sha256sum ./*.exe > SHA256.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Sokol-CCTVG-Windows-x86-TEST
+          path: |
+            wynik/windows/*.exe
+            wynik/windows/SHA256.txt
+          if-no-files-found: error
