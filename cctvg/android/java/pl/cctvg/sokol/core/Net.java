@@ -39,11 +39,16 @@ public class Net {
     public static byte[] all(InputStream inputStream) throws IOException {
         ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
         byte[] bArr = new byte[8192];
+        final int maxResponseBytes = 32 * 1024 * 1024;
         while (true) {
             int read = inputStream.read(bArr);
             if (read <= 0) {
                 inputStream.close();
                 return byteArrayOutputStream.toByteArray();
+            }
+            if (read > maxResponseBytes - byteArrayOutputStream.size()) {
+                inputStream.close();
+                throw new IOException("Odpowiedź serwera przekracza limit 32 MiB");
             }
             byteArrayOutputStream.write(bArr, 0, read);
         }
