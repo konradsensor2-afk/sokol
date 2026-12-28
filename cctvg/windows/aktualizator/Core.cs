@@ -178,16 +178,19 @@ namespace Cctvg
     {
         public static bool Otworz(Stream we, Stream wy, byte[] klucz)
         {
+            if (klucz == null || klucz.Length != 64 || !we.CanSeek) return false;
             long tresc = we.Length - 48; if (tresc < 16 || tresc % 16 != 0) return false;
             byte[] ke = new byte[32], km = new byte[32], b = new byte[131072], iv = new byte[16]; Array.Copy(klucz, 0, ke, 0, 32); Array.Copy(klucz, 32, km, 0, 32); int n;
             using (HMACSHA256 h = new HMACSHA256(km))
             {
                 long zost = we.Length - 32; we.Position = 0;
                 while (zost > 0 && (n = we.Read(b, 0, (int)Math.Min(zost, b.Length))) > 0) { h.TransformBlock(b, 0, n, null, 0); zost -= n; }
+                if (zost != 0) return false;
                 h.TransformFinalBlock(b, 0, 0); byte[] ma = new byte[32]; int g = 0; while (g < 32 && (n = we.Read(ma, g, 32 - g)) > 0) g += n;
                 int rozne = g ^ 32; for (int i = 0; i < 32; i++) rozne |= ma[i] ^ h.Hash[i]; if (rozne != 0) return false; // najpierw podpis, potem odszyfrowanie
             }
             we.Position = 0; int m = 0; while (m < 16 && (n = we.Read(iv, m, 16 - m)) > 0) m += n;
+            if (m != 16) return false;
             using (AesCryptoServiceProvider a = new AesCryptoServiceProvider { KeySize = 256, Mode = CipherMode.CBC, Padding = PaddingMode.PKCS7 }) using (ICryptoTransform d = a.CreateDecryptor(ke, iv))
             {
                 byte[] o = new byte[b.Length + 16]; long zost = tresc; m = 0;
@@ -214,6 +217,7 @@ namespace Cctvg
         static HttpWebRequest Req(string url, int ms)
         {
             HttpWebRequest r = (HttpWebRequest)WebRequest.Create(url);
+            r.AllowAutoRedirect = false;
             r.UserAgent = "CCTVG-Programy/" + App.Version; r.Timeout = ms; r.ReadWriteTimeout = 30000;
             r.CachePolicy = new System.Net.Cache.RequestCachePolicy(System.Net.Cache.RequestCacheLevel.NoCacheNoStore);
             return r;
