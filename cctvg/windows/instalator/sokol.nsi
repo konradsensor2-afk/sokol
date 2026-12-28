@@ -145,7 +145,7 @@ Section "-Uprawnienia"
     StrCpy $1 'start "" /wait "$INSTDIR\Sokol.exe" --zarejestruj'
     ${If} ${SectionIsSelected} ${S2}
       DetailPrint "Zapora Windows: zgoda dla telefonów w tej samej sieci (porty 5090 i 5443)"
-      StrCpy $1 '$1 & netsh advfirewall firewall delete rule name="SOKOL CCTVG" & netsh advfirewall firewall add rule name="SOKOL CCTVG" dir=in action=allow protocol=TCP localport=5090,5443 remoteip=localsubnet profile=any'
+      StrCpy $1 '$1 & netsh advfirewall firewall delete rule name="SOKOL CCTVG" & netsh advfirewall firewall add rule name="SOKOL CCTVG" dir=in action=allow protocol=TCP localport=5090,5443 remoteip=localsubnet profile=private,domain'
     ${EndIf}
     ClearErrors
     ExecShellWait "runas" "$SYSDIR\cmd.exe" '/s /c "$1"' SW_HIDE
