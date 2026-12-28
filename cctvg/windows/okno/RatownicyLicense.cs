@@ -6,9 +6,10 @@ using System.Text;
 // Never call this as a gate for SOS or ongoing mission recovery.
 internal static class RatownicyLicense
 {
-    internal static bool Verify(string token, RSAParameters trustedKey, out string licenseId)
+    internal static bool Verify(string token, RSAParameters trustedKey, out string licenseId, out int windowsSeats)
     {
         licenseId = null;
+        windowsSeats = 0;
         if (string.IsNullOrEmpty(token) || token.Length > 8192) return false;
         try
         {
@@ -23,9 +24,11 @@ internal static class RatownicyLicense
                 if (rsa.KeySize < 2048 || !rsa.VerifyData(payload, CryptoConfig.MapNameToOID("SHA256"), signature)) return false;
             }
             string[] fields = new UTF8Encoding(false, true).GetString(payload).Split('|');
-            if (fields.Length != 4 || fields[0] != "RSW2" || fields[1] != "FULL" || fields[2] != "PERPETUAL") return false;
+            if (fields.Length != 6 || fields[0] != "RSW2" || fields[1] != "FULL" || fields[2] != "PERPETUAL") return false;
             Guid id;
             if (!Guid.TryParseExact(fields[3], "D", out id) || id == Guid.Empty) return false;
+            if (fields[4] != "5" || fields[5] != "RSW2-7K9M-X4TP-8N6R-W3CZ") return false;
+            windowsSeats = 5;
             licenseId = id.ToString("D");
             return true;
         }
