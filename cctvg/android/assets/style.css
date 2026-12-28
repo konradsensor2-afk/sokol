@@ -112,3 +112,6 @@ main{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,48%);grid-tem
 @media(orientation:portrait) and (max-height:600px){#mapbox{min-height:110px}.act{display:flex;flex-direction:column}.act>*{flex:none}.row3{order:-1;margin:0 0 8px}}
 #toast{pointer-events:none}
 @media(orientation:landscape) and (max-height:520px){#formtag{max-width:calc(100% - 150px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}
+
+/* Ratownik 2.0 PRO – responsive rescue interface */
+header{background:linear-gradient(145deg,#293b49,#14212c);border-bottom-color:#617b8b}header>div:not(.st){min-width:0}header i{letter-spacing:.7px;font-size:10px}header b{font-size:clamp(16px,4.8vw,23px)}.st{flex-shrink:0}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #ffd36b;outline-offset:2px}button:not(.sos):not(.gold):not(.go):not(.on){border-radius:10px}button.go{color:#111b10}.box{border-radius:14px;box-shadow:0 8px 24px #0005}.row3 button{min-height:64px}.mtools button{min-height:46px}.act{padding-bottom:max(12px,env(safe-area-inset-bottom))}@media(min-width:700px) and (min-height:600px){.box{max-width:680px}.row3 button{font-size:18px}.info{font-size:15px}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
