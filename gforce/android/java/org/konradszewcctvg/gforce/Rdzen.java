@@ -50,6 +50,7 @@ public class Rdzen {
     private static final int MAX_PLIK = 15728640;
     private JSONArray adresy;
     private JSONObject akcja;
+    private volatile JSONObject apk = new JSONObject();
     private volatile HttpsURLConnection czeka;
     private volatile boolean dziala;
     private SSLSocketFactory fabryka;
@@ -65,6 +66,15 @@ public class Rdzen {
     private int nieudane;
     private volatile String odcisk;
     private volatile long ostatnio;
+    /** Ostatni znak życia ze sztabu: dowolna odebrana porcja danych, także w trakcie wolnego pobierania. */
+    private volatile long znakNs = System.nanoTime();
+    /** Ostatnia porcja danych z długiego odbioru. */
+    private volatile long odbiorNs = System.nanoTime();
+    private volatile String czekaUrl = "";
+    private volatile boolean czekaZapas;
+    private volatile Thread proba;
+    private Thread odbiorca;
+    private Thread nadawca;
     private final File pliki;
     private volatile int pokolenie;
     private volatile boolean polaczony;
@@ -221,6 +231,10 @@ public class Rdzen {
     }
 
     static byte[] czytaj(InputStream inputStream, int i) throws IOException {
+        return czytaj(inputStream, i, null);
+    }
+
+    private static byte[] czytaj(InputStream inputStream, int i, Runnable znak) throws IOException {
         ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
         byte[] bArr = new byte[16384];
         do {
@@ -229,6 +243,9 @@ public class Rdzen {
                 return byteArrayOutputStream.toByteArray();
             }
             byteArrayOutputStream.write(bArr, 0, read);
+            if (znak != null) {
+                znak.run();
+            }
         } while (byteArrayOutputStream.size() <= i);
         throw new IOException("Za duża odpowiedź.");
     }
@@ -323,12 +340,14 @@ public class Rdzen {
         return sSLSocketFactory;
     }
 
-    private void lacze(boolean z, String str) {
+    private synchronized void lacze(boolean z, String str) {
         boolean z2 = (this.polaczony == z && this.blad.equals(str)) ? false : true;
         this.polaczony = z;
         this.blad = str;
         if (z) {
             this.ostatnio = System.currentTimeMillis();
+            this.znakNs = System.nanoTime();
+            this.odbiorNs = this.znakNs;
         }
         if (z2) {
             this.sl.zmiana();
@@ -424,6 +443,7 @@ public class Rdzen {
                 this.pv = jSONObject.getLong("pv");
                 this.ja = jSONObject.getJSONObject("me");
                 this.kamera = jSONObject.optBoolean("cam");
+                this.apk = obj(jSONObject, "apk");
                 this.roznica = jSONObject.getLong("now") - System.currentTimeMillis();
                 if (optBoolean) {
                     this.poz.clear();
@@ -483,10 +503,12 @@ public class Rdzen {
                 }
                 if (!this.polaczony) {
                     zadanie("GET", "/t/ping", null, null, 9000);
+                    if (!this.dziala || nr != this.pokolenie) return;
                     lacze(true, "");
                     this.nieudane = 0;
                 }
-                Odp odp = zadanie("GET", str, null, null, 75000);
+                // sztab odpowiada najpóźniej co 45 s, nawet gdy nic się nie dzieje
+                Odp odp = zadanie("GET", str, null, null, 60000);
                 JSONObject o = new JSONObject(odp.tekst());
                 if (odp.kod == 401) {
                     o.put("st", "brak");
@@ -998,6 +1020,30 @@ public class Rdzen {
         return zadanie.b;
     }
 
+    /** Pobiera ze sztabu nowszą aplikację i sprawdza sumę. Podpis i tak sprawdza jeszcze sam Android. */
+    public byte[] nowaAplikacja() throws IOException {
+        JSONObject a = this.apk;
+        if (a.optInt("kod") <= 0) {
+            throw new IOException("Sztab nie ma nowszej aplikacji.");
+        }
+        Odp odp = zadanie("GET", "/t/apk", null, null, 60000);
+        if (odp.kod != 200) {
+            throw new IOException("Sztab nie wydał aplikacji. Spróbuj za chwilę.");
+        }
+        try {
+            StringBuilder s = new StringBuilder();
+            for (byte b : MessageDigest.getInstance("SHA-256").digest(odp.b)) {
+                s.append(String.format("%02x", b & 255));
+            }
+            if (odp.b.length != a.optInt("bajty") || !s.toString().equals(a.optString("sha256"))) {
+                throw new IOException("Plik pobrał się z błędem. Spróbuj jeszcze raz.");
+            }
+        } catch (NoSuchAlgorithmException e) {
+            throw new IllegalStateException(e);
+        }
+        return odp.b;
+    }
+
     public File plikLokalny(String str) throws IOException {
         if (str.matches("[A-Za-z0-9_-]{8,40}")) {
             return new File(this.pliki, str);
@@ -1021,6 +1067,103 @@ public class Rdzen {
             przerwij();
         }
         obudz();
+    }
+
+    private void znak(boolean odbior) {
+        long t = System.nanoTime();
+        this.znakNs = t;
+        if (odbior) {
+            this.odbiorNs = t;
+        }
+    }
+
+    private boolean pilnowac() {
+        return this.dziala && maKonto() && ("ok".equals(this.st) || "czeka".equals(this.st));
+    }
+
+    /** Zmiana sieci unieważnia stary długi odbiór; nie usuwa konta, kolejki ani adresów. */
+    public synchronized void zmienionoSiec() {
+        if (!pilnowac()) return;
+        lacze(false, "Zmiana sieci. Sprawdzam połączenie.");
+        siec();
+    }
+
+    /** Wywoływane co 10 s przez istniejącą usługę działającą w tle. */
+    public synchronized void kontrolujLacze() {
+        if (!pilnowac()) return;
+        boolean zyje = this.odbiorca != null && this.odbiorca.isAlive();
+        long teraz = System.nanoTime();
+        StraznikPolaczenia.Decyzja d = StraznikPolaczenia.ocen(true, this.polaczony, zyje, (teraz - this.odbiorNs) / 1000000L, (teraz - this.znakNs) / 1000000L);
+        if (d == StraznikPolaczenia.Decyzja.WZNOW) {
+            zerwane("Wznawiam odbiór.");
+        } else if (d == StraznikPolaczenia.Decyzja.ODSWIEZ) {
+            zerwane("Sztab nie odpowiada. Ponawiam połączenie.");
+        } else if (d == StraznikPolaczenia.Decyzja.SPRAWDZ) {
+            sprobuj(this.pokolenie);
+        }
+        // Martwy wątek można uruchomić ponownie; żywego nie duplikujemy.
+        uruchomWatki(this.pokolenie);
+    }
+
+    private void zerwane(String powod) {
+        lacze(false, powod);
+        siec();
+    }
+
+    /** Pyta sztab w osobnym wątku tą samą drogą, którą idzie odbiór. Dwie nieudane próby = łącze padło po cichu. */
+    private void sprobuj(final int nr) {
+        final HttpsURLConnection odbior = this.czeka;
+        final String url = this.czekaUrl;
+        final boolean zapas = this.czekaZapas;
+        if (odbior == null || (this.proba != null && this.proba.isAlive())) return;
+        Thread t = new Thread(() -> {
+            final long od = System.nanoTime();
+            for (int i = 0; i < 2; i++) {
+                if (odpowiada(url, zapas)) {
+                    znak(false);
+                    return;
+                }
+            }
+            synchronized (Rdzen.this) {
+                // w międzyczasie odbiór mógł się sam odnowić albo coś nadeszło
+                if (nr == this.pokolenie && pilnowac() && this.polaczony && this.czeka == odbior && this.znakNs - od < 0) {
+                    zerwane("Sztab nie odpowiada. Ponawiam połączenie.");
+                }
+            }
+        }, "gf-proba");
+        this.proba = t;
+        t.start();
+    }
+
+    private boolean odpowiada(String url, boolean zapas) {
+        HttpsURLConnection c = null;
+        try {
+            c = (HttpsURLConnection) this.otwieracz.otworz(new URL(url + "/t/ping"), zapas);
+            if (c == null) return false;
+            JSONArray lista = this.adresy;
+            boolean ca = false;
+            for (int i = 0; i < lista.length(); i++) {
+                JSONObject a = lista.optJSONObject(i);
+                if (a != null && url.equals(a.optString("url"))) ca = a.optBoolean("ca");
+            }
+            if (!ca) {
+                c.setSSLSocketFactory(zOdciskiem());
+                c.setHostnameVerifier(KAZDA);
+            }
+            c.setInstanceFollowRedirects(false);
+            c.setUseCaches(false);
+            c.setConnectTimeout(StraznikPolaczenia.PROBA_MS);
+            c.setReadTimeout(StraznikPolaczenia.PROBA_MS);
+            c.setRequestProperty("Authorization", "Bearer " + this.id + "." + this.klucz);
+            if (c.getResponseCode() != 200) return false;
+            try (InputStream we = c.getInputStream()) {
+                czytaj(we, 65536);
+            }
+            return true;
+        } catch (IOException | RuntimeException e) {
+            if (c != null) c.disconnect();
+            return false;
+        }
     }
 
     public String sprawdz(JSONObject zapr) {
@@ -1070,7 +1213,7 @@ public class Rdzen {
                     jSONArray.put(it.next());
                 }
                 JSONObject optJSONObject = this.adresy.length() > 0 ? this.adresy.optJSONObject(this.ktory % this.adresy.length()) : null;
-                jSONObject = new JSONObject().put("st", this.st).put("me", this.ja).put("id", this.id).put("act", this.akcja).put("teams", this.zespoly).put("mates", this.koledzy).put("pos", jSONArray).put("n", this.n).put("ofs", this.roznica).put("cam", this.kamera).put("q", new JSONArray(kolejka)).put("link", new JSONObject().put("ok", this.polaczony).put("err", this.blad).put("last", this.ostatnio).put("adr", optJSONObject == null ? "" : optJSONObject.optString("url")).put("ile", this.adresy.length()));
+                jSONObject = new JSONObject().put("st", this.st).put("me", this.ja).put("id", this.id).put("act", this.akcja).put("teams", this.zespoly).put("mates", this.koledzy).put("pos", jSONArray).put("n", this.n).put("ofs", this.roznica).put("cam", this.kamera).put("apk", this.apk).put("q", new JSONArray(kolejka)).put("link", new JSONObject().put("ok", this.polaczony).put("err", this.blad).put("last", this.ostatnio).put("adr", optJSONObject == null ? "" : optJSONObject.optString("url")).put("ile", this.adresy.length()).put("straznik", pilnowac()));
             } catch (JSONException e) {
                 jSONObject = new JSONObject();
             }
@@ -1082,30 +1225,35 @@ public class Rdzen {
         return this.st;
     }
 
-    public synchronized void start() {
-        if (!this.dziala && maKonto()) {
-            this.dziala = true;
-            this.pv = 0L;
-            this.rv = 0L;
-            final int i = this.pokolenie + 1;
-            this.pokolenie = i;
-            new Thread(new Runnable() { // from class: org.konradszewcctvg.gforce.Rdzen.3
-                @Override // java.lang.Runnable
-                public void run() {
-                    Rdzen.this.odbieraj(i);
-                }
-            }, "gf-odbior").start();
-            new Thread(new Runnable() { // from class: org.konradszewcctvg.gforce.Rdzen.4
-                @Override // java.lang.Runnable
-                public void run() {
-                    Rdzen.this.nadawaj(i);
-                }
-            }, "gf-nadawanie").start();
+    private void uruchomWatki(final int nr) {
+        if (this.odbiorca == null || !this.odbiorca.isAlive()) {
+            this.odbiorca = new Thread(() -> odbieraj(nr), "gf-odbior");
+            this.odbiorca.start();
+        }
+        if (this.nadawca == null || !this.nadawca.isAlive()) {
+            this.nadawca = new Thread(() -> nadawaj(nr), "gf-nadawanie");
+            this.nadawca.start();
         }
     }
 
-    public void stop() {
+    public synchronized void start() {
+        if (!this.dziala && maKonto()) {
+            this.dziala = true;
+            this.polaczony = false;
+            this.znakNs = System.nanoTime();
+            this.odbiorNs = this.znakNs;
+            this.pv = 0L;
+            this.rv = 0L;
+            this.pokolenie++;
+            this.odbiorca = null;
+            this.nadawca = null;
+            uruchomWatki(this.pokolenie);
+        }
+    }
+
+    public synchronized void stop() {
         this.dziala = false;
+        this.polaczony = false;
         przerwij();
         obudz();
     }
@@ -1164,6 +1312,8 @@ public class Rdzen {
                         c.setRequestProperty("Authorization", "Bearer " + this.id + "." + this.klucz);
                     }
                     if (startsWith) {
+                        this.czekaUrl = adres.optString("url");
+                        this.czekaZapas = droga == 1;
                         this.czeka = c;
                     }
                     if (bArr != null) {
@@ -1182,7 +1332,7 @@ public class Rdzen {
                     odp.kod = c.getResponseCode();
                     odp.typ = c.getContentType();
                     InputStream we = odp.kod < 400 ? c.getInputStream() : c.getErrorStream();
-                    odp.b = we == null ? new byte[0] : czytaj(we, str2.startsWith("/t/file") ? MAX_PLIK : 33554432);
+                    odp.b = we == null ? new byte[0] : czytaj(we, str2.startsWith("/t/file") ? MAX_PLIK : 33554432, () -> znak(startsWith));
                     if (we != null) {
                         we.close();
                     }

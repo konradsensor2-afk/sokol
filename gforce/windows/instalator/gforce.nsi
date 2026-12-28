@@ -5,15 +5,16 @@ SetCompressor /SOLID lzma
 RequestExecutionLevel admin
 !include LogicLib.nsh
 !include WinVer.nsh
+!include x64.nsh
 !include FileFunc.nsh
-Name "SOKÓŁ G-Force ${WERSJA}"
-Caption "SOKÓŁ G-Force ${WERSJA}: instalator"
+Name "Sokół G-Force V12"
+Caption "Sokół G-Force V12: instalator"
 OutFile "${WYNIK}"
 Icon "..\usluga\app.ico"
 ManifestDPIAware true
 VIProductVersion "${WERSJA}.0"
-VIAddVersionKey /LANG=1045 "ProductName" "SOKÓŁ G-Force"
-VIAddVersionKey /LANG=1045 "FileDescription" "Instalator SOKÓŁ G-Force"
+VIAddVersionKey /LANG=1045 "ProductName" "Sokół G-Force V12"
+VIAddVersionKey /LANG=1045 "FileDescription" "Instalator Sokół G-Force V12"
 VIAddVersionKey /LANG=1045 "FileVersion" "${WERSJA}.0"
 VIAddVersionKey /LANG=1045 "CompanyName" "CCTVG Konrad Szewc"
 VIAddVersionKey /LANG=1045 "LegalCopyright" "© 2026 CCTVG Konrad Szewc"
@@ -32,6 +33,13 @@ Function .onInit
     SetErrorLevel 2
     Quit
   ${EndIf}
+!ifdef BITY64
+  ${IfNot} ${RunningX64}
+    MessageBox MB_OK|MB_ICONSTOP "Ten instalator jest dla 64-bitowego Windows 10 lub 11. Na tym komputerze potrzebna jest wersja 32-bitowa." /SD IDOK
+    SetErrorLevel 2
+    Quit
+  ${EndIf}
+!endif
   ${GetParameters} $0
   ClearErrors
   ${GetOptions} $0 "--cicho" $1
@@ -53,7 +61,7 @@ Section
   DetailPrint "Rozpakowuję pliki…"
   ClearErrors
   SetOutPath "$PLUGINSDIR\pakiet"
-  File /r "${PLIKI}/*"
+  File /r "${PLIKI}\*"
   ${If} ${Errors}
     MessageBox MB_OK|MB_ICONSTOP "Nie udało się rozpakować plików. Potrzeba około 1 GB wolnego miejsca na dysku systemowym." /SD IDOK
     SetErrorLevel 2

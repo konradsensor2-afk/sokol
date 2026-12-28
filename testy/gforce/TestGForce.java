@@ -36,7 +36,7 @@ public class TestGForce {
     }
     // ---------- zastępczy sztab ----------
     static class Sztab {
-        final Map<String, JSONObject> ev = new ConcurrentHashMap<>(); final Map<String, Long> kiedy = new ConcurrentHashMap<>(); final Set<String> pliki = ConcurrentHashMap.newKeySet(); final Set<Long> poz = ConcurrentHashMap.newKeySet(); final Set<String> miejsca = ConcurrentHashMap.newKeySet(); volatile int zle; volatile boolean odrzuc; HttpsServer s; volatile long zegar;
+        final Map<String, JSONObject> ev = new ConcurrentHashMap<>(); final Map<String, Long> kiedy = new ConcurrentHashMap<>(); final Set<String> pliki = ConcurrentHashMap.newKeySet(); final Set<Long> poz = ConcurrentHashMap.newKeySet(); final Set<String> miejsca = ConcurrentHashMap.newKeySet(); volatile int zle; volatile boolean odrzuc; HttpsServer s; volatile long zegar; volatile int dlugo = 1500, ping;
         Sztab(SSLContext c) throws Exception {
             s = HttpsServer.create(new InetSocketAddress("127.0.0.1", 0), 50); s.setHttpsConfigurator(new HttpsConfigurator(c)); s.setExecutor(Executors.newCachedThreadPool(r -> { Thread t = new Thread(r); t.setDaemon(true); return t; }));
             s.createContext("/t/", x -> { try { obsluz(x); } catch (Throwable t) { x.close(); } }); s.start();
@@ -44,8 +44,8 @@ public class TestGForce {
         void odp(HttpExchange x, int kod, JSONObject o) throws IOException { byte[] b = o.toString().getBytes(StandardCharsets.UTF_8); x.getResponseHeaders().set("Content-Type", "application/json"); x.sendResponseHeaders(kod, b.length); x.getResponseBody().write(b); x.close(); }
         void obsluz(HttpExchange x) throws Exception {
             String p = x.getRequestURI().getPath(); byte[] b = x.getRequestBody().readAllBytes(); long now = System.currentTimeMillis() + zegar;
-            if (p.equals("/t/join")) odp(x, 200, new JSONObject().put("id", "d1").put("key", "k1")); else if (p.equals("/t/ping")) odp(x, 200, new JSONObject().put("ok", 1));
-            else if (p.equals("/t/sync")) { Thread.sleep(x.getRequestURI().getQuery().contains("rv=0") ? 0 : 1500); odp(x, 200, new JSONObject().put("st", "ok").put("ev", new JSONArray()).put("act", new JSONObject().put("id", "a1")).put("n", 1).put("rv", 1).put("pv", 1).put("me", new JSONObject().put("call", "T1")).put("now", now)); }
+            if (p.equals("/t/join")) odp(x, 200, new JSONObject().put("id", "d1").put("key", "k1")); else if (p.equals("/t/ping")) { ping++; odp(x, 200, new JSONObject().put("ok", 1)); }
+            else if (p.equals("/t/sync")) { Thread.sleep(x.getRequestURI().getQuery().contains("rv=0") ? 0 : dlugo); odp(x, 200, new JSONObject().put("st", "ok").put("ev", new JSONArray()).put("act", new JSONObject().put("id", "a1")).put("n", 1).put("rv", 1).put("pv", 1).put("me", new JSONObject().put("call", "T1")).put("now", now)); }
             else if (p.startsWith("/t/file/")) { pliki.add(p.substring(8)); odp(x, 200, new JSONObject().put("ok", 1)); }
             else if (p.equals("/t/ev")) {
                 JSONObject o = new JSONObject(new String(b, StandardCharsets.UTF_8)), res = new JSONObject(); JSONArray e = o.getJSONArray("ev"), q = o.getJSONArray("pos");

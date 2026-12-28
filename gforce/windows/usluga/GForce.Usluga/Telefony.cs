@@ -986,6 +986,10 @@ public sealed class Telefony(Rdzen r, Dowodzenie d, Siec siec, string dane, Kont
 		dictionary["me"] = value;
 		dictionary["now"] = T;
 		dictionary["cam"] = kam.Wlaczona;
+		if (Aplikacja.Opis() is { } apk)
+		{
+			dictionary["apk"] = apk;
+		}
 		Dictionary<string, object> dictionary2 = dictionary;
 		if (num2 != rv)
 		{
@@ -1142,6 +1146,13 @@ public sealed class Telefony(Rdzen r, Dowodzenie d, Siec siec, string dane, Kont
 		if (text == "share")
 		{
 			return "";
+		}
+		NfcSztabu.WynikOdczytu nfc = null;
+		if (text == "nfc")
+		{
+			nfc = NfcSztabu.Odczyt(b, kto, id, e, czas);
+			// W lobby odczyt również zostaje w rejestrze; ponowna dostawa nie dubluje go.
+			if (!nfc.Nowy || o == null || b.Jeden("SELECT woperacji FROM telefony WHERE id=?", t.Id).N("woperacji") != 1) return "";
 		}
 		if (o == null)
 		{
@@ -1313,9 +1324,11 @@ public sealed class Telefony(Rdzen r, Dowodzenie d, Siec siec, string dane, Kont
 		case "nfc":
 			Meld("NFC", new Dictionary<string, string>
 			{
-				["znacznik"] = e.T("tag", 60),
-				["tresc"] = e.T("text", 200, wymagane: false, null, wiele: true)
-			}, (e.T("tag", 60) + " " + e.T("text", 200)).Trim());
+				["znacznik"] = nfc.Uid,
+				["tresc"] = e.T("text", 200, wymagane: false, null, wiele: true),
+				["stan"] = nfc.Stan,
+				["nazwa"] = nfc.Nazwa
+			}, (nfc.Uid + " " + nfc.Stan + " " + nfc.Nazwa).Trim());
 			break;
 		case "sitrep":
 		{

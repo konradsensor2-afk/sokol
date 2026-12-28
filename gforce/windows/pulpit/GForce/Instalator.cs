@@ -118,7 +118,7 @@ public sealed class Instalator : Grid
 		border.SetResourceReference(Border.BackgroundProperty, "Tlo0");
 		Children.Add(border);
 		StackPanel stackPanel = U.Poziom(new Sokol(120.0).Kol("Tekst").M(0.0, 0.0, 24.0).Srodek(), U.Pion(U.Poziom(U.N("SOKÓŁ ", 46.0), U.N("G-FORCE", 46.0, "Bursztyn")), U.T("SZTAB DOWODZENIA", 19.0, "Mut", gruby: true)).Srodek());
-		Grid e = U.Siatka("auto,*,auto", null, stackPanel, null, U.Pion(U.T(usuwanie ? "ODINSTALOWANIE" : "INSTALATOR", 17.0, "Mut", gruby: true, zawin: false).Poz(HorizontalAlignment.Right), U.Mono("WERSJA " + App.Wersja, 15.0, "Mut").Poz(HorizontalAlignment.Right)).Srodek());
+		Grid e = U.Siatka("auto,*,auto", null, stackPanel, null, U.Pion(U.T(usuwanie ? "ODINSTALOWANIE" : "INSTALATOR", 17.0, "Mut", gruby: true, zawin: false).Poz(HorizontalAlignment.Right), U.Mono("V12  •  WERSJA " + App.Wersja, 15.0, "Mut").Poz(HorizontalAlignment.Right)).Srodek());
 		Grid grid = new Grid
 		{
 			Children = 
@@ -141,8 +141,27 @@ public sealed class Instalator : Grid
 		}
 		else
 		{
-			Rodzaj1();
+			Witaj();
 		}
+	}
+
+	private void Witaj()
+	{
+		StackPanel l = U.Pion();
+		foreach (var (i, t, o) in new (string, string, string)[4] { ("mapa", "Mapa, ludzie i rozkazy", "Wszystko na jednym ekranie sztabu"), ("telefon", "Telefony zespołu", "Aplikacja, SOS i Strażnik Połączenia"), ("logistyka", "Magazyn i apteczki", "Terminy, przeglądy, wydania"), ("dziennik", "Raport i odtwarzanie", "Wydruk i protokół dla służb") })
+		{
+			l.Children.Add(U.Siatka("auto,*", null, new Ikona(i, 34.0).Kol("Bursztyn").M(0.0, 0.0, 16.0), U.Pion(U.T(t, 19.0, "Tekst", gruby: true), U.T(o, 16.0, "Mut")).Srodek()).M(0.0, 0.0, 0.0, 18.0));
+		}
+		Ekran(0, "Witaj w Sokół G-Force V12", "Sztab dowodzenia dla zespołów poszukiwawczych i ratowniczych.", U.Siatka("1.45*,36,1*", null, new PokazZdjec(Materialy.Pakiet), null, l.Srodek()), Anuluj(), U.P("Film", "start", () =>
+		{
+			Materialy.Otworz(Materialy.Pakiet, "film.html");
+		}), U.P("Zdjęcia", "foto", () =>
+		{
+			Materialy.Otworz(Materialy.Pakiet, "index.html");
+		}), U.P("Certyfikat", "tarcza", () =>
+		{
+			Materialy.Otworz(Materialy.Pakiet, "Certyfikat.pdf");
+		}), Dalej("Zaczynamy", Rodzaj1));
 	}
 
 	private void Ekran(int nr, string tytul, string opis, UIElement e, params UIElement[] guziki)
@@ -401,7 +420,7 @@ public sealed class Instalator : Grid
 	{
 		Pracuje = true;
 		string[] nz = Silnik.Kroki(rola);
-		TextBlock proc = U.N("0%", 74.0, "Bursztyn");
+		Radar radar = new Radar(nz.Length);
 		Pasek pas = new Pasek();
 		(ContentControl i, TextBlock t)[] wi = nz.Select((string t) => (i: new ContentControl(), t: U.T(t, 20.0, "Mut", gruby: true))).ToArray();
 		StackPanel stackPanel = U.Pion();
@@ -412,7 +431,7 @@ public sealed class Instalator : Grid
 			stackPanel.Children.Add(U.Siatka("44,*", null, contentControl, e.Srodek()).M(0.0, 0.0, 0.0, 16.0));
 		}
 		St(0, 0.0);
-		Ekran(2, (byla.wersja != null) ? "Aktualizuję" : "Instaluję", "Nie wyłączaj komputera. To potrwa kilka minut.", U.Pion(U.Siatka("auto,30,*", null, proc, null, pas.Srodek()).M(0.0, 0.0, 0.0, 30.0), stackPanel));
+		Ekran(2, (byla.wersja != null) ? "Aktualizuję" : "Instaluję", "Nie wyłączaj komputera. To potrwa kilka minut.", U.Pion(U.Siatka("auto,34,1*,24,1.35*", null, radar.Srodek(), null, stackPanel.Srodek(), null, new PokazZdjec(Materialy.Pakiet)), pas.M(0.0, 18.0, 0.0, 0.0)));
 		Silnik s = new Silnik(rola, folder, pulpit);
 		long ost = 0L;
 		s.Postep = (int k, double p) =>
@@ -487,7 +506,7 @@ public sealed class Instalator : Grid
 				item.Content = e2.Kol(k2).Poz(HorizontalAlignment.Left);
 				wi[i].t.Kol((i <= k) ? "Tekst" : "Mut");
 			}
-			proc.Text = $"{p * 100.0:F0}%";
+			radar.Ustaw(k, p);
 			pas.Ile = p;
 		}
 	}
@@ -540,9 +559,15 @@ public sealed class Instalator : Grid
 			W("sztab", "Program zainstalowany", "Sam znajdzie serwer sztabu w Twojej sieci.");
 			W("osoba", "Załóż konto", "Zaczniesz pracę, gdy sztab je zatwierdzi.");
 		}
-		CheckBox c = U.Ptak("Uruchom SOKÓŁ G-Force", v: true);
+		CheckBox c = U.Ptak("Uruchom Sokół G-Force V12", v: true);
 		c.FontSize = 18.0;
-		Ekran(Nazwy.Length - 1, "Gotowe", null, U.Pion(l, c), Dalej("Zakończ", () =>
+		Ekran(Nazwy.Length - 1, "Gotowe", null, U.Pion(l, c), U.P("Film instruktażowy", "start", () =>
+		{
+			Materialy.Otworz(Materialy.Zainstalowane(folder), "film.html");
+		}), U.P("Zdjęcia i certyfikat", "foto", () =>
+		{
+			Materialy.Otworz(Materialy.Zainstalowane(folder), "index.html");
+		}), Dalej("Zakończ", () =>
 		{
 			if (c.IsChecked == true)
 			{

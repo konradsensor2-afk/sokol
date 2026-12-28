@@ -38,6 +38,14 @@ public sealed class Serwer : IDisposable
 
 	private readonly Zapisy zap;
 
+	private readonly Dwuskladnikowe dwa;
+
+	private readonly Diagnostyka diag;
+
+	private readonly Magazyn mag;
+
+	private readonly Odtworz odt;
+
 	private readonly Siec siec;
 
 	private readonly Zapas zapas;
@@ -97,7 +105,9 @@ public sealed class Serwer : IDisposable
 		tozsamosc = Tozsamosc(dane);
 		string publiczny = Klucz();
 		Nadania nad = new Nadania(r, publiczny);
-		Konta k = new Konta(r);
+		dwa = new Dwuskladnikowe(r);
+		mag = new Magazyn(r);
+		Konta k = new Konta(r, dwa);
 		Dowodzenie d1 = new Dowodzenie(r);
 		Lobby lob = new Lobby(r, d1);
 		zap = new Zapisy(r, dane, text);
@@ -106,12 +116,14 @@ public sealed class Serwer : IDisposable
 		siec = new Siec(dane);
 		Telefony tel = new Telefony(r, d1, siec, dane, k);
 		zapas = new Zapas(r, siec, zap, k, dane);
+		diag = new Diagnostyka(r, siec, zap, dane, Wersja);
 		slu = new Sluzby(r, d1, siec, dane);
 		zro = new Zrodla(r, siec);
 		radio = new RadioSztabu(r, d1, Path.Combine(dane, "klucze", "radio.json"));
 		tel.Radio = (d1.Radio = radio);
 		straz = new StrazSztabu(r, d1, Path.Combine(dane, "klucze"));
 		raport = new Raport(r, d1, tel);
+		odt = new Odtworz(r, d1);
 		radio.Start();
 		Zrodla.Sprzatnij();
 		if (siec.Certyfikat != null && !Wolny(siec.U.Port))
@@ -421,6 +433,9 @@ public sealed class Serwer : IDisposable
 			JsonElement e3 = El(await Cialo(800000L));
 			return await Task.Run(() => t.Przyjmij(q, e3));
 		}
+		case "GET apk":
+			t.Wymagaj(q);
+			return (200, await Task.Run(() => Aplikacja.Bajty()));
 		case "GET file":
 			if (p.Length > 2)
 			{
@@ -674,6 +689,7 @@ public sealed class Serwer : IDisposable
 							serwery = siec.Wszystkie(),
 							odcisk = siec.Odcisk,
 							tuserwer = !zdalne,
+							magazyn = mag.Skrot(kto),
 							serwer = zapas.Stan(kto.Admin && !zdalne)
 						};
 						return Scal(array);
@@ -736,6 +752,26 @@ public sealed class Serwer : IDisposable
 						"zadanie" => d.Zadanie(kto, e), 
 						_ => throw new Blad(404, "Nieznana czynność."), 
 					};
+				case "GET przekazanie":
+					return raport.Przekazania(kto, text2);
+				case "POST przekazanie":
+					return raport.Przekaz(kto, text2, e);
+				case "GET odtworz":
+					return odt.Strona(kto, text2);
+				case "GET ocena":
+					return odt.Pokaz(kto, text2);
+				case "POST ocena":
+					return odt.Ocen(kto, text2, e);
+				case "GET magazyn":
+					return text2 == null ? mag.Lista(kto) : mag.Historia(kto, text2);
+				case "POST magazyn":
+					return mag.Rob(kto, text2, text3, e);
+				case "GET dwa":
+					return dwa.Stan(kto);
+				case "POST dwa":
+					return dwa.Rob(kto, text2, e);
+				case "GET diagnostyka":
+					return diag.Raport(kto);
 				case "GET zapisy":
 					return zap.Lista(kto);
 				case "POST zapisy":
@@ -778,6 +814,10 @@ public sealed class Serwer : IDisposable
 					return straz.Rob(kto, text2, text3, e);
 				case "GET raport":
 					return raport.Zrob(kto, text2);
+				case "GET nfc":
+					return NfcSztabu.Lista(r, kto);
+				case "POST nfc":
+					return NfcSztabu.Rob(r, kto, text2, e);
 				case "GET radio":
 					return radio.Stan(kto);
 				case "POST radio":

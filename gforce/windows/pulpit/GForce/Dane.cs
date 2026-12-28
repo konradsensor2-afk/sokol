@@ -28,6 +28,8 @@ public class Dane
 
 	public bool tuserwer { get; set; }
 
+	public MagSkrot magazyn { get; set; }
+
 	public SerwerD serwer { get; set; }
 
 	public List<LobD> lobby { get; set; } = new List<LobD>();

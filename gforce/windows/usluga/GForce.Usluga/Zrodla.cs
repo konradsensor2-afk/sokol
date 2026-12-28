@@ -42,7 +42,7 @@ public sealed class Zrodla(Rdzen r, Siec siec) : IDisposable
 
 	private volatile bool koniec;
 
-	public static readonly string[] Rodzaje = new string[6] { "dron", "gopro", "termowizja", "noktowizor", "kamera", "inne" };
+	public static readonly string[] Rodzaje = new string[7] { "dron", "gopro", "termowizja", "noktowizor", "kamera", "bluetooth", "inne" };
 
 	public static string Program
 	{
@@ -112,7 +112,7 @@ public sealed class Zrodla(Rdzen r, Siec siec) : IDisposable
 			{
 				if (sp == "usb" && a == "")
 				{
-					throw new Blad(400, "Wybierz urządzenie USB.");
+					throw new Blad(400, "Wybierz urządzenie wideo udostępnione przez Windows.");
 				}
 				if (sp == "rtmp")
 				{

@@ -32,6 +32,8 @@ public class Osoba
 
 	public int super { get; set; }
 
+	public int dwa { get; set; }
+
 	public long wersja { get; set; }
 
 	public long utworzono { get; set; }

@@ -1,0 +1,30 @@
+# Tylko ręcznie (Actions, Run workflow), bo konto GitHub ma teraz zablokowane minuty.
+# Sprawdza, czy sztab G-Force kompiluje się i działa na prawdziwym Windows. Nie robi instalatora i niczego nie wydaje.
+name: G-Force Windows
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: gforce-windows-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  buduj:
+    runs-on: windows-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+      - name: Serwer
+        run: dotnet publish gforce/windows/usluga -c Release -o wynik/usluga
+      - name: Okna sztabu
+        run: dotnet publish gforce/windows/pulpit -c Release -o wynik/pulpit
+      - name: Testy serwera na Windows
+        shell: bash
+        run: |
+          cp gforce/windows/lib/sqlite3.dll wynik/usluga/
+          zle=0
+          for t in magazyn bezpieczenstwo serwer; do node "testy/$t-gforce.test.js" "$PWD/wynik/usluga/SokolGForce.Usluga.exe" || zle=1; done
+          exit $zle

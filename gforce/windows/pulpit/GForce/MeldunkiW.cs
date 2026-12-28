@@ -47,10 +47,12 @@ public sealed class MeldunkiW : Widok
 			("medyczne", "Środki medyczne"),
 			("potrzeby", "Najpilniejsze potrzeby")
 		}),
-		["NFC"] = ("Odczyt znacznika NFC", new (string, string)[2]
+		["NFC"] = ("Odczyt znacznika NFC", new (string, string)[4]
 		{
 			("znacznik", "Znacznik"),
-			("tresc", "Treść")
+			("tresc", "Treść"),
+			("stan", "Status w rejestrze"),
+			("nazwa", "Nazwa przypisana")
 		}),
 		["RAPORT"] = ("Raport z działań", new (string, string)[4]
 		{

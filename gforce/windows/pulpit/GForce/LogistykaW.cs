@@ -42,6 +42,12 @@ public sealed class LogistykaW : Widok
 	public override void Odswiez()
 	{
 		s.Children.Clear();
+		if (Widok.D.Dowodzi)
+		{
+			MagSkrot m = Widok.D.magazyn;
+			bool pilne = m != null && m.pilne > 0;
+			s.Children.Add(U.Siatka("auto,*", null, U.P("Magazyn, pojazdy, apteczki", "logistyka", MagazynW.Pokaz, Rodzaj.Glowny), U.T(m == null ? "" : (pilne ? $"Pilne: {m.pilne}. " : "") + ((m.uwagi > 0) ? $"Do sprawdzenia: {m.uwagi}." : (pilne ? "" : "Terminy i stany w porządku.")), 16.0, pilne ? "Czerwony" : ((m != null && m.uwagi > 0) ? "Bursztyn" : "Mut"), gruby: true).M(14.0).Srodek()).M(0.0, 0.0, 0.0, 14.0));
+		}
 		if (Widok.D.jednostki.Count == 0)
 		{
 			s.Children.Add(U.T("Najpierw dodaj formacje w zakładce Formacje.", 16.0, "Mut"));

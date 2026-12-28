@@ -149,7 +149,7 @@ public sealed class DziennikW : Widok
 			}
 			children2.Add(W(czas2, "Bursztyn", kryptonim, rodzaj + text + (string)obj2, Wyn(item2.Misja)));
 			string idOp = item2.id;
-			children2.Add(U.Pa("Raport", "plik", () => Raport(idOp)).Poz(HorizontalAlignment.Left).M(164.0, 0.0, 0.0, 8.0));
+			children2.Add(U.Zawin(U.Pa("Raport", "plik", () => Raport(idOp)), item2.start.HasValue ? U.Pa("Przekaż służbom", "tarcza", () => PrzekazW.Pokaz(idOp, kryptonim)) : null, item2.start.HasValue ? U.Pa("Odtwórz przebieg", "prawo", () => Zapisz("odtworz/" + idOp, "Przebieg", "Zapisano. Odtwarzacz otworzy się w przeglądarce. Plik zawiera nazwy i pozycje ludzi, więc udostępniaj go ostrożnie.")) : null, item2.start.HasValue ? U.Pa("Wyniki i ocena", "ok", () => OcenaW.Pokaz(idOp, kryptonim)) : null).M(164.0, 0.0, 0.0, 8.0));
 		}
 		if (Widok.D.archiwum.Count == 0)
 		{
@@ -158,15 +158,23 @@ public sealed class DziennikW : Widok
 	}
 
 	/// <summary>Zapisuje raport i otwiera go w przeglądarce. Tam: Drukuj, Zapisz jako PDF.</summary>
-	private static async Task Raport(string id)
+	private static Task Raport(string id) => Zapisz("raport/" + id, "Raport", "Raport zapisany. W przeglądarce kliknij „Drukuj albo zapisz PDF”.");
+
+	private static async Task Zapisz(string skad, string opis, string gotowe)
 	{
-		JsonElement r = await Klient.Api("raport/" + id);
-		SaveFileDialog z = new SaveFileDialog { FileName = r.GetProperty("nazwa").GetString(), Filter = "Raport|*.html" };
-		if (z.ShowDialog() != true) return;
+		Zachowaj(await Klient.Api(skad), opis, gotowe);
+	}
+
+	/// <summary>Zapisuje stronę z serwera i otwiera ją w przeglądarce. Zwraca false, gdy człowiek zrezygnował.</summary>
+	public static bool Zachowaj(JsonElement r, string opis, string gotowe)
+	{
+		SaveFileDialog z = new SaveFileDialog { FileName = r.GetProperty("nazwa").GetString(), Filter = opis + "|*.html" };
+		if (z.ShowDialog() != true) return false;
 		try { File.WriteAllText(z.FileName, r.GetProperty("html").GetString(), new UTF8Encoding(encoderShouldEmitUTF8Identifier: true)); }
-		catch (Exception e) when (e is IOException || e is UnauthorizedAccessException) { throw new BladApi(500, "Nie udało się zapisać raportu: " + e.Message); }
-		Okno.Ja.Komunikat("Raport zapisany. W przeglądarce wybierz Drukuj, potem Zapisz jako PDF.");
+		catch (Exception e) when (e is IOException || e is UnauthorizedAccessException) { throw new BladApi(500, "Nie udało się zapisać pliku: " + e.Message); }
+		Okno.Ja.Komunikat(gotowe);
 		try { Process.Start(new ProcessStartInfo(z.FileName) { UseShellExecute = true }); } catch (System.ComponentModel.Win32Exception) { }
+		return true;
 	}
 
 	private void Zapisz()

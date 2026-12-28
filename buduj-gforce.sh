@@ -10,7 +10,8 @@ for k in pulpit usluga; do dotnet publish $W/$k -c Release -o $B/$k > $B/$k.txt 
 dotnet build cctvg/windows/aktualizator -c Release -o wynik/windows/aktualizator 2>&1 | grep -E ' error ' | sort -u || true
 # pliki wspólne biorą się z pulpitu: tam WindowsBase.dll jest pełny, w usłudze tylko odsyłacz
 cp -r $B/usluga/. $P/; cp -r $B/pulpit/. $P/; rm -f $P/web.config $P/*.pdb
-cp $W/lib/* $W/LICENCJE.txt $P/; cp "$APK" $P/SOKOL-G-FORCE.apk
+cp $W/lib/* $W/LICENCJE.txt $P/; cp "$APK" $P/SOKOL-G-FORCE.apk; cp "${APK%.apk}.json" $P/SOKOL-G-FORCE.json # opis: po nim telefony poznają nowszą wersję
+cp -r $W/materialy $P/ # film, zdjęcia, certyfikat
 mkdir -p $P/aktualizator; cp "wynik/windows/aktualizator/CCTVG Programy.exe" cctvg/windows/aktualizator/zespol.json $P/aktualizator/
 python3 -I narzedzia/pe32.py $P SokolGForce.exe SokolGForce.Usluga.exe
 # podpis dopiero po pe32.py, bo ono zmienia nagłówek programów

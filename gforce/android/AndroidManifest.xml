@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    android:versionCode="8"
-    android:versionName="1.4.1"
+    android:versionCode="12"
+    android:versionName="12.0.0"
     android:installLocation="internalOnly"
     android:compileSdkVersion="36"
     android:compileSdkVersionCodename="16"
@@ -41,6 +41,7 @@
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>
     <uses-permission android:name="android.permission.USE_FULL_SCREEN_INTENT"/>
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES"/>
     <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS"/>
     <uses-feature
         android:name="android.hardware.camera"
@@ -70,7 +71,7 @@
     </queries>
     <application
         android:theme="@style/Motyw"
-        android:label="SOKÓŁ G-FORCE"
+        android:label="Sokół G-Force V12"
         android:icon="@mipmap/ikona"
         android:allowBackup="false"
         android:supportsRtl="false"

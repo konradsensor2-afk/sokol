@@ -6,7 +6,7 @@ using System.Text.RegularExpressions;
 
 namespace GForce.Usluga;
 
-public sealed class Konta(Rdzen r)
+public sealed class Konta(Rdzen r, Dwuskladnikowe dwa)
 {
 	private readonly Baza b = r.B;
 
@@ -341,6 +341,7 @@ public sealed class Konta(Rdzen r)
 			{
 				b.W("UPDATE konta SET stan='aktywne', wersja=wersja+1 WHERE id=?", wiersz.S("id"));
 			}
+			dwa.Usun(wiersz.S("id"));
 			r.Hist(wiersz.S("sztab"), null, "odzyskanie administratora", wiersz.S("id"), Rdzen.Nazwa(wiersz), "wydano kod", "potwierdzone przez administratora Windows");
 			r.Zmiana(wiersz.S("sztab"));
 			return r.NowyKod(wiersz.S("id"), "reset", 1);
@@ -441,6 +442,7 @@ public sealed class Konta(Rdzen r)
 				stan = text2
 			});
 		}
+		dwa.Sprawdz(k, e.Tajne("kod2"));
 		string token = b.Tx(() =>
 		{
 			string result = r.NowaSesja(k.S("id"), dev, nazwa, rodzaj);
@@ -846,6 +848,24 @@ public sealed class Konta(Rdzen r)
 				b.W("UPDATE konta SET haslo=?, stan='aktywne', wersja=wersja+1 WHERE id=?", Rdzen.Haszuj(e.Tajne("haslo")), id);
 				b.W("DELETE FROM sesje WHERE konto=? AND skrot<>?", id, kto.Sesja ?? "");
 				r.Hist(kto.Sztab, kto, "nowe hasło od administratora", id, Rdzen.Nazwa(wiersz), "wykonano");
+				break;
+			case "dwaoff":
+				// ratunek dla kogoś, kto zgubił telefon i kody zapasowe
+				Tylko(kto.Admin);
+				if (id == kto.Id)
+				{
+					throw new Blad(409, "Własny drugi składnik wyłączysz w swojej karcie.");
+				}
+				if (wiersz.N("super") == 1 && !kto.Super)
+				{
+					throw new Blad(403, "To konto może zmienić tylko administrator główny.");
+				}
+				if (dwa.Usun(id) == 0)
+				{
+					throw new Blad(409, "Ta osoba nie ma drugiego składnika.");
+				}
+				b.W("DELETE FROM sesje WHERE konto=?", id);
+				r.Hist(kto.Sztab, kto, "drugi składnik logowania", id, Rdzen.Nazwa(wiersz), "wyłączono przez administratora");
 				break;
 			case "usun":
 				if (!(text == "odrzucone") && !(text == "do aktywacji"))

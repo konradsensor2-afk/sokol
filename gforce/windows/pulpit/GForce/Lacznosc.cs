@@ -145,6 +145,7 @@ public sealed class Lacznosc : Widok
 				await Sprawdz();
 				Okno.Ja.Komunikat("Stan serwera zapisany.");
 			}, Rodzaj.Glowny).Poz(HorizontalAlignment.Left));
+			zp.Children.Add(U.Zawin(zap.wolno ? U.P("Zaszyfrowana kopia", "klodka", Szyfrowana) : null, U.Pa("Raport diagnostyczny", "dziennik", Diagnostyka)).M(0.0, 8.0));
 		}
 		if (zap.wolno)
 		{
@@ -172,18 +173,54 @@ public sealed class Lacznosc : Widok
 		}
 	}
 
+	private void Szyfrowana()
+	{
+		PasswordBox a = new PasswordBox
+		{
+			MaxLength = 128
+		};
+		PasswordBox b = new PasswordBox
+		{
+			MaxLength = 128
+		};
+		Okno.Ja.Dialog("Zaszyfrowana kopia", "klodka", U.Pion(U.T("Do wyniesienia na pendrive. Bez hasła nikt jej nie otworzy, my też nie, więc zapisz je w bezpiecznym miejscu. Kopia zawiera bazę: konta, operacje i ślady. Zdjęć i nagrań w niej nie ma.").M(0.0, 0.0, 0.0, 12.0), U.Pole("Hasło kopii (co najmniej 8 znaków)", a), U.Pole("Powtórz hasło", b), U.Zawin(U.Pa("Zrób kopię", "ok", async () =>
+		{
+			JsonElement w = await Klient.Api("zapisy/eksport", new
+			{
+				haslokopii = a.Password,
+				haslokopii2 = b.Password
+			});
+			Okno.Ja.ZamknijDialog();
+			Okno.Ja.Komunikat("Gotowe: " + Path.Combine(w.GetProperty("katalog").GetString(), w.GetProperty("nazwa").GetString()));
+			await Sprawdz();
+		}, Rodzaj.Glowny), U.P("Anuluj", null, Okno.Ja.ZamknijDialog))));
+	}
+
+	/// <summary>Raport najpierw widać w całości, dopiero potem można go skopiować albo zapisać.</summary>
+	private static async Task Diagnostyka()
+	{
+		JsonElement w = await Klient.Api("diagnostyka");
+		Okno.Ja.Dialog("Raport diagnostyczny", "dziennik", U.Pion(U.T("Możesz go wysłać osobie, która naprawia program. Nie ma w nim nazwisk, loginów, adresów, treści ani pozycji. Program sam nic nie wysyła.", 15.0, "Mut").M(0.0, 0.0, 0.0, 12.0), Start.Udostepnij(w.GetProperty("tekst").GetString(), w.GetProperty("nazwa").GetString())), 700.0);
+	}
+
 	private void Wczytaj(ZapD x)
 	{
+		bool szyfr = x.rodzaj == "zaszyfrowany";
+		PasswordBox hk = new PasswordBox
+		{
+			MaxLength = 128
+		};
 		PasswordBox h = new PasswordBox
 		{
 			MaxLength = 128
 		};
-		Okno.Ja.Dialog("Wczytać zapis serwera?", "alarm", U.Pion(U.T("Konta, formacje i operacje wrócą do stanu z " + Geo.Dhm(x.czas) + ". Wrócą też ówczesne hasła, a wszyscy zostaną wylogowani. Zawieszone konta i odłączone urządzenia zostaną zablokowane. Obecny stan zapisze się przed zmianą.").M(0.0, 0.0, 0.0, 14.0), U.Pole("Twoje hasło", h), U.Zawin(U.Pa("Wczytaj zapis", "alarm", async () =>
+		Okno.Ja.Dialog("Wczytać zapis serwera?", "alarm", U.Pion(U.T("Konta, formacje i operacje wrócą do stanu z " + Geo.Dhm(x.czas) + ". Wrócą też ówczesne hasła, a wszyscy zostaną wylogowani. Zawieszone konta i odłączone urządzenia zostaną zablokowane. Obecny stan zapisze się przed zmianą.").M(0.0, 0.0, 0.0, 14.0), U.Pole("Twoje hasło", h), szyfr ? U.Pole("Hasło kopii", hk) : null, U.Zawin(U.Pa("Wczytaj zapis", "alarm", async () =>
 		{
 			await Klient.Api("zapisy/wczytaj", new
 			{
 				nazwa = x.nazwa,
-				haslo = h.Password
+				haslo = h.Password,
+				haslokopii = szyfr ? hk.Password : null
 			});
 			Okno.Ja.PokazStart("Zapis serwera wczytany. Zaloguj się ponownie.");
 		}, Rodzaj.Grozny), U.P("Anuluj", null, Okno.Ja.ZamknijDialog))));
@@ -311,7 +348,7 @@ public sealed class Lacznosc : Widok
 		pl.Children.Clear();
 		if (Widok.D.Dowodzi)
 		{
-			pl.Children.Add(U.Zawin(U.P("Radio bez internetu (MeshCore)", "lacznosc", RadioW.Pokaz), U.P("Mapa na wyjazd", "mapa", StrazW.Wyjazd)).M(0.0, 0.0, 0.0, 12.0));
+			pl.Children.Add(U.Zawin(U.P("Radio bez internetu (MeshCore)", "lacznosc", RadioW.Pokaz), U.P("Krótkofalówki / CB — audio", "lacznosc", RadioAudioW.Pokaz), U.P("NFC — rejestr tagów", "telefon", NfcW.Pokaz), U.P("Starlink / Wi-Fi / anteny", "lacznosc", SprzetSieciW.Pokaz), U.P("Mapa na wyjazd", "mapa", StrazW.Wyjazd)).M(0.0, 0.0, 0.0, 12.0));
 		}
 		Dictionary<string, string> dictionary = Widok.D.operacja?.Rozkaz;
 		(string, string)[] array = new (string, string)[5]
