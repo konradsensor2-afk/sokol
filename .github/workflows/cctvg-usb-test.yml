@@ -17,17 +17,25 @@ jobs:
           github-token: ${{ github.token }}
           run-id: '52317679978'
           name: Sokol-CCTVG-Windows-x86-TEST
-          path: USB/Windows
+          path: USB/Windows-x86
       - uses: actions/download-artifact@v4
         with:
           github-token: ${{ github.token }}
           run-id: '52316142030'
           name: Sokol-CCTVG-Android-TEST
           path: USB/Android
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: '52318346532'
+          name: Sokol-CCTVG-Windows-x64-TEST
+          path: USB/Windows-x64
       - name: Prepare test distribution
         run: |
-          printf '%s\n' 'SOKÓŁ POSZUKIWACZ - CCTVG' 'Adam Burdzy / Konrad Szewc - CCTVG' 'PAKIET TESTOWY. Android pochodzi z wcześniejszej kompilacji.' 'Brak natywnego x64, końcowego skanu AV i podpisanego protokołu. Nie jest to wydanie produkcyjne.' > USB/README.txt
-          (cd USB && find Windows Android -type f -print0 | sort -z | xargs -0 sha256sum > SHA256.txt)
+          printf '%s\n' 'SOKÓŁ POSZUKIWACZ - CCTVG' 'Adam Burdzy / Konrad Szewc - CCTVG' 'PAKIET TESTOWY. Android pochodzi z wcześniejszej kompilacji.' 'Brak końcowego skanu AV i podpisanego protokołu. Nie jest to wydanie produkcyjne.' > USB/README.txt
+          mkdir -p USB/Dokumentacja
+          printf '%s\n' 'PROTOKÓŁ PRZEKAZANIA – SOKÓŁ POSZUKIWACZ CCTVG' 'Wydanie testowe – Windows x86/x64 i Android' 'Odbiorca: Adam Burdzy' 'Przekazujący: Konrad Szewc – CCTVG' 'Kompilacje: PASS. Testy GPS, rozkazów i komunikacji zgłoszone przez użytkownika; nie są niezależnym audytem.' 'Brak końcowego skanu AV i certyfikacji produkcyjnej.' 'Data: __________________' 'Podpis Adam Burdzy: __________________' 'Podpis Konrad Szewc: __________________' > USB/Dokumentacja/PROTOKOL.txt
+          (cd USB && find Windows-x86 Windows-x64 Android Dokumentacja -type f -print0 | sort -z | xargs -0 sha256sum > SHA256.txt)
       - uses: actions/upload-artifact@v4
         with:
           name: SOKOL-POSZUKIWACZ-CCTVG-USB-TEST
