@@ -41,3 +41,42 @@ jobs:
           name: Ratownik-2.0-PRO-Android-TEST
           path: wynik/cctvg/cctvg-TEST.apk
           if-no-files-found: error
+  windows:
+    needs: android
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - uses: android-actions/setup-android@v3
+      - name: Install build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y nsis osslsigncode p7zip-full openssl
+          sdkmanager "platforms;android-36" "build-tools;36.0.0"
+      - uses: actions/download-artifact@v4
+        with:
+          name: Ratownik-2.0-PRO-Android-TEST
+          path: apk
+      - name: Build Windows TEST installer
+        shell: bash
+        run: |
+          set -o pipefail
+          mkdir -p wynik
+          export SOKOL_PODPIS="$RUNNER_TEMP/ratownik-test-signing"
+          mkdir -p "$SOKOL_PODPIS"
+          openssl req -x509 -newkey rsa:3072 -sha256 -nodes -days 30 -subj "/CN=CCTVG Ratownik TEST ONLY" -addext "basicConstraints=critical,CA:FALSE" -addext "keyUsage=critical,digitalSignature" -addext "extendedKeyUsage=critical,codeSigning" -keyout "$SOKOL_PODPIS/podpis.key" -out "$SOKOL_PODPIS/podpis.crt"
+          export APK="$PWD/apk/cctvg-TEST.apk"
+          bash buduj-windows.sh instalator 2>&1 | tee wynik/windows-build.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: Ratownik-Windows-diagnostics
+          path: wynik/windows-build.log
+          if-no-files-found: warn
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Ratownik-2.0-PRO-Windows-TEST
+          path: wynik/windows/*.exe
+          if-no-files-found: error
