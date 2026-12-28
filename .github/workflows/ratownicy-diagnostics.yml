@@ -1,0 +1,23 @@
+name: CCTVG runner diagnostics
+on:
+  push:
+    branches: [ratownicy-2.0-pro]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  runner:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "Runner operational"
+      - run: uname -a
+  checkout:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          git rev-parse HEAD
+          test -f buduj-apk.sh
+          test -f buduj-windows.sh
+          bash -n buduj-apk.sh
+          bash -n buduj-windows.sh
