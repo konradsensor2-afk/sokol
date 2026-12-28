@@ -16,14 +16,15 @@ jobs:
           java-version: '17'
       - uses: android-actions/setup-android@v3
       - run: sdkmanager "platforms;android-36" "build-tools;36.0.0"
-      - run: bash buduj-apk.sh cctvg
+      - run: java -version && ls "$ANDROID_HOME/build-tools"
+      - run: bash -x buduj-apk.sh cctvg
       - uses: actions/upload-artifact@v4
         with:
           name: Ratownicy-Android-TEST
           path: wynik/cctvg/cctvg-TEST.apk
           if-no-files-found: error
   windows-compile:
-    runs-on: ubuntu-latest
+    runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-dotnet@v4
