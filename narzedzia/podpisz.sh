@@ -1,12 +1,12 @@
 #!/bin/bash
-# Podpis cyfrowy programów Windows: „Konrad Szewc - CCTVG”. Użycie: narzedzia/podpisz.sh plik.exe [plik.dll ...]
+# Podpis cyfrowy programów Windows: „Adam Burdzy \/ Konrad Szewc - CCTVG”. Użycie: narzedzia/podpisz.sh plik.exe [plik.dll ...]
 # Klucz: katalog SOKOL_PODPIS (domyślnie ~/klucz-podpisu-sokol): podpis.key, podpis.crt. NIGDY w repozytorium ani w instalatorze.
 # Nowy klucz: narzedzia/podpisz.sh --nowy-klucz. To certyfikat własny, bez urzędu: Windows pokazuje nazwisko we właściwościach pliku, ale nie ufa mu sam z siebie.
 set -e; K=${SOKOL_PODPIS:-$HOME/klucz-podpisu-sokol}
 if [ "$1" = --nowy-klucz ]; then
   [ ! -e "$K/podpis.key" ] || { echo "Klucz już jest: $K"; exit 1; }
   umask 077; mkdir -p "$K"
-  openssl req -x509 -newkey rsa:3072 -sha256 -nodes -days 3650 -utf8 -subj "/CN=Konrad Szewc - CCTVG/C=PL" -addext "basicConstraints=critical,CA:FALSE" -addext "keyUsage=critical,digitalSignature" -addext "extendedKeyUsage=critical,codeSigning" -keyout "$K/podpis.key" -out "$K/podpis.crt" 2>/dev/null
+  openssl req -x509 -newkey rsa:3072 -sha256 -nodes -days 3650 -utf8 -subj "/CN=Adam Burdzy \/ Konrad Szewc - CCTVG/C=PL" -addext "basicConstraints=critical,CA:FALSE" -addext "keyUsage=critical,digitalSignature" -addext "extendedKeyUsage=critical,codeSigning" -keyout "$K/podpis.key" -out "$K/podpis.crt" 2>/dev/null
   openssl x509 -in "$K/podpis.crt" -noout -subject -enddate -fingerprint -sha256; exit 0
 fi
 [ -f "$K/podpis.key" ] || { echo "BŁĄD: brak klucza podpisu w $K (narzedzia/podpisz.sh --nowy-klucz)"; exit 1; }
