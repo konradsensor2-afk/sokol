@@ -4,6 +4,8 @@ on:
   push:
     paths:
       - '.github/workflows/cctvg-android-test.yml'
+      - 'cctvg/android/**'
+      - 'buduj-apk.sh'
 permissions:
   contents: read
 jobs:
