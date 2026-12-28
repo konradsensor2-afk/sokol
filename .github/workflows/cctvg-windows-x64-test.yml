@@ -1,0 +1,59 @@
+name: CCTVG Windows x64 test installer
+on:
+  workflow_dispatch:
+  push:
+    branches: ['security/1.8.2-cctvg']
+    paths:
+      - '.github/workflows/cctvg-windows-x64-test.yml'
+      - 'cctvg/windows/**'
+      - 'buduj-windows.sh'
+permissions:
+  contents: read
+jobs:
+  windows-x64:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: android-actions/setup-android@v3
+        with:
+          packages: 'platform-tools platforms;android-36 build-tools;36.0.0'
+      - name: Install build dependencies
+        run: sudo apt-get update && sudo apt-get install -y nsis osslsigncode p7zip-full
+      - name: Create ephemeral TEST-only signing certificate
+        run: |
+          umask 077
+          mkdir -p "$RUNNER_TEMP/sokol-test-signing"
+          openssl req -x509 -newkey rsa:3072 -sha256 -nodes -days 7 -subj "/CN=Adam Burdzy \/ Konrad Szewc - CCTVG TEST ONLY" -addext "basicConstraints=critical,CA:FALSE" -addext "keyUsage=critical,digitalSignature" -addext "extendedKeyUsage=critical,codeSigning" -keyout "$RUNNER_TEMP/sokol-test-signing/podpis.key" -out "$RUNNER_TEMP/sokol-test-signing/podpis.crt"
+          echo "SOKOL_PODPIS=$RUNNER_TEMP/sokol-test-signing" >> "$GITHUB_ENV"
+      - name: Restore official Microsoft WebView2 x64 loader
+        run: |
+          dotnet new classlib -o "$RUNNER_TEMP/webview2" --framework net10.0
+          dotnet add "$RUNNER_TEMP/webview2" package Microsoft.Web.WebView2 --version 1.0.2903.40
+          LOADER=$(find "$HOME/.nuget/packages/microsoft.web.webview2/1.0.2903.40" -path '*/x64/*' -name WebView2Loader.dll | head -1)
+          test -n "$LOADER"
+          file "$LOADER" | grep -E 'PE32\+.*x86-64'
+          echo "WEBVIEW2_X64_LOADER=$LOADER" >> "$GITHUB_ENV"
+      - name: Build native x64 Windows application installer
+        run: ARCH=x64 bash buduj-windows.sh instalator
+      - name: Verify native x64 payload
+        run: |
+          file wynik/windows/pliki/Sokol.exe | grep -E 'PE32\+.*x86-64'
+          file wynik/windows/pliki/WebView2Loader.dll | grep -E 'PE32\+.*x86-64'
+      - name: Hash test installer
+        run: |
+          cd wynik/windows
+          sha256sum ./*.exe > SHA256.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Sokol-CCTVG-Windows-x64-TEST
+          path: |
+            wynik/windows/*.exe
+            wynik/windows/SHA256.txt
+          if-no-files-found: error
