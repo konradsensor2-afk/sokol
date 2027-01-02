@@ -200,6 +200,35 @@ public sealed class ZespolW : Widok
 			U.Wiersz("Sztab", Widok.D.sztab.nazwa),
 			U.Wiersz("Zgłoszono", Geo.Dhm(o.utworzono))
 		});
+		if (o.super == 1)
+		{
+			A(U.Wiersz("Poziom dostępu", "Superadministrator"));
+		}
+		bool mojSuper = Widok.D.ja.super == 1 && Widok.D.Admin;
+		if (mojSuper && o.id != Widok.D.ja.id &&
+			(o.super == 1 || (o.rola == "administrator" && o.stan == "aktywne")))
+		{
+			bool nadanie = o.super != 1;
+			A(U.P(nadanie ? "Nadaj uprawnienia superadministratora" : "Odbierz uprawnienia superadministratora", "klucz", () =>
+			{
+				PasswordBox h = new PasswordBox { MaxLength = 128 };
+				Okno.Ja.Dialog(nadanie ? "Drugi superadministrator" : "Odbieranie uprawnień", "klucz",
+					U.Pion(U.T(nadanie ? "Nadajesz pełne uprawnienia tej osobie. Maksymalnie dwa konta superadministratora. Osoba zaloguje się ponownie." : "Osoba pozostanie administratorem. Jej wcześniejsze sesje zostaną zakończone."),
+					U.Pole("Twoje obecne hasło", h),
+					U.Zawin(U.Pa("Potwierdź", "ok", async () =>
+					{
+						await Klient.Api("konta/" + o.id + "/super", new { wlacz = nadanie, haslo = h.Password });
+						Okno.Ja.ZamknijDialog();
+						await Widok.S.Pobierz(pelne: true);
+						Odswiez();
+					}, Rodzaj.Glowny), U.P("Anuluj", null, Okno.Ja.ZamknijDialog))));
+			}).M(0.0, 8.0));
+		}
+		if (o.super == 1 && !mojSuper)
+		{
+			A(U.T("Zmiany konta są dostępne tylko dla superadministratora.", 15.0, "Mut"));
+			return;
+		}
 		if (!string.IsNullOrEmpty(o.organizacja))
 		{
 			A(new UIElement[1] { U.Wiersz("Przynależność", o.organizacja) });
@@ -301,7 +330,7 @@ public sealed class ZespolW : Widok
 		ComboBox rl = U.Lista(U.Role, o.rola);
 		TextBox sn = U.Tx(o.stanowisko);
 		TextBox sp = U.Tx(o.stopien, "", 40);
-		rl.IsEnabled = Widok.D.Admin;
+		rl.IsEnabled = Widok.D.Admin && o.super != 1;
 		bool flag = Widok.D.Admin || o.rola == "uczestnik";
 		UIElement uIElement = U.Kreska();
 		UIElement uIElement2 = U.Siatka("*,12,*", null, U.Pole("Formacja", jd), null, U.Pole("Rola w programie", rl));

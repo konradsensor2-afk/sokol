@@ -18,6 +18,26 @@ const loguj = async () => (await L('POST', 'logowanie', { login: 'dowodca', hasl
   const j = await L('POST', 'jednostki', { nazwa: 'Patrol 1', znak: 'P1', etat: 4 }, tok); spr(j.kod === 200, 'formacja ' + (j.kod === 200 ? '' : JSON.stringify(j.j)));
   const o = await L('POST', 'operacja', { kryptonim: 'WICHURA', rodzaj: 'poszukiwanie osoby', miejsce: 'Las', lat: 50.57, lon: 22.05, promien: 3000, rozkaz: { zadanie: 'Przeszukać sektor A i znaleźć osobę', pierwotna: 'kanał 5' } }, tok); spr(o.kod === 200, 'plan operacji ' + (o.kod === 200 ? '' : JSON.stringify(o.j)));
   if (stary) { await stop(); s = await start(nowy); console.log('      nowa wersja', s.wersja); spr(s.baza && s.skonfigurowany, 'nowy serwer przejmuje dane starego'); g = await loguj(); spr(g.kod === 200, 'stare hasło działa po aktualizacji'); tok = g.j.token; }
+  // Dwa oddzielne konta superadministratora; stary format kont pozostaje bez zmian.
+  const createAdmin = async (login) => (await L('POST', 'konta', { imie: 'Test', nazwisko: login, login, haslo: H, rola: 'administrator' }, tok));
+  const loginAdmin = async (login) => (await L('POST', 'logowanie', { login, haslo: H, urzadzenie: 'komputer-' + login, rodzaj: 'windows' }));
+  const bAdmin = await createAdmin('admin-drugi'), cAdmin = await createAdmin('admin-trzeci');
+  spr(bAdmin.kod === 200 && cAdmin.kod === 200, 'konta administratorów utworzone');
+  const bId = bAdmin.j.id, cId = cAdmin.j.id;
+  const bBefore = await loginAdmin('admin-drugi'), cLogin = await loginAdmin('admin-trzeci');
+  spr((await L('POST', 'konta/' + cId + '/super', { wlacz: true, haslo: H }, bBefore.j.token)).kod === 403, 'zwykły administrator nie przydziela superuprawnienia');
+  spr((await L('POST', 'konta/' + bId + '/super', { wlacz: true, haslo: 'bledne' }, tok)).kod === 403, 'nadanie wymaga prawidłowego hasła');
+  spr((await L('POST', 'konta/' + bId + '/super', { wlacz: true, haslo: H }, tok)).kod === 200, 'nadanie drugiego superadministratora');
+  spr((await L('GET', 'dane', undefined, bBefore.j.token)).kod === 401, 'stara sesja awansowanego konta wycofana');
+  const bLogin = await loginAdmin('admin-drugi');
+  const bDane = await L('GET', 'dane', undefined, bLogin.j.token);
+  spr(bDane.kod === 200 && bDane.j.ja.super === 1, 'drugie konto loguje się jako superadministrator');
+  spr((await L('POST', 'konta/' + cId + '/super', { wlacz: true, haslo: H }, tok)).kod === 409, 'trzeci superadministrator odrzucony');
+  spr((await L('POST', 'konta/' + bId + '/reset', {}, cLogin.j.token)).kod === 403, 'zwykły administrator nie resetuje hasła superadministratora');
+  spr((await L('POST', 'konta/' + bId, { rola: 'uczestnik' }, cLogin.j.token)).kod === 403, 'zwykły administrator nie zmienia roli superadministratora');
+  spr((await L('POST', 'konta/' + bId + '/super', { wlacz: false, haslo: H }, tok)).kod === 200, 'można wycofać drugie uprawnienie');
+  spr((await L('GET', 'dane', undefined, bLogin.j.token)).kod === 401, 'sesja po wycofaniu uprawnienia zakończona');
+  spr((await L('POST', 'konta/' + bId + '/super', { wlacz: true, haslo: H }, tok)).kod === 200, 'można ponownie ustanowić drugiego superadministratora');
   const dane = async () => (await L('GET', 'dane', undefined, tok)).j; let d = await dane(); const plask = x => JSON.stringify(x);
   spr(/WICHURA/.test(plask(d)) && /Patrol 1/.test(plask(d)) && /Źrebak/.test(plask(d)), 'operacja, formacja i polskie litery są na miejscu'); spr(await trwa() === false, 'planowanie nie blokuje aktualizacji');
   const id = (plask(d).match(/"id":"([^"]+)"[^{}]*"nazwa":"Patrol 1"/) || [])[1]; await L('POST', `jednostki/${id}/polozenie`, { lat: 50.571, lon: 22.051 }, tok); for (const r of ['sd', 'zbiorka']) { const p = await L('POST', 'punkty', { rodzaj: r, nazwa: r, lat: 50.57, lon: 22.05 }, tok); if (p.kod !== 200) spr(false, 'punkt ' + plask(p.j)); }

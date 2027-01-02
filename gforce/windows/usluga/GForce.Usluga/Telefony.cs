@@ -283,6 +283,10 @@ public sealed class Telefony(Rdzen r, Dowodzenie d, Siec siec, string dane, Kont
 		{
 			Wiersz wiersz = b.Jeden("SELECT * FROM telefony WHERE id=? AND sztab=?", id, k.Sztab) ?? throw new Blad(404, "Nie ma takiego telefonu.");
 			Wiersz wiersz2 = b.Jeden("SELECT * FROM konta WHERE id=?", wiersz.S("konto"));
+			if (wiersz2.N("super") == 1 && !(k.Super && k.Admin))
+			{
+				throw new Blad(403, "Telefon superadministratora dopuszcza superadministrator.");
+			}
 			if (wiersz2.S("rola") != "uczestnik" && !k.Admin)
 			{
 				throw new Blad(403, "Telefon tej osoby dopuszcza administrator.");
@@ -319,6 +323,10 @@ public sealed class Telefony(Rdzen r, Dowodzenie d, Siec siec, string dane, Kont
 				throw new Blad(404, "Nie ma takiego zgłoszenia z telefonu.");
 			}
 			Wiersz wiersz = b.Jeden("SELECT * FROM konta WHERE id=? AND sztab=? AND stan='aktywne'", e.T("z", 40), k.Sztab) ?? throw new Blad(404, "Wybierz aktywne konto tej osoby.");
+			if (wiersz.N("super") == 1)
+			{
+				throw new Blad(403, "Telefon superadministratora musi użyć własnego logowania, nie łączenia kont.");
+			}
 			if (wiersz.S("id") == konto)
 			{
 				throw new Blad(400, "Wybierz inne konto.");

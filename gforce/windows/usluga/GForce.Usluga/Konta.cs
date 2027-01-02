@@ -542,6 +542,7 @@ public sealed class Konta(Rdzen r)
 			throw new Blad(403, "Zdjęcie może zmienić właściciel konta albo administrator.");
 		}
 		Wiersz k = Moje(kto, id);
+		ChronSuper(kto, k);
 		byte[] array = null;
 		string text = e.Tajne("foto");
 		if (text != null && text.Length > 0)
@@ -618,8 +619,72 @@ public sealed class Konta(Rdzen r)
 		return (string)obj;
 	}
 
+	// Superadministrator jest odrębnym uprawnieniem, a nie stanowiskiem.
+	private static void ChronSuper(Kto kto, Wiersz cel)
+	{
+		if (cel.N("super") == 1 && !(kto.Super && kto.Admin))
+		{
+			throw new Blad(403, "Kontem superadministratora zarządza wyłącznie superadministrator.");
+		}
+	}
+
+	public object SuperAdmin(Kto kto, string id, JsonElement e)
+	{
+		Tylko(kto.Super && kto.Admin, "superadministrator");
+		if (id == kto.Id)
+		{
+			throw new Blad(409, "Nie zmieniaj własnego poziomu superadministratora.");
+		}
+		if (!e.TryGetProperty("wlacz", out JsonElement wybor) || (wybor.ValueKind != JsonValueKind.True && wybor.ValueKind != JsonValueKind.False))
+		{
+			throw new Blad(400, "Wybierz nadanie lub odebranie uprawnienia.");
+		}
+		bool wlacz = wybor.GetBoolean();
+		r.Hamuj("superkonto:" + kto.Id, 6, 600);
+		return b.Tx(() =>
+		{
+			Wiersz autor = Moje(kto, kto.Id);
+			if (autor.N("super") != 1 || autor.S("rola") != "administrator" || autor.S("stan") != "aktywne")
+			{
+				throw new Blad(403, "Brak uprawnień superadministratora.");
+			}
+			if (!Rdzen.Zgodne(autor.S("haslo"), e.Tajne("haslo")))
+			{
+				throw new Blad(403, "Potwierdź swoje hasło.");
+			}
+			Wiersz cel = Moje(kto, id);
+			if (wlacz == (cel.N("super") == 1))
+			{
+				return new { ok = true };
+			}
+			if (wlacz)
+			{
+				if (cel.S("rola") != "administrator" || cel.S("stan") != "aktywne")
+				{
+					throw new Blad(409, "Najpierw aktywuj konto administratora.");
+				}
+				if (b.Jeden("SELECT count(*) n FROM konta WHERE super=1").N("n") >= 2)
+				{
+					throw new Blad(409, "System ma już dwóch superadministratorów.");
+				}
+			}
+			b.W("UPDATE konta SET super=?, wersja=wersja+1 WHERE id=?", wlacz ? 1 : 0, id);
+			// Nie przenoś nowych uprawnień na wcześniejsze sesje ani stare kody resetu.
+			b.W("DELETE FROM sesje WHERE konto=?", id);
+			b.W("DELETE FROM kody WHERE konto=?", id);
+			r.Hist(kto.Sztab, kto, wlacz ? "nadanie superadministratora" : "odebranie superadministratora", id, Rdzen.Nazwa(cel), "wykonano");
+			r.Zmiana(kto.Sztab);
+			return new { ok = true };
+		});
+	}
+
 	private void PilnujAdmina(Wiersz k, string sztab)
 	{
+		if (k.N("super") == 1 && k.S("stan") == "aktywne" &&
+			b.Jeden("SELECT count(*) n FROM konta WHERE super=1 AND stan='aktywne' AND rola='administrator'").N("n") <= 1)
+		{
+			throw new Blad(409, "Nie można wyłączyć ostatniego aktywnego superadministratora.");
+		}
 		if (k.S("rola") == "administrator" && k.S("stan") == "aktywne" && b.Jeden("SELECT count(*) n FROM konta WHERE sztab=? AND rola='administrator' AND stan='aktywne'", sztab).N("n") <= 1)
 		{
 			throw new Blad(409, "To ostatni aktywny administrator sztabu. Najpierw nadaj tę rolę innej osobie.");
@@ -725,6 +790,7 @@ public sealed class Konta(Rdzen r)
 		return b.Tx(() =>
 		{
 			Wiersz wiersz = Moje(kto, id);
+			ChronSuper(kto, wiersz);
 			double? num = e.L("wersja");
 			if (num.HasValue && (long)num.GetValueOrDefault() != wiersz.N("wersja"))
 			{
@@ -745,6 +811,10 @@ public sealed class Konta(Rdzen r)
 				string text2 = e.Z("rola", "rolę", Role);
 				if (text2 != wiersz.S("rola"))
 				{
+					if (wiersz.N("super") == 1)
+					{
+						throw new Blad(409, "Najpierw odbierz osobne uprawnienie superadministratora.");
+					}
 					if (text2 != "administrator")
 					{
 						PilnujAdmina(wiersz, kto.Sztab);
@@ -794,6 +864,7 @@ public sealed class Konta(Rdzen r)
 		return b.Tx(() =>
 		{
 			Wiersz wiersz = Moje(kto, id);
+			ChronSuper(kto, wiersz);
 			if (wiersz.S("rola") != "uczestnik")
 			{
 				Tylko(kto.Admin);
@@ -869,6 +940,7 @@ public sealed class Konta(Rdzen r)
 		return b.Tx(() =>
 		{
 			Wiersz k = Moje(kto, konto);
+			ChronSuper(kto, k);
 			Wiersz wiersz = b.Jeden("SELECT * FROM urzadzenia WHERE id=? AND konto=?", urz, konto) ?? throw new Blad(404, "Nie ma takiego urządzenia.");
 			if (odlacz && urz == kto.Urzadzenie && konto == kto.Id)
 			{
